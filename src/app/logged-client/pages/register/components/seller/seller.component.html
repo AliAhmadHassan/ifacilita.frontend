@@ -1,0 +1,299 @@
+<div class="card">
+    <div class="card-header" id="headingSeller">
+        <h2 class="mb-0 d-flex justify-content-start">
+            <button class="btn btn-link btn-block text-left collapsed" type="button" data-toggle="collapse" data-target="#collapseSeller" aria-expanded="false" aria-controls="collapseSeller" (click)="clickAcordion()">
+                Vendedor
+                <img *ngIf="validationAccordion" src="/assets/icons/Check.svg" />
+            </button>
+            <div>
+                <img class="arrow" [src]="accordion" alt="">
+            </div>
+        </h2>
+    </div>
+    <div id="collapseSeller" class="collapse" [ngClass]="{show: fullForms || origin == ''}"  aria-labelledby="headingSeller" data-parent="#accordionExample">
+        <div class="card-body">
+            <form class="needs-validation" [formGroup]="form" (ngSubmit)="onSubmit()">
+                <div class="registration-desktop">
+                    <h6 class="textaligh font-weight-bold ">Dados pessoais
+                        <div class="line-dados-desktop"></div>
+                    </h6>
+                </div>
+                <div class="registration-mobile">
+                    <h6 class="textaligh font-weight-bold ">Dados pessoais
+                        <div class="line-dados-desktop "></div>
+                    </h6>
+                </div>
+                <div class="form-row" *ngIf="email.enabled || name.enabled">
+                    <div class="col-md-6" *ngIf="email.enabled">
+                        <div class="form-right">
+                            <label for="txtEMail" id="lblEMail">E-mail</label><br />
+                            <input type="email" id="txtEMail" [class]="inputValidation" formControlName="email" [class.is-invalid]="email.dirty && email.invalid" appForbiddenName="bob" [ngClass]="{'is-valid': isEmailValid}" [(ngModel)]="valueEmail" (blur)="emailIsValid()" />
+                            <div class="invalid-feedback">
+                                <small *ngIf="email.errors?.required" class="text-danger">Campo Obrigatório</small>
+                                <small *ngIf="email.errors?.pattern" class="text-danger">E-Mail invalido</small>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" *ngIf="name.enabled">
+                        <label for="txtNome" id="lblNome">Nome Completo</label><br />
+                        <input type="text" id="txtNome" [class]="inputValidation" formControlName="name" [class.is-invalid]="name.dirty && name.invalid" appForbiddenName="bob" [ngClass]="{'is-valid': isNomeValid}" (input)="nomeCheck($event)" />
+                        <div class="invalid-feedback">
+                            <small *ngIf="name.errors?.required" class="text-danger">Campo Obrigatório</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div *ngIf="fullForms">
+                    <div class="form-row" *ngIf="fatherName.enabled || motherName.enabled">
+                        <div class="col-md-6" *ngIf="fatherName.enabled">
+                            <label for="txtFather" id="lblFather">Nome do pai</label><br/>
+                            <input type="text" id="txtFather" [class]="inputValidation" formControlName="fatherName" [class.is-invalid]="fatherName.dirty && fatherName.invalid" appForbiddenName="bob"  />
+                            <div class="invalid-feedback">
+                                <small *ngIf="fatherName.errors?.required" class="text-danger">Campo Obrigatório</small>
+                            </div>
+                        </div>
+                        <div class="col-md-6" *ngIf="motherName.enabled">
+                            <label for="txtMother" id="lblMother">Nome da mãe</label><br/>
+                            <input type="text" id="txtMother" [class]="inputValidation" formControlName="motherName" [class.is-invalid]="motherName.dirty && motherName.invalid" appForbiddenName="bob"  />
+                            <div class="invalid-feedback">
+                                <small *ngIf="motherName.errors?.required" class="text-danger">Campo Obrigatório</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row" *ngIf="maritalStatus.enabled || ddd.enabled || mobile.enabled">
+                        <div class="col-md-5 col-lg-6 col-xl-6" *ngIf="maritalStatus.enabled">
+                            <div class="form-right">
+                                <label for="ddlEstadoCivil" id="lblEstadoCivil">Estado Civil</label>
+                                <select name="ddlEstadoCivil" id="ddlEstadoCivil" class="form-control" (change)="ddlMaritalStatus_change($event.target.value)" [ngClass]="{'is-valid': isCivilValid}" formControlName="maritalStatus" [class.is-invalid]="maritalStatus.dirty && maritalStatus.invalid"
+                                    appForbiddenName="bob">
+                                    <option value="1">Solteiro(a)</option>
+                                    <option value="2">Casado(a)</option>
+                                    <option value="3">Divorciado(a)</option>
+                                    <option value="4">Viuvo(a)</option>
+                                </select>
+                                <div class="invalid-feedback">
+                                    <small *ngIf="maritalStatus.errors?.required" class="text-danger">Campo
+                                        Obrigatório</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3 col-lg-2 col-xl-2" *ngIf="ddd.enabled">
+                            <div class="form-right">
+                                <label for="txtDDD" id="lblDDD">DDD</label>
+                                <input type="number" id="txtDDD" [class]="inputValidation" formControlName="ddd" [class.is-invalid]="ddd.dirty && ddd.invalid" appForbiddenName="bob" [ngClass]="{'is-valid': isDDDValid}" (input)="dDDCheck($event)" />
+                                <div class="invalid-feedback">
+                                    <small *ngIf="ddd.errors?.required" class="text-danger">Campo Obrigatório</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4" *ngIf="mobile.enabled">
+                            <label for="txtCelular" id="lblCelular">Celular</label>
+                            <input type="text" name="txtCelular" mask="00000-0000" id="txtCelular" [class]="inputValidation" formControlName="mobile" [class.is-invalid]="mobile.dirty && mobile.invalid" appForbiddenName="bob" [ngClass]="{'is-valid': isCelularValid}" (input)="celularCheck($event)"
+                            />
+                            <div class="invalid-feedback">
+                                <small *ngIf="mobile.errors?.required" class="text-danger">Campo Obrigatório</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row" *ngIf="socialSecurityNumber.enabled || identityCard.enabled || nationality.enabled">
+                        <div class="col-md-6" *ngIf="socialSecurityNumber.enabled">
+                            <div class="form-right">
+                                <label for="txtCPF" id="lblCPF">CPF</label>
+                                <input type="text" name="txtCPF" mask="CPF_CNPJ" id="txtCPF" [class]="inputValidation" formControlName="socialSecurityNumber" [class.is-invalid]="socialSecurityNumber.dirty && socialSecurityNumber.invalid" appForbiddenName="bob" [ngClass]="{'is-valid': isCPFValid}"
+                                    (input)="cpfCheck($event)" />
+                                <div class="invalid-feedback">
+                                    <small *ngIf="socialSecurityNumber.errors?.required" class="text-danger">Campo
+                                        Obrigatório</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3" *ngIf="identityCard.enabled">
+                            <label for="txtRG" id="lblRG">RG</label>
+                            <input type="text" name="txtRG" id="txtRG" [class]="inputValidation" formControlName="identityCard" [class.is-invalid]="identityCard.dirty && identityCard.invalid" appForbiddenName="bob" [ngClass]="{'is-valid': isRGValid}" (input)="rgCheck($event)" />
+                            <div class="invalid-feedback">
+                                <small *ngIf="identityCard.errors?.required" class="text-danger">Campo
+                                    Obrigatório</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3" *ngIf="nationality.enabled">
+                            <label for="txtNationality" id="lblNationality">Nacionalidade</label>
+                            <input type="text" name="txtNationality" id="txtNationality" [class]="inputValidation" formControlName="nationality" [class.is-invalid]="nationality.dirty && nationality.invalid" appForbiddenName="bob" [ngClass]="{'is-valid': isNacionalidadeValid}" (input)="nacionalidadeCheck($event)"
+                            />
+                            <div class="invalid-feedback">
+                                <small *ngIf="nationality.errors?.required" class="text-danger">Campo
+                                    Obrigatório</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="registration-desktop" *ngIf="zipcode.enabled">
+                        <h6 class="textaligh font-weight-bold ">Endereço
+                            <div class="line-endereco-desktop"></div>
+                        </h6>
+                    </div>
+                    <div class="registration-mobile" *ngIf="zipcode.enabled">
+                        <h6 class="textaligh font-weight-bold ">Endereço
+                            <div class="line-endereco-desktop"></div>
+                        </h6>
+                    </div>
+                    <div class="form-row" *ngIf="zipcode.enabled">
+                        <div class="col-md-6 md-3" *ngIf="zipcode.enabled">
+                            <label for="txtCep" id="lblCep">CEP</label>
+                            <input type="text" id="txtCEP" mask="00000-000" [class]="inputValidation" formControlName="zipcode" [class.is-invalid]="zipcode.dirty && zipcode.invalid" appForbiddenName="bob" [ngClass]="{'is-valid': isCepValid}" (input)="cepCheck($event)" />
+                            <div class="invalid-feedback">
+                                <small *ngIf="zipcode.errors?.required" class="text-danger">Campo Obrigatório</small>
+                            </div>
+                        </div>
+                        <div class="col-md-6"><br /><br /><button class="btn" (click)="onBtnZipcode_click()">Buscar
+                                CEP</button> </div>
+                    </div>
+                    <div class="form-row" *ngIf="street.enabled">
+                        <div class="col-md-12 md-12">
+                            <label for="txtEndereco" id="lblEndereco">Endereço</label><br />
+                            <input type="text" id="txtEndereco" [class]="inputValidation" formControlName="street" [class.is-invalid]="street.dirty && street.invalid" appForbiddenName="bob" [ngClass]="{'is-valid': isEnderecoValid}" (input)="enderecoCheck($event)" />
+                            <div class="invalid-feedback">
+                                <small *ngIf="street.errors?.required" class="text-danger">Campo Obrigatório</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row" *ngIf="number.enabled || complement.enabled">
+                        <div class="col-md-2" *ngIf="number.enabled">
+                            <div class="form-right">
+                                <label for="txtNumero" id="txtNumero">Número</label><br />
+                                <input type="number" id="txtNumero" [class]="inputValidation" formControlName="number" [class.is-invalid]="number.dirty && number.invalid" appForbiddenName="bob" [ngClass]="{'is-valid': isNumeroValid}" (input)="numeroCheck($event)" />
+                                <div class="invalid-feedback">
+                                    <small *ngIf="number.errors?.required" class="text-danger">Campo Obrigatório</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-10" *ngIf="complement.enabled">
+                            <label for="txtComplemento" id="lblComplemento">Complemento</label><br />
+                            <input type="text" id="txtComplemento" [class]="inputValidation" formControlName="complement" [class.is-invalid]="complement.dirty && complement.invalid" appForbiddenName="bob" [ngClass]="{'is-valid': isComplementoValid}" (input)="complementoCheck($event)"
+                            />
+                            <div class="invalid-feedback">
+                                <small *ngIf="complement.errors?.required" class="text-danger">Campo Obrigatório</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row" *ngIf="district.enabled || city.enabled || citySig.enabled">
+                        <div class="col-md-6" *ngIf="district.enabled">
+                            <div class="form-right">
+                                <label for="txtBairro" id="lblBairro">Bairro</label><br />
+                                <input type="text" id="txtBairro" [class]="inputValidation" formControlName="district" [class.is-invalid]="district.dirty && district.invalid" appForbiddenName="bob" [ngClass]="{'is-valid': isBairroValid}" (input)="bairroCheck($event)" />
+                                <div class="invalid-feedback">
+                                    <small *ngIf="district.errors?.required" class="text-danger">Campo
+                                        Obrigatório</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-5" *ngIf="city.enabled">
+                            <div class="form-right">
+                                <label for="txtCidade" id="lblCidade">Cidade</label><br />
+                                <input type="text" id="txtCidade" [class]="inputValidation" formControlName="city" [class.is-invalid]="city.dirty && city.invalid" appForbiddenName="bob" [ngClass]="{'is-valid': isCidadeValid}" (input)="cidadeCheck($event)" />
+                                <div class="invalid-feedback">
+                                    <small *ngIf="city.errors?.required" class="text-danger">Campo Obrigatório</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-1" *ngIf="citySig.enabled">
+
+                            <label for="txtUF" id="lblUF">UF</label><br />
+                            <input type="text" id="txtUF" [class]="inputValidation" formControlName="citySig" [class.is-invalid]="citySig.dirty && citySig.invalid" appForbiddenName="bob" [ngClass]="{'is-valid': isUfValid}" (input)="ufCheck($event)" />
+                            <div class="invalid-feedback">
+                                <small *ngIf="citySig.errors?.required" class="text-danger">Campo Obrigatório</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="col-md-12">
+                        <button class="btn-ifacilita-blue">Salvar</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="card" *ngIf="fullForms && showSpousePanel">
+    <div class="card-header" id="headingConjuge">
+        <h2 class="mb-0 d-flex justify-content-start">
+            <button class="btn btn-link btn-block text-left collapsed" type="button" data-toggle="collapse" data-target="#collapseConjuge" aria-expanded="false" aria-controls="collapseConjuge" (click)="clickAcordion()">
+                Cônjuge
+            </button>
+            <div>
+                <img class="arrow" [src]="accordion" alt="">
+            </div>
+        </h2>
+    </div>
+    <div id="collapseConjuge" class="collapse" aria-labelledby="headingConjuge" data-parent="#accordionExample">
+        <div class="card-body">
+            <form class="needs-validation" [formGroup]="formSpouse" (ngSubmit)="onSubmitSpouse()">
+                <div class="form-row" *ngIf="spouseName.enabled || spouseEmail.enabled">
+                    <div class="col-md-6" *ngIf="spouseName.enabled">
+                        <label for="txtConjugeNome" id="lblConjugeNome">Nome Completo</label>
+                        <input type="text" name="txtConjugeNome" id="txtConjugeNome" class="form-control" formControlName="spouseName">
+                    </div>
+
+                    <div class="col-md-6" *ngIf="spouseEmail.enabled">
+                        <label for="txtEMail" id="lblConjugeEMail">E-mail</label><br />
+                        <input type="email" id="txtConjugeEMail" class="form-control" formControlName="spouseEmail" [class.is-invalid]="spouseEmail.dirty && spouseEmail.invalid" appForbiddenName="bob" />
+                        <div class="invalid-feedback">
+                            <small *ngIf="spouseEmail.errors?.required" class="text-danger">Campo Obrigatório</small>
+                            <small *ngIf="spouseEmail.errors?.pattern" class="text-danger">E-Mail invalido</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row" *ngIf="spouseFatherName.enabled || spouseMotherName.enabled">
+                    <div class="col-md-6" *ngIf="spouseFatherName.enabled">
+                        <label for="txtSpouseFather" id="lblSpouseFather">Nome do pai</label><br/>
+                        <input type="text" id="txtSpouseFather" [class]="inputValidation" formControlName="spouseFatherName" [class.is-invalid]="spouseFatherName.dirty && spouseFatherName.invalid" appForbiddenName="bob"  />
+                        <div class="invalid-feedback">
+                            <small *ngIf="spouseFatherName.errors?.required" class="text-danger">Campo Obrigatório</small>
+                        </div>
+                    </div>
+                    <div class="col-md-6" *ngIf="spouseMotherName.enabled">
+                        <label for="txSpousetMother" id="lblSpouseMother">Nome da mãe</label><br/>
+                        <input type="text" id="txtSpouseMother" [class]="inputValidation" formControlName="spouseMotherName" [class.is-invalid]="spouseMotherName.dirty && spouseMotherName.invalid" appForbiddenName="bob"  />
+                        <div class="invalid-feedback">
+                            <small *ngIf="spouseMotherName.errors?.required" class="text-danger">Campo Obrigatório</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row" *ngIf="spouseType.enabled || spouseDateBirth.enabled">
+                    <div class="col-md-6" *ngIf="spouseType.enabled">
+                        <label for="ddlRegimeCasamento" id="lblRegimeCasamento">Regime do Casamento</label>
+                        <select name="ddlRegimeCasamento" id="ddlRegimeCasamento" class="form-control" formControlName="spouseType">
+                            <option value="1">Comunhão parcial de bens</option>
+                            <option value="2">Comunhão Total de bens</option>
+                            <option value="0">Separação Total de bens</option>
+                            <option value="3">Separação Legal de bens</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6" *ngIf="spouseDateBirth.enabled">
+                        <label for="txtConjugeDtNasc" id="lblConjugeDtNasc">Data de Nascimento</label>
+                        <input type="date" name="txtConjugeCPF" id="txtConjugeCPF" class="form-control" formControlName="spouseDateBirth">
+                    </div>
+                </div>
+                <div class="form-row" *ngIf="spouseSocialSecurityNumber.enabled || spouseIdentityCard.enabled">
+                    <div class="col-md-6" *ngIf="spouseSocialSecurityNumber.enabled">
+                        <label for="txtConjugeCPF" id="lblConjugeCPF">CPF</label>
+                        <input type="number" name="txtConjugeCPF" mask="CPF_CNPJ" id="txtConjugeCPF" class="form-control" formControlName="spouseSocialSecurityNumber">
+                    </div>
+                    <div class="col-md-6" *ngIf="spouseIdentityCard.enabled">
+                        <label for="txtConjugeRG" id="lblConjugeRG">RG</label>
+                        <input type="text" name="txtConjugeRG" id="txtConjugeRG" class="form-control" formControlName="spouseIdentityCard">
+                    </div>
+
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12">
+                        <button class="btn-ifacilita-blue" (click)="modalOn()">Salvar</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

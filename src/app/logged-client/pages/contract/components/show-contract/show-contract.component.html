@@ -1,0 +1,27 @@
+<div class="card">
+    <div class="card-header" id="headingCPF">
+        <h2 class="mb-0">
+            <button class="btn btn-link btn-block text-left collapsed" type="button" data-toggle="collapse"
+                data-target="#collapseCPF" aria-expanded="false" aria-controls="collapseCPF">
+                Lavratura da Escritura&nbsp;&nbsp; 
+                <img src="/assets/icons/error_outline-black-18dp.svg" *ngIf="file == undefined || file == ''"/>
+                <img src="/assets/icons/Check.svg" *ngIf="file != undefined"/>
+            </button>
+            <div>
+            </div>
+        </h2>
+    </div>
+    <div id="collapseCPF" class="collapse show" aria-labelledby="headingCPF" data-parent="#accordionExample">
+        <div class="card-body">
+            <a href="{{file}}" *ngIf="file != undefined" target="blank">{{fileName}} <img src="/assets/icons/visualizar_icon.svg" alt=""></a>
+            <span *ngIf="file == undefined || file == ''">Favor aguardar o recebimento da Escritura pelo cartório.</span>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-12">
+        <div style="text-align: right;">
+            <a class="btn btn-next" [routerLink]="['/logged-contract', 'step-completed', 'for-contract']" routerLinkActive="router-link-active">Próximo &nbsp;&nbsp;<img src="assets/icons/Path 419.svg"/></a>
+        </div>
+    </div>
+</div>

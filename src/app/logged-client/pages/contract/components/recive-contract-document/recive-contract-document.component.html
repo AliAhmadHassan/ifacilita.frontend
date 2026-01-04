@@ -1,0 +1,118 @@
+<!--  <div class="card">
+    <div class="card-header" id="headingReciveContractDocument">
+        <h2 class="mb-0">
+            <button class="btn btn-link btn-block text-left collapsed" type="button" data-toggle="collapse"
+                data-target="#collapseReciveContractDocument" aria-expanded="false"
+                aria-controls="collapseReciveContractDocument">
+                Segue escritura para sua apreciação
+            </button>
+        </h2>
+    </div>
+    <div id="collapseReciveContractDocument" class="collapse show" aria-labelledby="headingReciveContractDocument"
+        data-parent="#accordionExample">
+        <div *ngIf="showUploadFile">
+            Favor aguardar até que o cartório retorne a escritura, você receberá uma notificação assim que recebermos.
+        </div>
+        <div *ngIf="!showUploadFile">
+            <table style="width: 100%;">
+                <tr *ngFor="let f of files">
+                    <td>{{ f.name }} <a href="javascript:"><img src="/assets/icons/visualizar_icon.svg" alt=""></a></td>
+                    
+                    <td class="text-right"><a href="javascript:" class="btn btn-outline-danger">Excluir</a></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</div>
+ -->
+ <header>
+    <div class="container-menu">
+        <div class="bar1"></div>
+        <div class="bar2"></div>
+        <div class="bar3 fn"></div>
+    </div>
+    <div class="brand"> <img src="assets/images/Group 692.svg" /> </div>
+</header>
+
+<div>
+    <div class="header">
+        <div class="icon">
+            <img src="assets/images/icon09.png" />
+        </div>
+        <div class="description">
+            <h3>Escritura</h3>
+        </div>
+    </div>
+</div>
+
+
+<div class="card">
+    <div class="card-header" id="headingChooseRegistry">
+        <h2 class="mb-0">
+            <button class="btn btn-link btn-block text-left collapsed" type="button" data-toggle="collapse"
+                data-target="#collapseChooseRegistry" aria-expanded="false" aria-controls="collapseChooseRegistry">
+               Lavratura da Escritura
+            </button>
+        </h2>
+    </div>
+    <div id="collapseChooseRegistry" class="collapse show" aria-labelledby="headingChooseRegistry"
+        data-parent="#accordionExample">
+        <div class="card-body">
+            <div class="form-row" *ngIf="transaction">
+                <div class="col-6 field-name" >Comprador</div>
+                <div class="col-6 field-name">Vendedor</div>
+                <div class="col-6">{{transaction.user.socialSecurityNumber}}-{{transaction.user.name}}</div>                
+                <div class="col-6">{{transaction.user_Seller.socialSecurityNumber}}-{{transaction.user_Seller.name}}</div>
+            </div>
+            <div class="registration-desktop">
+                <h6 class="textaligh font-weight-bold ">Certidões
+                    <div class="line-dados-desktop certification-line"></div>
+                </h6>
+            </div>
+            <div class="form-row">
+                <div class="col-6" *ngFor="let transactionCertification of transactionCertifications">
+                    <td class="icon-download"><a *ngIf="transactionCertification.received != null" href="./assets/pdfs/{{transactionCertification.certificateFilename}}" target="blank"><img src="assets/icons/filetype-pdf-icon.png"/></a></td>
+                    <td><a target="blank" href="{{transactionCertification.certificatePath}}">{{transactionCertification.certificateName}} <img *ngIf="transactionCertification.received == null" src="./assets/icons/down.PNG" alt=""></a></td>
+                </div>
+            </div>
+
+            <div class="registration-desktop">
+                <h6 class="textaligh font-weight-bold ">Upload da Escritura
+                    <div class="line-dados-desktop upload-line"></div>
+                </h6>
+            </div>
+            <div class="form-row">
+                <div class="col-12">
+                    <a href="{{file}}" *ngIf="!showUploadFile && file != undefined" target="blank">{{fileName}} <img src="/assets/icons/visualizar_icon.svg" alt=""></a>
+                    <ngx-dropzone (change)="onSelect($event)" *ngIf="showUploadFile">
+                        <ngx-dropzone-label>Arraste o comprovante de pagamento do kit de certidões para cá ou clique aqui para procurar o arquivo no seu dispositivo.
+</ngx-dropzone-label>
+                        <ngx-dropzone-image-preview ngProjectAs="ngx-dropzone-preview" *ngFor="let f of files" [file]="f">
+                            <ngx-dropzone-label>{{ f.name }} ({{ f.type }})</ngx-dropzone-label>
+                          </ngx-dropzone-image-preview>
+                      </ngx-dropzone>
+                      <div *ngIf="!showUploadFile">
+                          <table style="width: 100%;">
+                              <tr *ngFor="let f of files" >
+                                  <td>{{ f.name }}</td>
+                                  <td class="text-right"><a href="javascript:" class="remove-color">Excluir</a></td>
+                              </tr>
+                          </table>
+                      </div>
+                </div>
+            </div>
+            
+            
+        </div>
+    </div>
+    <div class="card-header" id="headingEleven">
+        <h2 class="mb-0 d-flex justify-content-start">
+            <button class="btn btn-link btn-block text-left" type="button" data-toggle="collapse"
+                data-target="#collapseEleven" aria-expanded="true" aria-controls="collapseEleven">
+                Dados complementares para RGI
+            </button>
+        </h2>
+    </div>
+    <app-rgi-register [idtransaction]="idtransaction" origin="for-registry"></app-rgi-register>
+</div>
+

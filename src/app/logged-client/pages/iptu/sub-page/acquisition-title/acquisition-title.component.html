@@ -1,0 +1,119 @@
+<div class="card">
+    <div class="card-header" id="headingChooseRegistry">
+        <h2 class="mb-0">
+            <button class="btn btn-link btn-block text-left collapsed" type="button" data-toggle="collapse" data-target="#collapseChooseRegistry" aria-expanded="false" aria-controls="collapseChooseRegistry">
+                IPTU
+            </button>
+        </h2>
+    </div>
+    <div id="collapseChooseRegistry" class="collapse show" aria-labelledby="headingChooseRegistry" data-parent="#accordionExample">
+        <div class="card-body">
+            <form class="needs-validation" [formGroup]="form" (ngSubmit)="onSubmit()">
+                <div class="form-row">
+                    <div class="col-md-6">
+                        <label for="txtRegistryNumber" id="lblRegistryNumber">Cartório</label>
+                        <input type="number" name="txtRegistryNumber" id="txtRegistryNumber" [class]="inputValidation"
+                            formControlName="registryNumberFormControl"
+                            [class.is-invalid]="registryNumberFormControl.dirty && registryNumberFormControl.invalid"
+                            appForbiddenName="bob" 
+                            [ngClass]="{'is-valid': isRegistryNumberValid}" (input)="registryNumberCheck($event)"/>
+                        <div class="invalid-feedback">
+                            <small *ngIf="registryNumberFormControl.errors?.required" class="text-danger">Campo
+                                Obrigatório</small>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="txtRegistryNumber" id="lblRegistryNumber">Ofício</label>
+                        <input type="number" name="txtRegistryNumber" id="txtRegistryNumber" [class]="inputValidation"
+                            formControlName="registryNumberFormControl"
+                            [class.is-invalid]="registryNumberFormControl.dirty && registryNumberFormControl.invalid"
+                            appForbiddenName="bob" 
+                            [ngClass]="{'is-valid': isRegistryNumberValid}" (input)="registryNumberCheck($event)"/>
+                        <div class="invalid-feedback">
+                            <small *ngIf="registryNumberFormControl.errors?.required" class="text-danger">Campo Obrigatório</small>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="txtRegistryNumber" id="lblRegistryNumber">Livro</label>
+                        <input type="number" name="txtRegistryNumber" id="txtRegistryNumber" [class]="inputValidation"
+                            formControlName="registryNumberFormControl"
+                            [class.is-invalid]="registryNumberFormControl.dirty && registryNumberFormControl.invalid"
+                            appForbiddenName="bob" 
+                            [ngClass]="{'is-valid': isRegistryNumberValid}" (input)="registryNumberCheck($event)"/>
+                        <div class="invalid-feedback">
+                            <small *ngIf="registryNumberFormControl.errors?.required" class="text-danger">Campo Obrigatório</small>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="txtRegistryNumber" id="lblRegistryNumber">Folha</label>
+                        <input type="string" name="txtRegistryNumber" id="txtRegistryNumber" [class]="inputValidation"
+                            formControlName="registryNumberFormControl"
+                            [class.is-invalid]="registryNumberFormControl.dirty && registryNumberFormControl.invalid"
+                            appForbiddenName="bob" 
+                            [ngClass]="{'is-valid': isRegistryNumberValid}" (input)="registryNumberCheck($event)"/>
+                        <div class="invalid-feedback">
+                            <small *ngIf="registryNumberFormControl.errors?.required" class="text-danger">Campo Obrigatório</small>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="txtRegistryNumber" id="lblRegistryNumber">Data</label>
+                        <input type="date" name="txtRegistryNumber" id="txtRegistryNumber" [class]="inputValidation"
+                            formControlName="registryNumberFormControl"
+                            [class.is-invalid]="registryNumberFormControl.dirty && registryNumberFormControl.invalid"
+                            appForbiddenName="bob" 
+                            [ngClass]="{'is-valid': isRegistryNumberValid}" (input)="registryNumberCheck($event)"/>
+                        <div class="invalid-feedback">
+                            <small *ngIf="registryNumberFormControl.errors?.required" class="text-danger">Campo Obrigatório</small>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="txtRegistryNumber" id="lblRegistryNumber">Valor da transação</label>
+                        <input type="number" name="txtRegistryNumber" id="txtRegistryNumber" [class]="inputValidation"
+                            formControlName="registryNumberFormControl"
+                            [class.is-invalid]="registryNumberFormControl.dirty && registryNumberFormControl.invalid"
+                            appForbiddenName="bob" 
+                            [ngClass]="{'is-valid': isRegistryNumberValid}" (input)="registryNumberCheck($event)"/>
+                        <div class="invalid-feedback">
+                            <small *ngIf="registryNumberFormControl.errors?.required" class="text-danger">Campo Obrigatório</small>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="txtRegistryNumber" id="lblRegistryNumber">Imposto Transmissão</label>
+                        <input type="number" name="txtRegistryNumber" id="txtRegistryNumber" [class]="inputValidation"
+                            formControlName="registryNumberFormControl"
+                            [class.is-invalid]="registryNumberFormControl.dirty && registryNumberFormControl.invalid"
+                            appForbiddenName="bob" 
+                            [ngClass]="{'is-valid': isRegistryNumberValid}" (input)="registryNumberCheck($event)"/>
+                        <div class="invalid-feedback">
+                            <small *ngIf="registryNumberFormControl.errors?.required" class="text-danger">Campo Obrigatório</small>
+                        </div>
+                    </div>
+
+                    
+                    <div class="col-md-6">
+                        <label for="txtRegistryNumber" id="lblRegistryNumber">Número da Guia</label>
+                        <input type="number" name="txtRegistryNumber" id="txtRegistryNumber" [class]="inputValidation"
+                            formControlName="registryNumberFormControl"
+                            [class.is-invalid]="registryNumberFormControl.dirty && registryNumberFormControl.invalid"
+                            appForbiddenName="bob" 
+                            [ngClass]="{'is-valid': isRegistryNumberValid}" (input)="registryNumberCheck($event)"/>
+                        <div class="invalid-feedback">
+                            <small *ngIf="registryNumberFormControl.errors?.required" class="text-danger">Campo Obrigatório</small>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12">
+                        <div class="col-md-12">
+                            <button class="btn-ifacilita-blue">Salvar</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

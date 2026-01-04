@@ -1,0 +1,116 @@
+<div class="card">
+    <div class="card-header" id="headingConfirmItbi " class="padding-title-accordion">
+        <h2 class="mb-0 justify-content-start">
+            <button class="btn btn-link btn-block text-left collapsed font-title-accordion" type="button"
+                data-toggle="collapse" data-target="#collapseConfirmItbi" aria-expanded="false"
+                aria-controls="collapseConfirmItbi">
+                Pré validação do ITBI-SP&nbsp;&nbsp;
+            </button>
+        </h2>
+    </div>
+    <div id="collapseConfirmItbi" *ngIf="itbi" class="collapse show" aria-labelledby="headingConfirmItbi"
+        data-parent="#accordionExample">
+
+        <div class="card-body">
+            <div class="margin-table table-div">
+                <div class="row pl-3 ">
+                    <div class="col-md-4 border-tr collum-width1">
+                        <label class="label1" for="">DATA DE VENCIMENTO</label>
+                    </div>
+                    <div class="col-md-8 border-tr collum-width" style="background-color: #FFFF;">
+                        <label class="label2" for="" *ngIf="itbi.calculation">{{itbi.calculation.dateDue |
+                            date:"dd/MM/yyyy"}}</label>
+                    </div>
+                </div>
+                <div class="row pl-3 ">
+                    <div class="col-md-4 border-tr collum-width1">
+                        <label class="label1" for="">VALOR VENAL DE REFERÊNCIA</label>
+                    </div>
+                    <div class="col-md-8 border-tr collum-width" style="background-color: #FFFF;">
+                        <label class="label2" for="" *ngIf="itbi.calculation">{{itbi.calculation.valueRef|
+                            currency:'BRL':true:'1.2-2'}}</label>
+                    </div>
+                </div>
+                <div class="row pl-3">
+                    <div class="col-md-4 border-tr collum-width1">
+                        <label class="label1" for="">BASE DE CÁLCULO ADOTADA</label>
+                    </div>
+                    <div class="col-md-8 border-tr collum-width" style="background-color: #FFFF;">
+                        <label class="label2" for="" *ngIf="itbi.calculation">{{itbi.calculation.calculationBase|
+                            currency:'BRL':true:'1.2-2'}}</label>
+                    </div>
+                </div>
+                <div class="row pl-3">
+                    <div class="col-md-4 border-tr collum-width1">
+                        <label class="label1" for="">IMPOSTO</label>
+                    </div>
+                    <div class="col-md-8 border-tr collum-width" style="background-color: #FFFF;">
+                        <label class="label2" for="" *ngIf="itbi.calculation">{{itbi.calculation.interest|
+                            currency:'BRL':true:'1.2-2'}}</label>
+                    </div>
+                </div>
+
+                <div class="row pl-3">
+                    <div class="col-md-4 border-tr collum-width1">
+                        <label class="label1" for="">MULTA</label>
+                    </div>
+                    <div class="col-md-8 border-tr collum-width" style="background-color: #FFFF;">
+                        <label class="label2" for="" *ngIf="itbi.calculation">{{itbi.calculation.fine|
+                            currency:'BRL':true:'1.2-2'}}</label>
+                    </div>
+                </div>
+
+                <div class="row pl-3">
+                    <div class="col-md-4 border-tr collum-width1">
+                        <label class="label1" for="">JUROS</label>
+                    </div>
+                    <div class="col-md-8 border-tr collum-width" style="background-color: #FFFF;">
+                        <label class="label2" for="" *ngIf="itbi.calculation">{{itbi.calculation.tax|
+                            currency:'BRL':true:'1.2-2'}}</label>
+                    </div>
+                </div>
+
+                <div class="row pl-3">
+                    <div class="col-md-4 border-tr collum-width1">
+                        <label class="label1" for="">ATUALIZAÇÃO MONETÁRIA</label>
+                    </div>
+                    <div class="col-md-8 border-tr collum-width" style="background-color: #FFFF;">
+                        <label class="label2" for="" *ngIf="itbi.calculation">{{itbi.calculation.correction|
+                            currency:'BRL':true:'1.2-2'}}</label>
+                    </div>
+                </div>
+
+                <div class="row pl-3">
+                    <div class="col-md-4 border-tr collum-width1">
+                        <label class="label1" for="">TOTAL</label>
+                    </div>
+                    <div class="col-md-8 border-tr collum-width" style="background-color: #FFFF;">
+                        <label class="label2" for="" *ngIf="itbi.calculation">{{itbi.calculation.total |
+                            currency:'BRL':true:'1.2-2'}}</label>
+                    </div>
+                </div>
+
+            </div>
+            <br>
+            <br>
+            <div style="margin-left: 1px;">
+                <a href="javascript:" (click)="ApproveITBI()" *ngIf="!itbi.urlBillet && isSeller()"
+                    class="btn-ifacilita-blue  mr-3">Confirmar
+                    geração do ITBI</a>
+
+                <a class="btn-ifacilita-blue  mr-3" (click)="editItbi()" *ngIf="!itbi.urlBillet && isSeller()"
+                    style="background-color: #fff;color: #0056b3 ;  border: 1px solid #0056b3; cursor: pointer;">Editar</a>
+
+                <a class="btn-ifacilita-blue  mr-3" (click)="openBillet()" *ngIf="itbi.urlBillet"
+                    style="background-color: #fff;color: #0056b3 ;  border: 1px solid #0056b3; cursor: pointer;">Baixar
+                    Boleto</a>
+
+                <a class="btn-ifacilita-blue  mr-3" (click)="confirmItbiDataBuyer()" *ngIf="isBuyer()"
+                    style="background-color: #fff;color: #0056b3 ;  border: 1px solid #0056b3; cursor: pointer;">
+                    Confirmar Dados Recebidos
+                </a>
+            </div>
+        </div>
+
+    </div>
+</div>

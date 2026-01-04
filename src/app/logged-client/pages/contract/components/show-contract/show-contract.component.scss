@@ -1,0 +1,36 @@
+.card{
+    margin: 20px;
+
+    .card-header{
+        button{
+            font-size: x-large;
+            color: black;
+            outline: 0px auto -webkit-focus-ring-color;
+            outline: none;
+            box-shadow: none;
+        }
+    }
+
+    .collapse{
+        border-top: 1px solid #DEDEDE;
+    }
+
+    ngx-dropzone{
+        background-color: #03346F0F;
+        border:2px dashed #03346F80;
+    }
+}
+
+@media (max-width: 414px) {
+    label {
+        margin-top: 0px;
+        color: #225B68;
+        }
+    
+        .noDecoreted {
+            margin-top: 0px;
+            color: #225B68;
+            text-decoration: none;
+            }
+    }
+

@@ -1,0 +1,26 @@
+header {
+    .icon {
+        display: inline-block;
+        vertical-align: top;
+        img {
+            margin: 5px 10px 0px 0px;
+            height: 40px;
+        }
+    }
+    .description {
+        vertical-align: top;
+        display: inline-block;
+        h6 {
+            color: #333333BF;
+            line-height: 0.9;
+        }
+        h3 {
+            font-weight: 900;
+            line-height: 0.9;
+        }
+    }
+}
+
+.filter-green {
+    filter: invert(100%) sepia(93%) saturate(1352%) hue-rotate(87deg) brightness(119%) contrast(119%);
+}

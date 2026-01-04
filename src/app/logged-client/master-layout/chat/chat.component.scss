@@ -1,0 +1,124 @@
+.chat-panel{
+    position: fixed;
+    width: 317px;
+    height: 346px;
+    bottom: 0px;
+    right: 50px;
+    background: #FFFFFF 0% 0% no-repeat padding-box;
+    box-shadow: 0px 3px 10px #00000033;
+
+    .header{
+        height: 50px;
+        background-color: #03346F;
+        color: white;
+        border-radius: 8px 8px 0px 0px;
+
+        .icon{
+            display: inline-block;
+            margin: 5px 10px 5px 15px;
+            vertical-align: top;
+        }
+        .name{
+            display: inline-block;
+            font-size: 16px;
+            margin-top: 15px;
+            vertical-align: top;
+        }
+        .btn-close{
+            
+            color: white;
+            vertical-align: top;
+            margin: 15px 15px 0px 0px;
+            float: right;
+            cursor: pointer;
+        }
+    }
+    
+    .content{
+        height: 216px;
+
+        .name{
+            font-size: 10px;
+            color: #03346F;
+            display: inline-block;
+            font-weight: 900;
+            display: inline-block;
+            width: calc(100% - 32px);
+        }
+
+        .date{
+            display: inline-block;
+            width: 32px;
+        }
+
+        .recived{
+            background-color: #E5F6ED;
+            width: 216px;
+            float: right;
+            margin: 5px 20px;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: left;
+            position: relative;
+            font-size: 12px;
+        }
+
+        .recived:before {
+            content: "";
+            width: 0px;
+            height: 0px;
+            position: absolute;
+            border-left: 15px solid #E5F6ED;
+            border-right: 15px solid transparent;
+            border-top: 15px solid #E5F6ED;
+            border-bottom: 15px solid transparent;
+            right: -16px;
+            top: 0px;
+          }
+
+        .sended{
+            background-color: #EBEFF4;
+            float: left;
+            width: 216px;
+            margin: 5px 20px;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: left;
+            position: relative;
+            font-size: 12px;
+            
+        }
+
+        .sended:before {
+            content: "";
+            width: 0px;
+            height: 0px;
+            position: absolute;
+            border-left: 15px solid transparent;
+            border-right: 15px solid #EBEFF4;
+            border-top: 15px solid #EBEFF4;
+            border-bottom: 15px solid transparent;
+            left: -16px;
+            top: 0px;
+          }
+    }
+
+    .footer{
+        height: 80px;
+        padding: 20px;
+    }
+
+    .input-group-text {
+
+        background-color: white; 
+        border: 1px solid #D0D0D099;
+        border-left: none;
+    }
+
+    .form-control{
+        border: 1px solid #D0D0D099;
+        border-right: none;
+        background-color: white;
+        font-size: 13px;
+    }
+}

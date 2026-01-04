@@ -1,0 +1,74 @@
+<div class="row">
+    <div class="col-12">
+        <div class="header">
+            <div class="icon">
+                <img src="assets/images/icon09.png" />
+            </div>
+            <div class="description">
+                <h6>Etapa 5 / 6</h6>
+                <h3>Escritura</h3>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="panel-disabled" *ngIf="!isEnabled">
+    Favor finalizar a etapa de <br/>Cadastro de Cliente;
+</div>
+<div class="row">
+    <div class="col-12 col-lg-7 col-xl-9">
+        <div class="accordion" id="accordionExample">
+        <app-upload-rg></app-upload-rg>
+            <app-upload-rg-conjuge *ngIf="haveSpouse()"></app-upload-rg-conjuge>
+            <app-upload-cpf></app-upload-cpf>
+            <app-upload-cpf-conjuge *ngIf="haveSpouse()"></app-upload-cpf-conjuge>
+            <app-wedding-certificate *ngIf="haveSpouse()"></app-wedding-certificate> 
+            <div  *ngFor="let certificationItem of certifications">
+                
+                <app-upload-certification certificateName="{{certificationItem.certificateName}}" ></app-upload-certification>
+            </div>
+            
+            <br/><br/>
+            <div style="text-align: right;">
+                <a class="btn btn-next enviar" [routerLink]="['/logged-contract', 'contract-registry']" routerLinkActive="router-link-active">Enviar e Prosseguir &nbsp;&nbsp;<img src="assets/icons/Path 419.svg"/> </a>
+
+            </div>
+
+        </div>
+    </div>
+    <div class="col-lg-5 col-xl-3 d-none d-lg-block">
+        <div class="list-tasks">
+            <div class="my-tasks card">
+                <h6 *ngIf="isSeller() || isBroker()">Atividades do vendedor</h6>
+                <h6 *ngIf="isBuyer()">Minhas tarefas</h6>
+                <hr>
+                <ul>
+                    <li class="{{getTask(2)}}">Carregar copia de documentos pessoais e do imóvel</li>
+                    <!-- <li class="{{getTask(10)}}">Ler a minuta, aceitando favor assinar (Via DocuSign)</li>
+                    <li class="{{getTask(1035)}}">Confirmar recebimento do Sinal</li> -->
+                </ul>
+            </div>
+            <div class="other-tasks card">
+                <h6 *ngIf="isBuyer() || isBroker()">Atividades do comprador</h6>
+                <h6 *ngIf="isSeller()">Minhas tarefas</h6>
+                <hr>
+                <ul>
+                    <li class="{{getTask(4)}}">Carregar os documentos pessoais na plataforma</li>
+<!--                     <li class="{{getTask(12)}}">Ler a minuta, aceitando favor assinar (Via DocuSign)</li>
+                    <li class="{{getTask(13)}}">Envio do comprovante de pagamento do sinal</li> -->
+
+                </ul>
+            </div>
+            <div class="app-tasks card">
+                <h6>Atividades do iFacilita</h6>
+                <hr>
+                <ul>
+<!--                     <li class="{{getTask(8)}}">Plataforma dispõe o documento referente ao sinal</li>
+                    <li class="{{getTask(14)}}">Preparar a minuta e enviamos para seu e-mail, para o vendedor e/ou corretor
+                    </li>
+                    <li class="{{getTask(15)}}">Conforme pré acordado na promessa, etapa de certidões é iniciada(dias)
+                    </li> -->
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,24 @@
+<div class="row">
+    <div class="col-12">
+        <div class="header">
+            <div class="icon">
+                <img src="assets/icons/icon rgi.svg" />
+            </div>
+            <div class="description">
+                <h3>RGI</h3>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="card">
+
+    <app-eprotocolo [rpaKey]="rpaKey"></app-eprotocolo>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div style="text-align: right;">
+            <a class="btn btn-next" [routerLink]="['/logged-rgi', 'step-completed', 'for-rgi']" routerLinkActive="router-link-active">Próximo &nbsp;&nbsp;<img src="assets/icons/Path 419.svg"/></a>
+        </div>
+    </div>
+</div>

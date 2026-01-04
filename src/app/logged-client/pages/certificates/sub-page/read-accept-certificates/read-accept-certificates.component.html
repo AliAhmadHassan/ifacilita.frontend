@@ -1,0 +1,57 @@
+<div class="row">
+    <div class="col-12">
+        <div class="header">
+            <div class="icon">
+                <img src="assets/icons/icon-certificates.svg" />
+            </div>
+            <div class="description">
+                <h6>Etapa 3 / 6</h6>
+                <h3>Certidões</h3>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-12 col-lg-7 col-xl-9">
+        <div class="accordion" id="accordionExample">
+            <app-list-certificates *ngIf="step == 0"></app-list-certificates>
+            <app-certificates-payment-voucher *ngIf="step == 1"></app-certificates-payment-voucher>
+            <app-wait-certificates *ngIf="step == 2"></app-wait-certificates>
+            <app-read-accept *ngIf="step == 3"></app-read-accept>
+        </div>
+    </div>
+    <div class="col-lg-5 col-xl-3 d-none d-lg-block">
+        <div class=" list-tasks ">
+            <div class="my-tasks card ">
+                <h6 *ngIf="isBuyer() || isBroker()">Atividades do vendedor</h6>
+                <h6 *ngIf="isSeller() ">Minhas tarefas</h6>
+                <hr>
+                <ul>
+                    <li class="{{getTask(16)}} ">Aguardar recebimento das certidões</li>
+                    <li class="{{getTask(17)}} ">Ler as certidões e aceite dos termos</li>
+                </ul>
+            </div>
+            <div class="other-tasks card ">
+                <h6 *ngIf="isSeller() || isBroker()">Atividades do comprador</h6>
+                <h6 *ngIf="isBuyer() ">Minhas tarefas</h6>
+                <hr>
+                <ul>
+                    <li class="{{getTask(18)}} ">Aguardar recebimento das certidões</li>
+                    <li class="{{getTask(19)}} ">Ler as certidões e aceite dos termos</li>
+                </ul>
+            </div>
+            <div class="app-tasks card ">
+                <h6>Atividades do iFacilita</h6>
+                <hr>
+                <ul>
+                    <li class="{{getTask(20)}} ">Acesso ao https://e-cartoriorj.com.br/</li>
+                    <li class="{{getTask(21)}} ">Envio do boleto e-cartórios para o vendedor</li>
+                    <li class="{{getTask(22)}} ">Notificar todos os envolvidos com o prazo das certidões</li>
+                    <li class="{{getTask(23)}} ">Aguardando disponibilidade das certidões do e-cartório</li>
+                    <li class="{{getTask(24)}} ">Pré analise eletrônica dos documentos</li>
+                    <li class="{{getTask(25)}} ">Documentos disponíveis para conferencia</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

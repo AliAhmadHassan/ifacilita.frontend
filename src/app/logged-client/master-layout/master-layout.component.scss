@@ -1,0 +1,109 @@
+.menu {
+    padding-left: 0px !important;
+}
+
+.content {
+    min-height: calc(100vh - 170px);
+    margin-top: 90px;
+    padding-bottom: 50px;
+    background-color: #F2F5F8;
+}
+
+.background {
+    background-color: #F2F5F8;
+    width: 100%;
+    /* min-height: calc(100vh - 150px); */
+    height: calc(100vh - 60px);
+    vertical-align: top;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.chat {
+    display: inline-block;
+    position: fixed;
+    bottom: 60px;
+    right: 50px;
+    text-align: center;
+}
+
+.btn-chat-ifacilita div {
+    background-color: white;
+    border-radius: 50px;
+    height: 45px;
+    width: 45px;
+    display: inline-block;
+}
+
+.btn-chat-ifacilita img {
+    height: 45px;
+    width: 20px;
+}
+
+.chat img,
+.btn-chat-ifacilita div {
+    margin-bottom: 5px;
+}
+
+.btn-chat-close {
+    width: 45px;
+    height: 45px;
+    background-color: #03346F;
+    color: white;
+    border-radius: 25px;
+    font-size: x-large;
+    padding-top: 5px;
+    margin-bottom: 12px;
+    margin-right: 7px;
+    -webkit-box-shadow: 0px 0px 5px 0px rgba(0, 0, 0, 0.75);
+    -moz-box-shadow: 0px 0px 5px 0px rgba(0, 0, 0, 0.75);
+    box-shadow: 0px 0px 5px 0px rgba(0, 0, 0, 0.75);
+}
+
+app-master-layout-header {
+    width: 100%;
+    height: 60px;
+    position: fixed;
+    z-index: 100;
+}
+
+app-master-layout-navigation {
+    display: inline-block;
+    vertical-align: top;
+    width: 100%;
+    margin-top: 60px;
+    height: calc(100vh - 60px);
+}
+
+.menu-mobile-visible {
+    display: block !important;
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    z-index: 999999;
+    width: 70%;
+    app-master-layout-navigation {
+        margin-top: 0px;
+        height: calc(100vh);
+    }
+}
+
+
+/* 
+@media (max-width: 414px) {
+    .background {
+        background-color: #F2F5F8;
+        height: 100%;
+        padding: 0px;
+        width: 100%;
+        display: inline-block;
+        vertical-align: top;
+    }
+    app-master-layout-navigation {
+        display: inline-block;
+        vertical-align: top;
+        width: 0;
+        margin-top: 0px;
+        height: calc(100vh - 60px);
+    }
+} */

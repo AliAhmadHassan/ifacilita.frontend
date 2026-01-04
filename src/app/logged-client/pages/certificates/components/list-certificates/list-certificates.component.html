@@ -1,0 +1,43 @@
+
+<app-step-help description="Abaixo está a lista de certidões necessárias para que a transação siga adiante. Elas garantem que imóvel e vendedor estão em dia com suas obrigações. Todos de acordo, o vendedor gera abaixo um boleto para pagamento dessas certidões.
+"> </app-step-help>
+
+<div class="card">
+    <div class="card-header" id="headingListCertificates">
+        <h2 class="mb-0">
+            <button class="btn btn-link btn-block text-left collapsed" type="button" data-toggle="collapse" data-target="#collapseListCertificates" aria-expanded="false" aria-controls="collapseListCertificates">
+                Relação das certidões necessárias (do vendedor e do ímovel)
+            </button>
+        </h2>
+    </div>
+    <div id="collapseListCertificates" class="collapse show" aria-labelledby="headingListCertificates" data-parent="#accordionExample">
+        <div class="card-body col-md-12">
+            <table>
+
+                <tr class="line-certificates" *ngFor="let transactionCertification of transactionCertifications">
+                    <td class="icon"><img src="../../../../../../assets/icons/removeredeye_outline.svg" /></td>
+                    <td class="text">{{transactionCertification.certificateName}}</td>
+                    <td class="value-table text-right" *ngIf="transactionCertification.value != 0">{{transactionCertification.value | currency }}</td>
+                    <td class="value-table text-right" *ngIf="transactionCertification.value == 0">Cortesia</td>
+                </tr>
+                <tr class="vlr-total-value">
+                    <td colspan="2" class="description"><br/><h4>Valor do kit de Certidões: </h4></td>
+                    <td class="final-value"><h4 style="font-size: 19px;">{{getTotalValue() | currency}}</h4></td>
+                </tr>
+            </table>
+
+
+
+            <hr>
+
+            <div class="d-flex justify-content-start">
+                <div class="pr-4">
+                    <a href="javascript:" class="btn-ifacilita-blue" (click)="requestBillet()" *ngIf="isSeller() || isBroker()">Gerar boleto para pagamento do kit</a>
+                </div>
+                <div class="">
+                    <a href="javascript:" class="btn-withe" (click)="downloadBillet()" *ngIf="isSeller() || isBroker()">Enviar comprovante de pagamento do kit</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,304 @@
+<div class="card">
+    <div class="card-header" id="headingOne">
+        <h2 class="mb-0">
+            <button class="btn btn-link btn-block text-left" type="button" data-toggle="collapse"
+                data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                Imóvel
+            </button>
+        </h2>
+    </div>
+    <div>
+        <div class="card-body">
+            <div class="form-row justify-content-xl-start">
+                <h6 class="textaligh font-weight-bold ">Dados complementares
+
+                </h6>
+
+                <div class="line-inscription-desktop"></div>
+
+
+            </div>
+            <div class="form-row">
+
+                <div class="col-12 col-sm-6 col6padding">
+
+                    <div class="form-row">
+                        <label class="mb-0" for="txtInscricaoMunicipal" id="lblInscricaoMunicipal"> Nº
+                            Quartos</label>
+                        <select class="form-control w-100" name="txtBedRooms" id="txtBedRooms"
+                            [(ngModel)]="patrimony.bedrooms">
+                            <option [ngValue]=1>1</option>
+                            <option [ngValue]=2>2</option>
+                            <option [ngValue]=3>3</option>
+                            <option [ngValue]=4>4</option>
+                            <option [ngValue]=5>5</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <label class="mb-0" for="txtInscricaoMunicipal" id="lblInscricaoMunicipal">Nº de Banheiros
+                            (Exeto de servico)</label>
+                        <select class="form-control" name="ddlBathroomsExceptMaids" id="ddlBathroomsExceptMaids"
+                            [(ngModel)]="patrimony.bathroomsExceptForMaids">
+                            <option [ngValue]=1>1</option>
+                            <option [ngValue]=2>2</option>
+                            <option [ngValue]=3>3</option>
+                            <option [ngValue]=4>4</option>
+                            <option [ngValue]=5>5</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <label class="mb-0" for="txtInscricaoMunicipal" id="lblInscricaoMunicipal">Nº vagas na
+                            escritura</label>
+                        <select class="form-control" name="ddlNumberCarSpaces" id="exampleFormControlSelect1"
+                            [(ngModel)]="patrimony.numberOfCarSpaces">
+                            <option [ngValue]=1>1</option>
+                            <option [ngValue]=2>2</option>
+                            <option [ngValue]=3>3</option>
+                            <option [ngValue]=4>4</option>
+                            <option [ngValue]=5>5</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <label class="mb-0" for="txtInscricaoMunicipal" id="lblInscricaoMunicipal">Posição do
+                            Pavimento</label>
+                        <select class="form-control" name="ddlFloorPosition" id="ddlFloorPosition"
+                            [(ngModel)]="patrimony.floorPosition">
+                            <option [ngValue]=1>1</option>
+                            <option [ngValue]=2>2</option>
+                            <option [ngValue]=3>3</option>
+                            <option [ngValue]=4>4</option>
+                            <option [ngValue]=5>5</option>
+                            <option [ngValue]=6>6</option>
+                            <option [ngValue]=7>7</option>
+                            <option [ngValue]=8>8</option>
+                            <option [ngValue]=9>9</option>
+                            <option [ngValue]=10>10</option>
+                            <option [ngValue]=11>11</option>
+                            <option [ngValue]=12>12</option>
+                            <option [ngValue]=13>13</option>
+                            <option [ngValue]=14>14</option>
+                            <option [ngValue]=15>15</option>
+                        </select>
+                    </div>
+
+
+                    <!-- <div class="form-row">
+                        <label class="mb-0" for="txtInscricaoMunicipal">Comprador</label>
+                        <select class="form-control" name="ddlIdPatrimonyAcquirerType" id="ddlIdPatrimonyAcquirerType"
+                            [(ngModel)]="patrimony.idPatrimonyAcquirerType">
+                            <option [ngValue]=1>único adquirente</option>
+                            <option [ngValue]=2>e seu marido/sua mulher</option>
+                            <option [ngValue]=3>e outro</option>
+                            <option [ngValue]=4>e outra</option>
+                            <option [ngValue]=5>e outros</option>
+                        </select>
+                    </div> -->
+
+
+
+                </div>
+
+                <div class="col-12 col-sm-6">
+                    <div class="form-row2">
+                        <div class="col-md-12 p-0">
+                            <label class="mb-0" for="txtInscricaoMunicipal"
+                                id="lblInscricaoMunicipal">Dependência</label>
+                        </div>
+
+
+                        <div class="radio-margin" style="display: flex;
+                        flex-wrap: wrap">
+                            <div class="mr-3">
+                                <input type="radio" id="rdbDependencia_true" name="rdbDelendencia" [value]=true
+                                    [(ngModel)]="patrimony.dependent">
+                                <label class="pl-1" for="male">Sim</label>
+                            </div>
+                            <div class="ml-3">
+                                <input type="radio" id="rdbDependencia_false" name="rdbDelendencia" [value]=false
+                                    [(ngModel)]="patrimony.dependent">
+                                <label class="pl-1" for="male">Não</label>
+                            </div>
+                        </div>
+
+
+                    </div>
+
+                    <div class="form-row2">
+                        <div class="col-md-12 p-0">
+                            <label class="mb-0" for="txtInscricaoMunicipal" id="lblInscricaoMunicipal">Banheiro de
+                                Serviço</label>
+                        </div>
+
+
+                        <div class="radio-margin" style="display: flex;
+                            flex-wrap: wrap">
+                            <div class="mr-3">
+                                <input type="radio" id="rdbBaidBathroom_true" name="rdbBaidBathroom" [value]=true
+                                    [(ngModel)]="patrimony.maidBathroom">
+                                <label class="pl-1" for="male">Sim</label>
+                            </div>
+                            <div class="ml-3">
+                                <input type="radio" id="rdbBaidBathroom_false" name="rdbBaidBathroom" [value]=false
+                                    [(ngModel)]="patrimony.maidBathroom">
+                                <label class="pl-1" for="male">Não</label>
+                            </div>
+                        </div>
+
+
+                    </div>
+
+                    <div class="form-row3">
+                        <div class="col-md-12 p-0">
+                            <label class="mb-0" for="txtInscricaoMunicipal" id="lblInscricaoMunicipal">Imóvel
+                                foreiro</label>
+                        </div>
+
+
+                        <div class="radio-margin" style="display: flex;
+                            flex-wrap: wrap">
+                            <div class="mr-3">
+                                <input type="radio" id="rdbForeiroProperty_true" name="rdbForeiroProperty" [value]=true
+                                    [(ngModel)]="patrimony.foreiroProperty">
+                                <label class="pl-1" for="male">Sim</label>
+                            </div>
+                            <div class="ml-3">
+                                <input type="radio" id="rdbForeiroProperty_false" name="rdbForeiroProperty"
+                                    [value]=false [(ngModel)]="patrimony.foreiroProperty">
+                                <label class="pl-1" for="male">Não</label>
+                            </div>
+                        </div>
+
+
+                    </div>
+
+                    <div class="form-row4">
+                        <div class="col-md-12 p-0">
+                            <label class="mb-0" for="txtInscricaoMunicipal" id="lblInscricaoMunicipal">Varanda</label>
+                        </div>
+
+
+                        <div class="radio-margin" style="display: flex;
+                            flex-wrap: wrap">
+                            <div class="mr-3">
+                                <input type="radio" id="rdbBalcony_true" name="rdbBalcony" [value]=true
+                                    [(ngModel)]="patrimony.balcony">
+                                <label class="pl-1" for="male">Sim</label>
+                            </div>
+                            <div class="ml-3">
+                                <input type="radio" id="rdbBalcony_false" name="rdbBalcony" [value]=false
+                                    [(ngModel)]="patrimony.balcony">
+                                <label class="pl-1" for="male">Não</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="col-12 col-xl-6 col6padding">
+
+                        <div class="form-row">
+                            <label class="mb-0 mt-0" for="txtInscricaoMunicipal">Comprador</label>
+                            <select class="form-control" name="ddlIdPatrimonyAcquirerType"
+                                id="ddlIdPatrimonyAcquirerType" [(ngModel)]="patrimony.idPatrimonyAcquirerType">
+                                <option [ngValue]=1>único adquirente</option>
+                                <option [ngValue]=2>e seu marido/sua mulher</option>
+                                <option [ngValue]=3>e outro</option>
+                                <option [ngValue]=4>e outra</option>
+                                <option [ngValue]=5>e outros</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="col-12 col-xl-6">
+                        <div class="form-row col6padding">
+                            <label class="mb-0 mt-0" for="txtInscricaoMunicipal">Vendedor</label>
+                            <select class="form-control" name="ddlIdPatrimonyTransmitterType"
+                                id="ddlIdPatrimonyTransmitterType" [(ngModel)]="patrimony.idPatrimonyTransmitterType">
+                                <option [ngValue]=1>único adquirente</option>
+                                <option [ngValue]=2>e seu marido/sua mulher</option>
+                                <option [ngValue]=3>e outro</option>
+                                <option [ngValue]=4>e outra</option>
+                                <option [ngValue]=5>e outros</option>
+                            </select>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="card-body2">
+                    <div class="form-row justify-content-xl-start">
+                        <h6 class="textaligh font-weight-bold ">Dados condominio
+
+                        </h6>
+                        <div class="line-inscription-desktop2"></div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 " style="padding-left: 20px;">
+                            <div class="form-row">
+                                <div class="col-md-12 p-0">
+                                    <label class="mb-0" for="txtInscricaoMunicipal" id="lblInscricaoMunicipal">Area de
+                                        lazer</label>
+                                </div>
+
+
+                                <div class="radio-padding" style="display: flex;
+                                flex-wrap: wrap">
+                                    <div class="mr-3">
+                                        <input type="radio" id="rdbRecreationArea_true" name="rdbRecreationArea"
+                                            [value]=true [(ngModel)]="patrimony.recreationArea">
+                                        <label class="pl-1" for="male">Sim</label>
+                                    </div>
+                                    <div class="ml-3">
+                                        <input type="radio" id="rdbRecreationArea_false" name="rdbRecreationArea"
+                                            [value]=false [(ngModel)]="patrimony.recreationArea">
+                                        <label class="pl-1" for="male">Não</label>
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 p-1 padding-elevador">
+                            <div class="form-row p-0">
+                                <div class="col-md-12 p-0">
+                                    <label class="mb-0" for="txtInscricaoMunicipal"
+                                        id="lblInscricaoMunicipal">Elevador</label>
+                                </div>
+
+
+                                <div style="display: flex;
+                                flex-wrap: wrap">
+                                    <div class="mr-3">
+                                        <input type="radio" id="rdbElevator_true" name="rdbElevator" [value]=true
+                                            [(ngModel)]="patrimony.elevator">
+                                        <label class="pl-1" for="male">Sim</label>
+                                    </div>
+                                    <div class="ml-3">
+                                        <input type="radio" id="rdbElevator_false" name="rdbElevator" [value]=false
+                                            [(ngModel)]="patrimony.elevator">
+                                        <label class="pl-1" for="male">Não</label>
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="col-md-12 mt-4">
+                    <a href="javascript:" (click)="save()" class="btn btn-ifacilita-blue">Salvar</a>
+                </div>
+
+
+            </div>
+        </div>
+    </div>

@@ -1,0 +1,91 @@
+.card {
+  .card-header {
+    button {
+      font-size: x-large;
+      color: black;
+      outline: 0px auto -webkit-focus-ring-color;
+      outline: none;
+      box-shadow: none;
+    }
+  }
+  .collapse {
+    border-top: 1px solid #dedede;
+  }
+  .inputDigitable {
+    top: 10px;
+  }
+}
+
+.card-body2 {
+  flex: 1 1 auto;
+  min-height: 1px;
+}
+
+.line-inscription-desktop {
+  background-image: url("/assets/images/line.png");
+  width: calc(100% - 300px);
+  height: 20px;
+  display: inline-block;
+  margin-left: 6px;
+  background-position-y: -4px;
+}
+
+.line-inscription-desktop2 {
+  background-image: url("/assets/images/line.png");
+  width: calc(100% - 152px);
+  height: 20px;
+  display: inline-block;
+  margin-left: 6px;
+  background-position-y: -4px;
+}
+
+.marginline {
+  margin-bottom: 20px;
+}
+
+.form-row2 {
+  margin: 18px 0px;
+}
+
+.form-row3 {
+  margin: 11px 0px;
+}
+
+.form-row4 {
+  margin: 11px 0px;
+}
+
+.col6padding {
+  padding-right: 70px;
+}
+
+@media (max-width: 414px) {
+  label {
+    margin-top: 0px;
+    color: #225b68;
+    font-size: 15px;
+  }
+  .noDecoreted {
+    margin-top: 0px;
+    color: #225b68;
+    text-decoration: none;
+  }
+  .form-row2 {
+    margin-bottom: 42px;
+  }
+  .col6padding {
+    padding-right: 0px;
+  }
+  .radio-margin {
+    margin-top: 0px;
+  }
+  .form-row3 {
+    margin-top: -5px;
+  }
+  .form-row4 {
+    margin-top: 44px;
+  }
+  .padding-elevador {
+    padding-left: 17px !important;
+  }
+}

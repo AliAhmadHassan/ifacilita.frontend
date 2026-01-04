@@ -1,0 +1,811 @@
+@media (max-width:1199px) and (min-width: 992px) {
+    @font-face {
+        font-family: "Inter-ExtraBold";
+        src: url("../../assets/fonts/Inter-ExtraBold-slnt=0.ttf");
+    }
+    @font-face {
+        font-family: "Inter-Black";
+        src: url("../../assets/fonts/Inter-Black-slnt=0.ttf");
+    }
+    @font-face {
+        font-family: "Inter-Bold";
+        src: url("../../assets/fonts/Inter-Bold-slnt=0.ttf");
+    }
+    @font-face {
+        font-family: "Inter-ExtraLight";
+        src: url("../../assets/fonts/Inter-ExtraLight-slnt=0.ttf");
+    }
+    @font-face {
+        font-family: "Inter-Light";
+        src: url("../../assets/fonts/Inter-Light-slnt=0.ttf");
+    }
+    @font-face {
+        font-family: "Inter-Medium";
+        src: url("../../assets/fonts/Inter-Medium-slnt=0.ttf");
+    }
+    @font-face {
+        font-family: "Inter-Regular";
+        src: url("../../assets/fonts/Inter-Regular-slnt=0.ttf");
+    }
+    @font-face {
+        font-family: "Inter-SemiBold";
+        src: url("../../assets/fonts/Inter-SemiBold-slnt=0.ttf");
+    }
+    @font-face {
+        font-family: "Inter-Thin";
+        src: url("../../assets/fonts/Inter-Thin-slnt=0.ttf");
+    }
+    .btn-enviar-2 {
+        border: none;
+        text-decoration: none;
+        width: 350px;
+        height: 50px;
+        font-family: Inter-Bold;
+        margin-top: 5px;
+    }
+    .seta-1 {
+        position: absolute;
+        right: 485px;
+        top: 3726px;
+    }
+    .seta-2 {
+        position: absolute;
+        right: 96px;
+        top: 3757px;
+    }
+    .seta-3 {
+        position: absolute;
+        right: 271px;
+        top: 3781px;
+    }
+    .seta-4 {
+        position: absolute;
+        right: 57px;
+        top: 4161px;
+    }
+    .seta-5 {
+        position: absolute;
+        right: 238px;
+        top: 4248px
+    }
+    .itens-width {
+        width: 933px!important;
+    }
+    .seta-verde {
+        display: inline-block;
+        border-top: 10px solid transparent;
+        border-bottom: 10px solid transparent;
+        border-right: 10px solid #6AB130;
+        border-left: 10px solid transparent;
+    }
+    //coment
+    .seta-verde2 {
+        display: inline-block;
+        border-top: 15px solid transparent;
+        border-bottom: 10px solid transparent;
+        border-right: 20px solid #6AB130;
+        border-left: 20px solid transparent;
+    }
+    .seta-amarela {
+        display: inline-block;
+        border-top: 10px solid transparent;
+        border-bottom: 10px solid transparent;
+        border-left: 10px solid #FFC200;
+        border-right: 10px solid transparent;
+    }
+    .text-center {
+        text-align: center;
+    }
+    section {
+        background-color: #FAFAFA;
+    }
+    .menu-position-default {
+        top: 20px;
+        position: relative;
+        //left: 150px;
+    }
+    .menu-position-fixed {
+        top: 35px;
+        left: 150px;
+    }
+    .navbar-mobile {
+        top: 0px;
+        right: 0px;
+        width: 258px;
+        height: 100vh;
+        position: fixed;
+        z-index: 99999999;
+        background-color: #092B5A;
+        color: white;
+    }
+    .navbar-mobile.invisibility {
+        display: none;
+    }
+    .navbar-mobile .icon-close {
+        margin: 42px 32px 33px 207px;
+        font-size: 17px;
+    }
+    .navbar-mobile hr {
+        border-color: silver;
+        margin: 0px 20px;
+    }
+    .navbar-mobile .mobile-action {
+        margin-bottom: 33px;
+    }
+    .navbar-mobile nav {
+        margin-top: 33px;
+    }
+    .navbar-mobile nav ul {
+        padding-left: 20px;
+    }
+    .navbar-mobile li {
+        list-style-type: none;
+        padding: 15px 0px;
+    }
+    .navbar-mobile a {
+        color: white;
+        text-decoration: none;
+    }
+    header {
+        background: url("/assets/images/hero image.png") no-repeat;
+        background-size: 100% 100vh;
+        height: 100vh;
+    }
+    header .brand {
+        position: absolute;
+        top: 29px;
+        left: 24px;
+        width: 150px;
+        height: 43px;
+        display: inline-block;
+        background: url("/assets/images/logo.svg") no-repeat;
+        background-size: 100% 100%;
+    }
+    header div.fixed .brand {
+        position: relative;
+        top: 15px;
+        left: 35.85px;
+        width: 150px;
+        height: 43px;
+        display: inline-block;
+        background: url("/assets/images/Group\ 672.svg") no-repeat;
+        background-size: 100% 100%;
+    }
+    header nav {
+        margin-top: 10px;
+        display: inline-block;
+        width: calc(100% - 160px);
+        text-align: right;
+    }
+    header nav ul li a {
+        font-size: 16px !important;
+    }
+    header .menu-icon {
+        margin: 25px 35px 0px 0px;
+    }
+    header .menu-icon img {
+        width: 24px;
+    }
+    header .menu-icon {
+        display: none;
+    }
+    header div.fixed {
+        background-color: white;
+        height: 90px;
+        position: fixed;
+        width: 100%;
+        z-index: 9999;
+        top: 0px;
+        margin-left: -15px;
+        -webkit-box-shadow: 0px 5px 5px 0px rgba(224, 224, 224, 0.58);
+        -moz-box-shadow: 0px 5px 5px 0px rgba(224, 224, 224, 0.58);
+        box-shadow: 0px 5px 5px 0px rgba(224, 224, 224, 0.58);
+    }
+    header div.fixed a {
+        color: #092B5A;
+        text-decoration: none;
+    }
+    header div.default a {
+        color: white;
+    }
+    header nav ul li {
+        display: inline-block;
+        list-style: none;
+        margin-right: 30px;
+    }
+    header nav ul li a {
+        text-decoration: none;
+        font-size: 17px;
+    }
+    header nav ul .entrar {
+        border-left: 1px solid white;
+        padding-left: 30px;
+    }
+    header nav ul .entrar2 {
+        border-left: 1px solid grey;
+        padding-left: 30px;
+    }
+    header nav ul .entrar img {
+        height: 19px;
+    }
+    header .title {
+        position: relative;
+        top: 122px;
+        left: 84px;
+        width: 421px;
+        height: 98px;
+        color: white;
+        font-size: 40px;
+        font-weight: bold;
+        font-family: Inter-ExtraBold;
+        line-height: 1.1;
+    }
+    header .title-2 {
+        position: relative;
+        top: 130px;
+        left: 88px;
+        width: 401px;
+        height: 81px;
+        font-size: 18px;
+        color: white;
+        font-family: Inter-Regular;
+    }
+    .comecar {
+        height: 36px;
+        padding: 0px 20px;
+        display: inline-block;
+        background-color: #FFC200;
+        border-radius: 25px;
+        vertical-align: middle;
+        line-height: 36px;
+        text-align: center;
+        color: #092B5A !important;
+        font-weight: bold;
+    }
+    .comecar a {
+        color: #092B5A !important;
+        font-size: 16px;
+        font-family: Inter-Bold;
+    }
+    header .comecar-transferencia {
+        position: absolute;
+        top: 401px;
+        left: 95px;
+        width: 325px;
+        height: 46px;
+        background-color: #EBBF3A;
+        border-radius: 25px;
+        vertical-align: middle;
+        line-height: 46px;
+        text-align: center;
+        color: #092B5A;
+        font-weight: bold;
+    }
+    header .comecar-transferencia a {
+        color: #092B5A;
+        font-size: 20px !important;
+        text-decoration: none;
+    }
+    header .veja-como-funciona {
+        position: relative;
+        top: calc(100vh - 370px);
+        left: 94px;
+        width: 69px;
+        height: 23px;
+    }
+    header .veja-como-funciona a {
+        font-size: 14px;
+        color: white;
+        font-weight: initial;
+        font-family: Inter-Regular;
+    }
+    .arrowDown {
+        visibility: visible;
+        width: 10px;
+        margin-left: 0px;
+        margin-top: 9px;
+    }
+    header .smartphone {
+        position: relative;
+        top: calc(100vh - 752px);
+        margin-left: calc(50% - 159px);
+    }
+    header .smartphone img {
+        width: 380px;
+    }
+    .como-funciona {
+        text-align: center;
+    }
+    .como-funciona .content {
+        text-align: left;
+        display: inline-block;
+        width: 1120px;
+        padding-top: 100px;
+    }
+    .como-funciona h1 {
+        color: #6AB130;
+        font-size: 20px;
+        font-family: Inter-SemiBold;
+    }
+    .como-funciona h2 {
+        color: black;
+        font-size: 43px;
+        font-family: Inter-ExtraBold;
+        width: 444px;
+    }
+    .como-funciona .menu {
+        float: left;
+        width: 571px;
+    }
+    .como-funciona .menu .item {
+        width: 570px;
+        border-radius: 10px;
+    }
+    .como-funciona .menu .item:hover {
+        -webkit-box-shadow: 0px 0px 12px 8px rgba(224, 224, 224, 0.58);
+        -moz-box-shadow: 0px 0px 12px 8px rgba(224, 224, 224, 0.58);
+        box-shadow: 0px 0px 12px 8px rgba(224, 224, 224, 0.58);
+    }
+    .como-funciona .menu .item .ico {
+        display: inline-block;
+        margin: 19px;
+        vertical-align: top;
+        padding-top: 15px;
+        width: 40px;
+        text-align: center;
+    }
+    .como-funciona .menu .item .text {
+        display: inline-block;
+        width: 400px;
+    }
+    .como-funciona .menu .item .text .titulo {
+        margin-top: 17px;
+        color: #092B5A;
+        font-size: 18px;
+        font-weight: bold;
+    }
+    .como-funciona .menu .item .text .descricao {
+        margin-left: 20px;
+        display: none;
+        font-family: Inter-Light;
+    }
+    .como-funciona .menu .item:hover .text .descricao {
+        margin-left: 20px;
+        display: block;
+        font-family: Inter-Light;
+    }
+    .como-funciona .menu .item .descricao-mobile {
+        display: none;
+        font-family: Inter-Light;
+    }
+    .como-funciona .menu .item .text .descricao.invisivel {
+        display: none;
+    }
+    .como-funciona .menu .activated .text .descricao {
+        visibility: visible;
+    }
+    .como-funciona .menu .item .seta {
+        display: inline-block;
+        text-align: center;
+        width: 75px;
+        vertical-align: top;
+        padding-top: 40px;
+    }
+    .como-funciona .menu .item .seta .image {
+        display: inline-block;
+        border-top: 10px solid transparent;
+        border-bottom: 10px solid transparent;
+        border-left: 10px solid #FFC200;
+        border-right: 10px solid transparent;
+    }
+    .como-funciona .menu .activated .seta .image {
+        display: inline-block;
+        border-top: 10px solid transparent;
+        border-bottom: 10px solid transparent;
+        border-right: 10px solid #6AB130;
+        border-left: 10px solid transparent;
+    }
+    .como-funciona .como-funciona-image {
+        float: left;
+    }
+    .como-funciona .como-funciona-image img {
+        display: none;
+    }
+    .como-funciona .image-1 .image-1,
+    .como-funciona .image-2 .image-2,
+    .como-funciona .image-3 .image-3,
+    .como-funciona .image-4 .image-4,
+    .como-funciona .image-5 .image-5,
+    .como-funciona .image-6 .image-6 {
+        display: block;
+    }
+    .image-1 {
+        max-height: 648px;
+        margin-left: 15px;
+        margin-top: -50px;
+    }
+    .image-6,
+    .image-5,
+    .imagem-3 {
+        max-height: 648px;
+        margin-top: -50px;
+    }
+    .center {
+        text-align: center;
+    }
+    .quero-comecar {
+        width: 350px;
+        height: 50px;
+        line-height: 50px;
+        font-family: Inter-Bold;
+    }
+    .quero-comecar a {
+        font-size: 20px;
+        text-decoration: none;
+        font-family: Inter-Bold;
+    }
+    .beneficios {
+        margin-top: 100px;
+        padding-top: 100px;
+        text-align: center;
+    }
+    .beneficios h1 {
+        font-size: 20px;
+        color: #6AB130;
+        text-align: center;
+        font-family: Inter-SemiBold;
+    }
+    .beneficios h2 {
+        font-size: 42px;
+        text-align: center;
+        font-family: Inter-ExtraBold;
+    }
+    .beneficios .itens {
+        max-width: 1128px;
+        display: inline-block;
+        text-align: left;
+        vertical-align: top;
+    }
+    .beneficios .itens .item {
+        width: 311px;
+        display: inline-block;
+        margin: 00px;
+        padding: 30px;
+        border-radius: 20px;
+        vertical-align: top;
+    }
+    .beneficios .itens .item .icon {
+        width: 51px;
+        height: 60px;
+    }
+    .beneficios .itens .item .text {
+        font-size: 20px;
+        font-weight: bold;
+        margin: 15px 0px;
+        font-family: Inter-Bold;
+    }
+    .beneficios .itens .item .descricao {
+        font-size: 18px;
+    }
+    .beneficios .itens .item .descricao span.sinal {
+        color: #092B5A;
+    }
+    .beneficios .itens .item .descricao span.restante {
+        display: none;
+    }
+    .beneficios .itens .item:hover {
+        -webkit-box-shadow: 0px 0px 12px 8px rgba(224, 224, 224, 0.58);
+        -moz-box-shadow: 0px 0px 12px 8px rgba(224, 224, 224, 0.58);
+        box-shadow: 0px 0px 12px 8px rgba(224, 224, 224, 0.58);
+    }
+    .beneficios .itens .item:hover span.restante {
+        display: block;
+    }
+    .beneficios .itens .item:hover span.sinal {
+        display: none;
+    }
+    .quanto-custa {
+        margin-top: 100px;
+        padding-top: 100px;
+        text-align: left;
+    }
+    .quanto-custa h1 {
+        text-align: center;
+        color: #6AB130;
+        font-size: 20px;
+        font-family: Inter-SemiBold;
+    }
+    .quanto-custa h2 {
+        text-align: center;
+        font-size: 42px;
+        font-family: Inter-ExtraBold;
+    }
+    .quanto-custa h3 {
+        text-align: center;
+        font-size: 18px;
+        font-weight: normal;
+        line-height: 30px;
+        font-family: Inter-Light;
+    }
+    .quanto-custa h4 {
+        text-align: center;
+        font-size: 14px;
+        font-weight: normal;
+        line-height: 30px;
+        font-family: Inter-Light;
+    }
+    .quanto-custa table {
+        margin-left: calc(50% - 395px);
+        width: 790px;
+        text-align: left;
+        border-collapse: collapse;
+        box-shadow: 0px 2px 18px #00000026;
+    }
+    .quanto-custa table th {
+        width: 390px;
+        background-color: #092B5A;
+        color: white;
+        font-size: 24px;
+        height: 70px;
+        padding-left: 30px;
+        font-family: Inter-ExtraBold;
+    }
+    .quanto-custa table td {
+        padding: 10px 0px 0px 30px;
+        border: 1px solid #092B5A;
+        height: 72px;
+    }
+    .quanto-custa table td .icon {
+        display: inline-block;
+    }
+    .quanto-custa table td .text {
+        display: inline-block;
+        height: 32px;
+        vertical-align: middle;
+        line-height: 00px;
+        color: #092B5A;
+        font-size: 20px;
+        font-weight: 500;
+        padding-left: 10px;
+        font-family: Inter-Medium;
+        padding-top: 15px;
+    }
+    .quanto-custa table td .seta {
+        display: inline-block;
+    }
+    .quanto-custa .seta .image {
+        display: inline-block;
+        border-top: 10px solid transparent;
+        border-bottom: 10px solid transparent;
+        border-left: 10px solid #FFC200;
+        border-right: 10px solid transparent;
+    }
+    .quanto-custa .seta .image-verde {
+        display: inline-block;
+        border-top: 10px solid transparent;
+        border-bottom: 10px solid transparent;
+        border-right: 10px solid #6AB130;
+        border-left: 10px solid transparent;
+    }
+    .quanto-custa .gratuito {
+        display: inline-block;
+        font-size: 20px;
+        color: #092B5A;
+        padding-left: 10px;
+        font-weight: bold;
+        font-family: Inter-Bold;
+    }
+    .quanto-custa .valor {
+        display: inline-block;
+        font-size: 20px;
+        color: #092B5A;
+        font-weight: bold;
+        font-family: Inter-Bold;
+    }
+    .quanto-custa .restante {
+        font-size: 20px;
+        font-family: Inter-Medium;
+    }
+    .quanto-custa .amarelo-1 {
+        position: absolute;
+        top: 2955px;
+        left: 14%;
+    }
+    .quanto-custa .amarelo-2 {
+        position: absolute;
+        top: 3139px !important;
+        left: 15%;
+    }
+    .quanto-custa .amarelo-3 {
+        position: absolute;
+        top: 3524px;
+        left: 87%;
+    }
+    .quanto-custa .amarelo-2 {
+        position: absolute;
+        top: 3139px !important;
+        left: 15%;
+    }
+    .quanto-custa .amarelo-5 {
+        position: absolute;
+        top: 3821px;
+        left: 30%;
+    }
+    .quanto-custa .amarelo-3 .image {
+        display: inline-block;
+        border-top: 22px solid transparent;
+        border-bottom: 22px solid transparent;
+        border-left: 30px solid #FFC200;
+        border-right: 22px solid transparent;
+    }
+    .quanto-custa .amarelo-4 {
+        position: absolute;
+        top: 2932px;
+        left: 87%;
+    }
+    .quanto-custa .verde-1 {
+        position: absolute;
+        top: 3433px;
+        left: 9%;
+    }
+    .quanto-custa .verde-1 .image-verde {
+        display: inline-block;
+        border-top: 18px solid transparent;
+        border-bottom: 18px solid transparent;
+        border-right: 18px solid #6AB130;
+        border-left: 18px solid transparent;
+    }
+    .quanto-custa .verde-2 {
+        position: absolute;
+        top: 3021px;
+        left: 72%;
+    }
+    .quem-somos {
+        margin-top: 50px;
+        padding-top: 50px;
+        text-align: center;
+    }
+    .quem-somos .image {
+        display: inline-block;
+        vertical-align: top;
+    }
+    .quem-somos .text-mobile {
+        display: none;
+    }
+    .quem-somos .text {
+        display: inline-block;
+        vertical-align: top;
+        padding-top: 70px;
+        padding-left: 50px;
+        text-align: left;
+    }
+    .quem-somos .text .azul {
+        font: var(--unnamed-font-style-normal) normal var(--unnamed-font-weight-medium) var(--unnamed-font-size-18)/var(--unnamed-line-spacing-26) var(--unnamed-font-family-inter);
+        letter-spacing: var(--unnamed-character-spacing-0);
+        color: var(--unnamed-color-092b5a);
+        text-align: left;
+        font: normal normal medium 18px/26px Inter;
+        letter-spacing: 0px;
+        color: #092B5A;
+    }
+    .quem-somos .text h1 {
+        color: #6AB130;
+        font-size: 20px;
+        margin: 0px;
+        font-family: Inter-SemiBold;
+    }
+    .quem-somos .text h2 {
+        font-size: 42px;
+        margin: 0px;
+        font-family: Inter-ExtraBold;
+    }
+    .quem-somos .text p {
+        font-size: 18px;
+        width: 505px;
+        margin-top: 13px;
+        font-family: Inter-Light;
+    }
+    .quem-somos .text .contato {
+        margin-top: 40px;
+        height: 50px;
+        line-height: 50px;
+        width: 250px;
+    }
+    .quem-somos .text .contato a {
+        font-size: 20px;
+        text-decoration: none;
+        font-family: Inter-Bold;
+    }
+    .div-contato {
+        margin-top: 60px;
+        padding-top: 60px;
+    }
+    .div-contato h1 {
+        color: #6AB130;
+        font-size: 20px;
+        text-align: center;
+        font-family: Inter-SemiBold;
+    }
+    .div-contato h2 {
+        font-size: 42px;
+        text-align: center;
+        font-family: Inter-ExtraBold;
+    }
+    .div-contato h3 {
+        font-size: 18px;
+        text-align: center;
+        font-weight: normal;
+        font-family: Inter-Light;
+    }
+    .div-contato .whatsapp {
+        text-align: center;
+        font-family: Inter-Bold;
+    }
+    .div-contato hr {
+        width: 200px;
+    }
+    form {
+        text-align: center;
+    }
+    .div-contato .table {
+        display: inline-block;
+        text-align: left;
+        width: 780px;
+    }
+    .div-contato .table label {
+        color: #225B68;
+        font-size: 14px;
+        font-weight: bold;
+        font-family: Inter-Bold;
+    }
+    .div-contato .table input {
+        width: 100%;
+        height: 50px;
+        background: #092B5A0A 0% 0% no-repeat padding-box;
+        border: 1px solid #092B5A99;
+        border-radius: 8px;
+        opacity: 1;
+        padding: 16px;
+        font-family: Inter-Regular;
+    }
+    .div-contato .table textarea {
+        width: 100%;
+        height: 124px;
+        background: #092B5A0A 0% 0% no-repeat padding-box;
+        border: 1px solid #092B5A99;
+        border-radius: 8px;
+        opacity: 1;
+        padding: 16px;
+        font-family: Inter-Regular;
+    }
+    .div-contato .table .btnEnviar {
+        border: none;
+        text-decoration: none;
+        width: 350px;
+        height: 50px;
+        font-family: Inter-Bold;
+    }
+    .div-contato .table a {
+        font-size: 20px;
+        line-height: 50px;
+    }
+    footer {
+        width: 100%;
+        height: 89px;
+        background-color: #092B5A;
+    }
+    footer div {
+        display: inline-block;
+        min-width: 33%;
+        padding-top: 27px;
+        color: white;
+        vertical-align: top;
+    }
+    .right {
+        text-align: right;
+        font-family: Inter-Bold;
+    }
+    .box-margin {
+        padding-left: 30px;
+    }
+}

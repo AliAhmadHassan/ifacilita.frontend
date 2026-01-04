@@ -1,0 +1,61 @@
+<div class="row">
+    <div class="col-12">
+        <div class="header">
+            <div class="icon">
+                <img src="assets/images/icon09.png" />
+            </div>
+            <div class="description">
+                <h6>Etapa 4 / 6</h6>
+                <h3>ITBI</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12 col-lg-7 col-xl-9">
+        <div class="accordion" id="accordionExample">
+            <app-choose-itbi-registry *ngIf="(isBroker() || isSeller()) && step == 0"></app-choose-itbi-registry>
+            <app-wait-choose-registry *ngIf=" step == 2"></app-wait-choose-registry>
+            <app-confirm-itbi *ngIf="step == 1"></app-confirm-itbi>
+            <br />
+            <br />
+            <div style="text-align: right;">
+                <a class="btn btn-next" [routerLink]="['/logged-itbi', 'itbi-registry']"
+                    routerLinkActive="router-link-active">Próximo &nbsp;&nbsp;<img src="assets/icons/Path 419.svg" />
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5 col-xl-3 d-none d-lg-block">
+        <div class="list-tasks">
+            <div class="my-tasks card">
+                <h6 *ngIf="isBuyer() || isBroker()">Atividades do vendedor</h6>
+                <h6 *ngIf="isSeller()">Minhas tarefas</h6>
+                <hr>
+                <ul>
+                    <li class="{{getTask(1036)}}">Prencher dados do ITBI</li>
+                    <li class="{{getTask(1037)}}">Confirma dados recebidos do ITBI</li>
+                    <li class="{{getTask(1038)}}">Importa comprovante de pagamento da guia do ITBI</li>
+                </ul>
+            </div>
+            <div class="other-tasks card">
+                <h6 *ngIf="isSeller() || isBroker()">Atividades do comprador</h6>
+                <h6 *ngIf="isBuyer()">Minhas tarefas</h6>
+                <hr>
+                <ul>
+                    <li class="{{getTask(1039)}}">Confirma dados recebidos do ITBI</li>
+                </ul>
+            </div>
+            <div class="app-tasks card">
+                <h6>Atividades do iFacilita</h6>
+                <hr>
+                <ul>
+                    <li class="{{getTask(1040)}}">Preenchimento automatico do ITBI na prefeitura</li>
+                    <li class="{{getTask(1041)}}">Confirma a solicitação do ITBI na prefeitura</li>
+                    <li class="{{getTask(1042)}}">Confirma a solicitação do ITBI na prefeitura</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

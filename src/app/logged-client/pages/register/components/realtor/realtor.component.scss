@@ -1,0 +1,46 @@
+.arrow {
+    width: 14.31px;
+    height: 8.18px;
+}
+
+.sub-header-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.line-text {
+    font-weight: bold;
+}
+
+.line-inscription-relator {
+    background-image: url(/assets/images/line.png);
+    width: calc(100% - 72px);
+    height: 20px;
+    display: inline-block;
+    margin-left: 6px;
+}
+
+.line-inscription-person {
+    background-image: url(/assets/images/line.png);
+    width: calc(100% - 126px);
+    height: 20px;
+    display: inline-block;
+    margin-left: 6px;
+}
+
+.p-0 {
+    padding-left: 5px !important;
+}
+
+@media (max-width: 414px) {
+    label {
+        margin-top: 0px;
+        color: #225B68;
+    }
+    .noDecoreted {
+        margin-top: 0px;
+        color: #225B68;
+        text-decoration: none;
+    }
+}

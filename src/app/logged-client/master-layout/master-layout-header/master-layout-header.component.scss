@@ -1,0 +1,196 @@
+header {
+    background-color: #ffffff;
+    width: 100%;
+    height: 60px;
+    -webkit-box-shadow: 0px 2px 5px 0px #0000001A;
+    -moz-box-shadow: 0px 2px 5px 0px #0000001A;
+    box-shadow: 0px 2px 5px 0px #0000001A;
+}
+
+.filter-green {
+    filter: invert(100%) sepia(93%) saturate(1352%) hue-rotate(87deg) brightness(119%) contrast(119%);
+}
+
+.brand {
+    float: left;
+    img {
+        margin-left: 20px;
+        margin-top: 13px;
+        height: 32px;
+    }
+}
+
+.profile {
+    float: right;
+    height: 50px;
+    margin: 13px 22px 0px 0px;
+    font-size: 14px;
+    font-family: "Inter-Medium";
+    .profile-face {
+        margin-left: 10px;
+        height: 30px;
+    }
+}
+
+button {
+    background-color: transparent;
+    border: none;
+    outline: none;
+}
+
+.notification-panel {
+    border: 1px solid black;
+    border-radius: 10px;
+    background-color: white;
+    width: 318px;
+    height: 318px;
+    position: fixed;
+    right: 110px;
+}
+
+.notification-panel {
+    background: #FFFFFF;
+    padding: 10px 0px;
+    border: 1px solid #DDDDDD;
+    margin-top: 20px;
+}
+
+.notification-panel:before,
+.notification-panel:after {
+    content: '';
+    display: block;
+    position: absolute;
+    bottom: 100%;
+    width: 0;
+    height: 0;
+}
+
+.notification-panel:before {
+    left: 50%;
+    border: 11px solid transparent;
+    border-bottom-color: #ddd;
+}
+
+.notification-panel:after {
+    left: 50%;
+    border: 10px solid transparent;
+    border-bottom-color: #fff;
+}
+
+.notification-panel h6 {
+    padding-left: 10px;
+}
+
+.my-account-panel {
+    border: 1px solid black;
+    border-radius: 10px;
+    background-color: white;
+    width: 184px;
+    height: 110px;
+    position: fixed;
+    right: 16px;
+}
+
+.my-account-panel {
+    background: #FFFFFF;
+    padding: 10px 0px;
+    border: 1px solid #DDDDDD;
+    margin-top: 20px;
+}
+
+.my-account-panel:before,
+.my-account-panel:after {
+    content: '';
+    display: block;
+    position: absolute;
+    bottom: 100%;
+    width: 0;
+    height: 0;
+}
+
+.my-account-panel:before {
+    left: 80%;
+    border: 11px solid transparent;
+    border-bottom-color: #ddd;
+}
+
+.my-account-panel:after {
+    left: 80%;
+    border: 10px solid transparent;
+    border-bottom-color: #fff;
+}
+
+.my-account-panel a {
+    width: 100%;
+    padding-left: 10px;
+    text-align: left;
+    text-decoration: none;
+    color: black;
+}
+
+hr {
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.navMobileProfile {
+    visibility: hidden;
+}
+
+.logout {
+    padding-right: 6px;
+}
+
+.img-list {
+    width: 40px;
+    height: 40px;
+}
+
+.cicle {
+    top: 89px;
+    left: 292px;
+    width: 15px;
+    height: 15px;
+    border: 2px solid #FFC200;
+    border-radius: 25px;
+    background: #FFC200 0% 0% no-repeat padding-box;
+    opacity: 1;
+}
+
+.cicle-disable {
+    width: 17px;
+    height: 17px;
+}
+
+.p-notification {
+    font-size: 10px;
+    color: #03346F;
+}
+
+.image-notification {
+    width: 100%;
+    height: 100%;
+}
+
+.notification-li-disable {
+    background-color: #f5f5f5;
+}
+
+.container-menu {
+    display: inline;
+    cursor: pointer;
+    padding: 15px 10px 15px 20px;
+    float: left;
+    .bar1,
+    .bar2,
+    .bar3 {
+        width: 22px;
+        height: 3px;
+        border-radius: 30px;
+        background-color: #333;
+        margin: 6px -10px 6px 0px;
+    }
+    .fn {
+        width: 15px;
+    }
+}

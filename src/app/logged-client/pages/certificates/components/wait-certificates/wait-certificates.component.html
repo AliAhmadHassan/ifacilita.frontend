@@ -1,0 +1,45 @@
+<div class="card">
+    <div class="card-header" id="headingListCertificates">
+        <h2 class="mb-0">
+            <button class="btn btn-link btn-block text-left collapsed" type="button" data-toggle="collapse"
+                data-target="#collapseListCertificates" aria-expanded="false" aria-controls="collapseListCertificates">
+                Lista dos certificados.
+            </button>
+        </h2>
+    </div>
+    <div id="collapseListCertificates" class="collapse show" aria-labelledby="headingListCertificates"
+        data-parent="#accordionExample">
+        <div class="card-body">
+            <table>
+                <tr>
+                    <th></th>
+                    <th>Certidão</th>
+                    <th>Prev. Receb.</th>
+                    <th>Validade</th>
+                    <th>Recebido</th>
+                    <th></th>
+                    <th></th>
+                </tr>
+                <tr *ngFor="let transactionCertification of transactionCertifications">
+                    <td class="icon-download"><a *ngIf="transactionCertification.received != null" href="./assets/pdfs/{{transactionCertification.certificateFilename}}" target="blank"><img src="assets/icons/icon06.png"/></a></td>
+                    <td>{{transactionCertification.certificateName}} <a href="javascript:" (click)="forceReceive(transactionCertification)"><img *ngIf="transactionCertification.received == null" src="./assets/icons/down.PNG" alt=""></a></td>
+                    <td><span *ngIf="transactionCertification.received == null">{{transactionCertification.receiptForecast  | date: 'dd/MM/yyyy'}}</span></td>
+                    <td>{{transactionCertification.expirationDate  | date: 'dd/MM/yyyy'}}</td>
+                    <td>{{transactionCertification.received  | date: 'dd/MM/yyyy'}}</td>
+                    <td>                    <div class="multi-box">
+                        <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                            <label class="btn btn-secondary" [ngClass]="{'active': idUserProfile == 3}">
+                                <input type="radio" name="options" id="option1" [checked]="idUserProfile == 3" (click)="idUserProfile = 3"> Concordo
+                            </label>
+                            <label class="btn btn-secondary" [ngClass]="{'active': idUserProfile == 2}">
+                                <input type="radio" name="options" id="option2" [checked]="idUserProfile == 2" (click)="idUserProfile = 2">
+                                Não concordo
+                            </label>
+                        </div>
+                    </div></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</div>
+

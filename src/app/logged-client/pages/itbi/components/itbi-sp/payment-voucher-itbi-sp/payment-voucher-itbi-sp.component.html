@@ -1,0 +1,50 @@
+<div class="card">
+    <div class="card-header" id="headingCPF">
+        <h2 class="mb-0">
+            <button class="btn btn-link btn-block text-left collapsed" type="button" data-toggle="collapse"
+                data-target="#collapseCPF" aria-expanded="false" aria-controls="collapseCPF">
+                Comprovante de pagamento&nbsp;&nbsp;
+                <img src="/assets/icons/error_outline-black-18dp.svg" *ngIf="showUploadFile" />
+                <img src="/assets/icons/Check.svg" *ngIf="!showUploadFile" />
+            </button>
+        </h2>
+    </div>
+    <div id="collapseCPF" class="collapse show" aria-labelledby="headingCPF" data-parent="#accordionExample">
+        <div class="card-body">
+            <ng-container *ngIf=" isSeller()">
+                <ngx-dropzone (change)="onSelect($event)" *ngIf="showUploadFile">
+                    <ngx-dropzone-label>Arraste o comprovante de pagamento do kit de certidões para cá ou clique aqui para procurar o arquivo no seu dispositivo.
+</ngx-dropzone-label>
+                    <ngx-dropzone-image-preview ngProjectAs="ngx-dropzone-preview" *ngFor="let f of files" [file]="f">
+                        <ngx-dropzone-label>{{ f.name }} ({{ f.type }})</ngx-dropzone-label>
+                    </ngx-dropzone-image-preview>
+                </ngx-dropzone>
+                <div *ngIf="!showUploadFile">
+                    <table style="width: 100%;">
+                        <tr *ngFor="let f of files">
+                            <td>{{ f.name }} <a href="javascript:"><img src="/assets/icons/visualizar_icon.svg"
+                                        alt=""></a>
+                            </td>
+                            <!-- <td>{{ formatBytes(f.size) }}</td> -->
+                            <td class="text-right">
+                                <a href="javascript:" (click)="onRemove($event)"
+                                    class="btn btn-outline-danger">Excluir</a>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </ng-container>
+            <br>
+            <div style="margin-left: 1px;">
+                <a target="blank " class="btn-ifacilita-blue  mr-3" (click)="editItbi()" *ngIf="isSeller()"
+                    style="background-color: #fff;color: #0056b3 ;  border: 1px solid #0056b3; cursor: pointer;">Editar</a>
+
+                <a target="blank " class="btn-ifacilita-blue  mr-3" (click)="openBillet()" *ngIf="urlBillet"
+                    style="background-color: #fff;color: #0056b3 ;  border: 1px solid #0056b3; cursor: pointer;">Baixar
+                    Boleto</a>
+            </div>
+
+
+        </div>
+    </div>
+</div>

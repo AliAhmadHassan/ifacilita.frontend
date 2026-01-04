@@ -1,0 +1,69 @@
+<div class="row">
+    <div class="col-12">
+        <div class="header">
+            <div class="icon">
+                <img src="assets/icons/promise_icon.svg" />
+            </div>
+            <div class="description">
+                <h6>Etapa 2 / 6</h6>
+                <h3>Sinal e Promessa</h3>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- <div class="panel-enabled" *ngIf="!isEnabled">
+    Favor finalizar a etapa de Cadastro de Cliente;
+</div> -->
+<div class="row">
+    <div class="col-12 col-lg-7 col-xl-9">
+        <div class="accordion" id="accordionExample">
+            <app-step-help description="De posse dos dados do comprador, do vendedor e do imóvel, o iFacilita disponibiliza gratuitamente o 
+            instrumento de sinal para as partes assinarem digitalmente. Abaixo o comprador deve preencher a forma de pagamento e o vendedor, a condição para a entrega das chaves. 
+            "> </app-step-help>
+            <app-payment-form></app-payment-form>
+            <app-key-delivery-conditions></app-key-delivery-conditions>
+            <br/><br/>
+            <div style="text-align: right;">
+                <a class="btn btn-next enviar" [routerLink]="['/logged-promise', 'draft-contract']" routerLinkActive="router-link-active">Enviar e Prosseguir &nbsp;&nbsp;<img src="assets/icons/Path 419.svg"/> </a>
+
+            </div>
+
+        </div>
+    </div>
+    <div class="col-lg-5 col-xl-3 d-none d-lg-block">
+        <div class="list-tasks">
+            <div class="my-tasks card">
+                <h6 *ngIf="isSeller()">Minhas tarefas</h6>
+                <h6 *ngIf="isBuyer() || isbroker()">Atividades do vendedor</h6>
+                <hr>
+                <ul>
+                    <li class="{{getTask(1043)}}">Informar a condição para entrega da chave</li>
+                    <li class="{{getTask(10)}}">Ler a minuta, aceitando favor assinar (Via DocuSign)</li>
+                    <li class="{{getTask(1035)}}">Confirmar recebimento do Sinal</li>
+                </ul>
+            </div>
+            <div class="other-tasks card">
+                <h6 *ngIf="isBuyer()">Minhas tarefas</h6>
+                <h6 *ngIf="isSeller() || isbroker()">Atividades do comprador</h6>
+                <hr>
+                <ul>
+                    <li class="{{getTask(1044)}}">Informar a forma de pagamento</li>
+                    <li class="{{getTask(12)}}">Ler a minuta, aceitando favor assinar (Via DocuSign)</li>
+                    <li class="{{getTask(13)}}">Envio do comprovante de pagamento do sinal</li>
+
+                </ul>
+            </div>
+            <div class="app-tasks card">
+                <h6>Atividades do iFacilita</h6>
+                <hr>
+                <ul>
+                    <li class="{{getTask(8)}}">Plataforma dispõe o documento referente ao sinal</li>
+                    <li class="{{getTask(14)}}">Preparar a minuta e enviamos para seu e-mail, para o vendedor e/ou corretor
+                    </li>
+                    <li class="{{getTask(15)}}">Conforme pré acordado na promessa, etapa de certidões é iniciada(dias)
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

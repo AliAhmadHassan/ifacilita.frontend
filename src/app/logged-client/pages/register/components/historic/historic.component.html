@@ -1,0 +1,28 @@
+<div class="accordion" id="accordionExample">
+    <div class="card">
+        <div class="card-header" id="headingFour">
+            <h2 class="mb-0 d-flex justify-content-start">
+                <button class="btn btn-link btn-block text-left collapsed" type="button" data-toggle="collapse"
+                    data-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour"
+                    (click)="clickAcordion()">
+                    Historico das ações no ifacilita
+                </button>
+                <div>
+                    <img class="arrow" [src]="accordion" alt="">
+                </div>
+            </h2>
+        </div>
+        <div id="collapseFour" class="collapse show" aria-labelledby="headingFour"
+            data-parent="#accordionExample">
+            <div class="card-body">
+                <div class="items">
+                    <div class="item" *ngFor="let historic of historics">
+
+                        <span class="name">{{historic.user.name}}</span> em<span class="topic">{{historic.topic}}</span> {{getDate(historic.created)}}
+                        <p class="description">{{historic.description}}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

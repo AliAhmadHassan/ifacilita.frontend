@@ -1,0 +1,103 @@
+<div class="card">
+    <div class="card-header" id="headingChooseRegistry">
+        <h2 class="mb-0">
+            <button class="btn btn-link btn-block text-left collapsed" type="button" data-toggle="collapse"
+                data-target="#collapseChooseRegistry" aria-expanded="false" aria-controls="collapseChooseRegistry">
+                Cartório para Lavrar a Escritura
+            </button>
+        </h2>
+    </div>
+    <div id="collapseChooseRegistry" class="collapse show" aria-labelledby="headingChooseRegistry"
+        data-parent="#accordionExample">
+        <div class="card-body">
+            <div class="titulo-container">
+                <div class="texto">
+                    Mais próximo da sua localização
+                </div>
+                <hr>
+            </div>
+
+
+            <div class="web-visibily">
+                <div class="registry" *ngFor="let registry of registries">
+                    <div class="name">
+                        {{registry.name}}
+                    </div>
+                    <div>
+                        {{registry.address.street}}, {{registry.address.number}}
+                        <br /> {{registry.address.district}} - {{registry.address.citySig}}
+                        <br /> CEP: {{registry.address.zipCode}}
+                        <br /><br />
+                    </div>
+                    <button class="btnAgree" (click)="modalCertidaoOn()">Escolher</button>
+                    <button class="btnRoute">Rota</button>
+
+                </div>
+            </div>
+            <div class="others-registers" *ngIf="city =='Rio de Janeiro'">
+                <div class="titulo-container-mais-proximo">
+                    <div class="texto-mais-proximo">
+                        Demais cartórios
+                    </div>
+                    <hr>
+                </div>
+
+                <div class="filtrar-moble">
+                    <div class="texto-mais-proximo">
+                        Filtrar
+                    </div>
+                    <hr>
+                </div>
+                <div class="form-row">
+                    <div class="col-3 col-md-2 mr-2 ">
+                        <select name="ddlUF" id="ddlUF" class="form-control">
+                            <option value="UF">UF</option>
+                            <option value="RJ">RJ</option>
+                        </select>
+                    </div>
+                    <div class="col-4 col-md-4 mr-2">
+                        <select name="ddlCity" id="ddlCity" class="form-control">
+                            <option value="Cidade">Cidade</option>
+                            <option value="RJ">Rio
+                                Janeiro</option>
+                        </select>
+                    </div>
+                    <div class="col-4 col-md-4">
+                        <select name="ddlDistrict" id="ddlDistrict" class="form-control">
+                            <option value="Bairro">Bairro</option>
+                            <option value="RJ">Rio
+                                Janeiro</option>
+                        </select>
+                    </div>
+
+                    <div class=" web-visibily" style="float: right;">
+                        <button class="btnRoute">Filtrar</button>
+                    </div>
+                </div>
+                <div class="form-row
+                                                other-registries" *ngFor="let
+                                                registry of allRegistries">
+                    <div class="col-12 col-md-9">
+                        <b>{{registry.name}}</b><br />
+                        <small>{{registry.address.street}},
+                            {{registry.address.number}}
+                            -
+                            {{registry.address.district}}
+                            -
+                            {{registry.address.citySig}}
+                            - CEP:
+                            {{registry.address.zipCode}}</small>
+                    </div>
+                    <div class="col-12 action col-md-3"><button class="btnAgree"
+                            (click)="registryChoosed_click(registry)">Escolher</button><button
+                            class="btnRoute">Rt</button></div>
+                </div>
+
+
+
+
+            </div>
+
+        </div>
+    </div>
+</div>

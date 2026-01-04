@@ -1,0 +1,138 @@
+<div class="card">
+    <div class="card-header" id="headingFour">
+        <h2 class="mb-0 d-flex justify-content-start">
+            <button class="btn btn-link btn-block text-left collapsed" type="button" data-toggle="collapse" data-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour" (click)="clickAcordion()">
+                Naturgy
+                <img *ngIf="validationAccordion" src="/assets/icons/Check.svg" />
+            </button>
+            <div>
+                <img class="arrow" [src]="accordion" alt="">
+            </div>
+        </h2>
+    </div>
+    <div id="collapseFour" class="collapse" [ngClass]="{show: fullForms || origin == ''}" aria-labelledby="headingFour" data-parent="#accordionExample">
+        <div class="card-body">
+
+
+
+
+            <div *ngIf="!saveNaturgy">
+                <div>
+                    <!-- <div class="form-row">
+                        <div class="col-12">
+                            <div class="registration-desktop">
+                                <h6 class="textaligh font-weight-bold ">Naturgy
+                                    <div class="line-endereco-desktop"></div>
+                                </h6>
+                            </div>
+                            <div class="registration-mobile">
+                                <h6 class="textaligh font-weight-bold ">Naturgy
+                                    <div class="line-endereco-desktop"></div>
+                                </h6>
+                            </div>
+                        </div>
+                    </div> -->
+                    <div class="form-row">
+
+                        <div>
+                            <div class="col-md-12 p-0">
+                                <label class="mb-0" for="txtInscricaoMunicipal" id="lblInscricaoMunicipal">Voce tem
+                                    conta na naturgy? </label>
+                            </div>
+
+
+                            <div class="col-12">
+                                <div class="radio-margin" style="display: flex;
+                                flex-wrap: wrap">
+                                    <div class="mr-3">
+                                        <input type="radio" id="haveNaturgy" name="haveNaturgy" (click)="haveNaturgyTrue()">
+                                        <label class="pl-1" for="male">Sim</label>
+                                    </div>
+                                    <div class="ml-3">
+                                        <input type="radio" id="haveNaturgy" name="haveNaturgy" (click)="haveNaturgyFalse()">
+                                        <label class="pl-1" for="male">Não</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        
+                    </div>
+
+                    <div class="form-row" *ngIf="!haveNaturgy">
+
+                        <div>
+                            <div class="col-md-12 p-0">
+                                <label class="mb-0" for="txtInscricaoMunicipal" id="lblInscricaoMunicipal">Deseja fazer
+                                    uma conta? </label>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="radio-margin" style="display: flex;
+                                flex-wrap: wrap">
+                                    <div class="mr-3">
+                                        <input type="radio" id="makeAccountNaturgy" name="makeAccountNaturgy" (click)="makeAccountNaturgyTrue()">
+                                        <label class="pl-1" for="male">Sim</label>
+                                    </div>
+                                    <div class="ml-3">
+                                        <input type="radio" id="makeAccountNaturgy" name="makeAccountNaturgy" (click)="makeAccountNaturgyFalse()">
+                                        <label class="pl-1" for="male">Não</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                       
+                    </div>
+
+                    <div class="form-row" *ngIf="haveNaturgy">
+
+                        <div>
+                            <div class="col-md-12 p-0">
+                                <label class="mb-0" for="txtInscricaoMunicipal" id="lblInscricaoMunicipal">deseja que o
+                                    ifacilita cuide da troca de titulariedade? </label>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="radio-margin" style="display: flex;
+                                flex-wrap: wrap">
+                                <div class="mr-3">
+                                    <input type="radio" id="makeTitleNaturgy" name="makeTitleNaturgy" (click)="makeTitleNaturgyTrue()">
+                                    <label class="pl-1" for="male">Sim</label>
+                                </div>
+                                <div class="ml-3">
+                                    <input type="radio" id="makeTitleNaturgy" name="makeTitleNaturgy" (click)="makeTitleNaturgyFalse()">
+                                    <label class="pl-1" for="male">Não</label>
+                                </div>
+                            </div>
+
+                            </div>
+                           
+                        </div>
+                    </div>
+
+                   
+
+                    <div class="radio-margin" style="display: flex;" *ngIf="haveNaturgy || makeAccountNaturgy">
+                        <div class="mr-3">
+                            <label for="txtEndereco" id="lblEndereco" style="margin-left: 6px;">Senha de acesso ao naturgy</label><br />
+                            <input style="margin-left: 6px;" type="text" id="txtEndereco" [class]="inputValidation" formControlName="street" [class.is-invalid]="street.dirty && street.invalid" appForbiddenName="bob" [ngClass]="{'is-valid': isEnderecoValid}" (input)="passwordCaption($event)" />
+                            <div class="invalid-feedback">
+                                <small *ngIf="street.errors?.required" class="text-danger">Campo Obrigatório</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <button class="btn-ifacilita-blue" (click)="postUserNaturgy()">Salvar naturgy</button>
+                    </div>
+
+
+
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+
+</div>

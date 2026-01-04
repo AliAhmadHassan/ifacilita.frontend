@@ -1,0 +1,36 @@
+
+<div class="card">
+    
+        
+    <div class="card-header" id="headingCPF">
+   
+        <h2 class="mb-0 d-flex justify-content-start">
+          
+            <button class="btn btn-link btn-block text-left collapsed" type="button" data-toggle="collapse"
+                data-target="#collapseCPF" aria-expanded="false" aria-controls="collapseCPF"
+                (click)="clickAcordion()">
+                Minuta
+                <img src="/assets/icons/error_outline-black-18dp.svg" />
+                <img src="/assets/icons/Check.svg"/>
+            </button>
+            <div>
+                <img class="arrow" [src]="accordion" alt="">
+            </div>
+        </h2>
+    </div>
+    <div  *ngIf="loading">
+        <img class="imgloading" src="../../../../../../assets/images/loading2.gif" alt="">
+        </div>
+    <div id="collapseCPF" class="collapse show" aria-labelledby="headingCPF" data-parent="#accordionExample">
+        <div class="card-body">
+           
+            <div class="scroll mb-4" > 
+                <div [innerHTML]="doc" >
+
+                </div>
+            </div>
+           
+            <button class="btn btn-ifacilita-blue" *ngIf="isSeller() || isBroker()"  (click)="docusign()">Receber e-mail para assinatura via DocuSign &nbsp;<img src="./assets/icons/Icon feather-external-link.svg"/></button>
+        </div>
+    </div>
+</div>

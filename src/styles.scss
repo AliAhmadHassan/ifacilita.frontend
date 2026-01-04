@@ -1,0 +1,263 @@
+/* You can add global styles to this file, and also import other style files */
+
+/* Importing Bootstrap SCSS file. */
+@import '~bootstrap/scss/bootstrap';
+
+@font-face {
+    font-family: "inter";
+    src: url("assets/fonts/Inter-VariableFont_slnt\,wght.ttf");
+}
+
+@font-face {
+    font-family: "Inter-ExtraBold";
+    src: url("assets/fonts/Inter-ExtraBold-slnt=0.ttf");
+}
+
+@font-face {
+    font-family: "Inter-Black";
+    src: url("assets/fonts/Inter-Black-slnt=0.ttf");
+}
+
+@font-face {
+    font-family: "Inter-Bold";
+    src: url("assets/fonts/Inter-Bold-slnt=0.ttf");
+}
+
+@font-face {
+    font-family: "Inter-ExtraLight";
+    src: url("assets/fonts/Inter-ExtraLight-slnt=0.ttf");
+}
+
+@font-face {
+    font-family: "Inter-Light";
+    src: url("assets/fonts/Inter-Light-slnt=0.ttf");
+}
+
+@font-face {
+    font-family: "Inter-Medium";
+    src: url("assets/fonts/Inter-Medium-slnt=0.ttf");
+}
+
+@font-face {
+    font-family: "Inter-Regular";
+    src: url("assets/fonts/Inter-Regular-slnt=0.ttf");
+}
+
+@font-face {
+    font-family: "Inter-SemiBold";
+    src: url("assets/fonts/Inter-SemiBold-slnt=0.ttf");
+}
+
+@font-face {
+    font-family: "Inter-Thin";
+    src: url("assets/fonts/Inter-Thin-slnt=0.ttf");
+}
+
+body {
+    font-family: inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+a {
+    text-decoration: none;
+    color: #03346F;
+}
+
+.bs-tooltip-auto[x-placement^=right] .arrow::before, .bs-tooltip-right .arrow::before {right: -1px;}
+.bs-tooltip-auto[x-placement^=bottom] .arrow::before, .bs-tooltip-bottom .arrow::before {bottom: -1px;}
+.bs-tooltip-auto[x-placement^=left] .arrow::before, .bs-tooltip-left .arrow::before {left: -1px;}
+.bs-tooltip-auto[x-placement^=top] .arrow::before, .bs-tooltip-top .arrow::before {top: -1px;}
+
+.arrow::before
+ {
+    border-color: white !important;
+    left: -1px;
+    
+}
+
+.tooltip-inner {
+    border: 1px solid #ddd;
+    background-color: #fff;
+    color : #000000;
+    box-shadow: 0px 2px 6px #00000026;
+    border-radius: 10px;
+    
+}
+.card {
+    margin-top: 10px;
+    .card-header {
+        background-color: transparent;
+    }
+    ngx-dropzone {
+        background-color: #03346F0F;
+        border: 2px dashed #03346F80;
+    }
+}
+
+.buttonOrientation {
+    text-align: right;
+}
+
+.header {
+    .icon {
+        display: inline-block;
+        vertical-align: top;
+        img {
+            margin: 5px 12px 0px 0px;
+            height: 32px;
+        }
+    }
+    .description {
+        vertical-align: top;
+        display: inline-block;
+        h6 {
+            color: #333333BF;
+            line-height: 0.9;
+            font-family: "Inter-Regular";
+            font-size: 14px;
+        }
+        h3 {
+            font-weight: 900;
+            line-height: 0.9;
+            font-family: "Inter-ExtraBold";
+            font-size: 22px;
+        }
+    }
+}
+
+body {
+    background-color: #F2F5F8;
+    padding: 0px;
+    margin: 0px;
+}
+
+label {
+    margin-top: 10px;
+    letter-spacing: 0px;
+    color: #225B68;
+    font-size: 14px;
+    font-family: "Inter-Regular";
+}
+
+.form-control {
+    background-color: #092B5A0A;
+    border: 1px solid #092B5A99;
+    border-radius: 8px;
+    opacity: 1;
+    height: 40px;
+    line-height: 40px;
+    font-size: 16px;
+    font-family: "Inter-Regular";
+}
+
+.form-row {
+    margin: 8px 0px;
+}
+
+.btn {
+    color: #03346F;
+    font-weight: bold;
+}
+
+.btn-next {
+    background-color: #FFC200;
+    border-radius: 25px;
+    padding: 6px 20px;
+     margin: 30px;  
+    border-color: transparent;
+    font-family: "Inter-Bold";
+    font-size: 16px;
+    width: 182px;
+    height: 36px;
+    text-align: center;
+}
+
+
+
+.btn-ifacilita-blue {
+    background-color: #03346F;
+    color: white;
+    border-radius: 25px;
+    padding: 5px 20px;
+    margin: 10px 0px;
+    border-color: transparent;
+    font-family: "Inter-Bold";
+    font-size: 14px;
+    min-width: 100px;
+    height: 32px;
+    text-align: center;
+}
+
+.panel-disabled {
+    position: fixed;
+    padding-top: 50vh;
+    color: white;
+    font-size: 30px;
+    text-align: center;
+    top: 60px;
+    height: 100vh;
+    width: 100%;
+    left: 0px;
+    background-color: rgba($color: #000000, $alpha: 0.7);
+    z-index: 999;
+}
+
+.list-tasks {
+    width: 100%;
+    .my-tasks,
+    .other-tasks,
+    .app-tasks {
+        padding: 20px;
+        hr {
+            padding: 0px;
+            margin: 7px 0px 10px 0px;
+        }
+        ul {
+            padding-left: 22px;
+            li {
+                list-style-type: circle;
+                font-size: 14px;
+                font-family: "Inter-Regular";
+                margin-top: 25px;
+                margin-bottom: 14px;
+                color: #03346F;
+                margin-top: 10px;
+            }
+            li.did {
+                list-style-image: url('/assets/icons/Check.svg');
+            }
+            li.did::marker {
+                width: 16px;
+                height: 11px;
+            }
+            li.doing {
+                list-style-image: url('/assets/icons/arrowdownward_twotone.svg');
+            }
+            li.doing::marker {
+                width: 15px;
+                height: 15px;
+            }
+        }
+        h6 {
+            font-size: 16px;
+            font-family: "Inter-Medium";
+            margin-left: 0px;
+        }
+    }
+}
+
+@media (max-width: 414px) {
+    label {
+        margin: 10px 0px 0px 0px !important;
+        color: #225B68;
+    }
+}
+
+select.form-control.is-valid,
+.was-validated .form-control:valid {
+    background-position: right calc(.375em + 1.1875rem) center;
+}
+
+
+.modal {
+    z-index: 9999 !important;
+}

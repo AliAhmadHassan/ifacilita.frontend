@@ -1,0 +1,158 @@
+<div class="card">
+    <div class="card-header" id="headingTen">
+        <h2 class="mb-0 d-flex justify-content-start">
+            <button class="btn btn-link btn-block text-left" type="button" data-toggle="collapse"
+                data-target="#collapseTen" aria-expanded="true" aria-controls="collapseTen" (click)="clickAcordion()">
+                Forma de Pagamento
+                <span *ngIf="isSeller()">(Estas informações serão preenchidas pelo comprador)</span>
+                <span *ngIf="isBuyer()">(Estas informações deverão ser preenchidas por você)</span>
+            </button>
+            <div>
+                <img class="arrow" [src]="accordion" alt="">
+            </div>
+        </h2>
+    </div>
+
+
+    <div id="collapseTen" class="collapse " [ngClass]="{'show': (isBuyer() || isBroker())}" aria-labelledby="headingTen" data-parent="#accordionExample">
+        <div class="card-body">
+
+            <div>
+                <div>
+                    
+                    <div class="form-row justify-content-xl-start">
+                        <h6 class="textaligh font-weight-bold ">Valor do sinal
+
+                        </h6>
+                        <div class="line-inscription-desktop2"></div>
+                    </div>
+
+                    <div class="d-flex justify-content-center;">
+                        <input type="text" style="width: 45px;  border-radius: 10px 0px 0px 10px; color: white;"
+                            class="money-input " name="txtInCash" value=" R$" disabled />
+                        <div class="sinal">
+                            <input style="border-radius: 0px 10px 10px 0px;" type="text" mask="separator"
+                                thousandSeparator="." [attr.disabled]="isBuyer() ? null : (getProfile() == 3 ? null : '' ) " id="txtValorSinal"
+                                class="form-control" name="txtvalorsinal" [(ngModel)]="txtSignal" (blur)="recalc()" />
+                        </div>
+                    </div>
+
+                    <div class="form-row justify-content-xl-start">
+                        <h6 class="textaligh font-weight-bold ">Valor do restante (complementar ao sinal)
+
+                        </h6>
+                        <div class="line-inscription-desktop4"></div>
+                    </div>
+
+                    <div class="d-flex justify-content-center;">
+                        <input type="text" style="width: 45px;  border-radius: 10px 0px 0px 10px; color: white;"
+                            class="money-input " [ngClass]="{'money-input2': !isInCash}" name="txtInCash" value=" R$"
+                            disabled />
+                        <div class="sinal">
+                            <input style="border-radius: 0px 10px 10px 0px;" type="text" mask="separator"
+                                thousandSeparator="." id="txtInCash" class="form-control" name="txtInCash"
+                                [disabled]="!isInCash && (isBuyer() || getProfile() == 3)" [(ngModel)]="txtInCash" (blur)="recalc()" />
+                        </div>
+                        <div *ngIf="isInCash">
+                            <div style="margin-top: -4px;">
+                                <!--aqui o botao que tem que alinhar-->
+                                <button class="btn-ifacilita-blue ml-2" *ngIf="isBuyer() || getProfile() == 3" style="
+                                            font-size: 10px;  min-width: 20px; height: 27px;"
+                                    (click)="isInCash = false"> Valor parcelado</button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+            <div class="form-row justify-content-xl-start">
+                <h6 class="textaligh font-weight-bold ">Valor total do Imóvel (Sinal mais complementar)
+
+                </h6>
+
+                <div class="line-inscription-desktop"></div>
+
+
+            </div>
+            <div class="d-flex justify-content-xl-center; mb-3">
+                <input type="text" style="width: 45px;  border-radius: 10px 0px 0px 10px; color: white;"
+                    class="money-input " name="txtInCash" value=" R$" disabled />
+                <div class="sinal">
+                    <input style="border-radius: 0px 10px 10px 0px;" type="text" id="txtInCash"
+                        class="form-control" name="txtInCash"
+                        value="{{patrimonyValue  | mask: 'separator':'.'}}" disabled />
+
+                </div>
+            </div>
+            <div class="form-row justify-content-xl-start mt-3" *ngIf="!isInCash">
+                <h6 class="textaligh font-weight-bold ">Parcelado
+
+                </h6>
+                <div class="line-inscription-desktop3"></div>
+            </div>
+            <div class="parcelado">
+
+                <div class="col-md-2 top-buton-avista mt-0 mb-0" *ngIf="!isInCash">
+
+                    <button class="btn-ifacilita-blue mt-2" style="min-width: 102px; height: 27px;
+                    font-size: 10px;" *ngIf="isBuyer() || getProfile() == 3" (click)="isInCash = true"> Valor à vista</button>
+                </div>
+                <div class="installment" *ngIf="!isInCash">
+                    &nbsp;
+                    <label class="label1">Valor complementar parcelado em:</label>
+
+                    <div class="form-row" *ngFor="let item of transactionPaymentForms; let i= index">
+                        <div class="col-md-1 col-2">
+                            <input type="number" (keypress)="numberOnly($event)" class=""
+                                [attr.disabled]="isBuyer() ? null : (getProfile() == 3 ? null : '' ) " name="txtPlan" id="txtPlan"
+                                class="form-control" [(ngModel)]="item.plain" (blur)="recalc()">
+                        </div>
+                        <div class="width-vezes">
+                            <div class=" label1  vezes" style="font-size: 15px;">vezes de</div>
+                            <div class=" label1 pr-1 vezes-mobile" style="font-size: 15px;">vezes</div>
+                        </div>
+
+                        <div class="d-flex justify-content-xl-center; col-8 col-md-5">
+                            <input type="text" style="width: 45px;  border-radius: 10px 0px 0px 10px; color: white;"
+                                class="money-input " name="txtInCash" value=" R$" disabled />
+                            <input type="text" mask="separator" thousandSeparator="." class="width-parcelado" style="width: 100% !important; 
+                            border-radius: 0px 10px 10px 0px;" [attr.disabled]="isBuyer() ? null : (getProfile() == 3 ? null : '' ) " name="txtPlan"
+                                id="txtPlan" class="form-control" [(ngModel)]="item.value" (blur)="recalc()">
+                            <div class="col-sm-1 p-0">
+                                <img src="../../../../../../assets/icons/cancel button.png"
+                                    *ngIf="transactionPaymentForms && (isBuyer() || getProfile() == 3) && i == transactionPaymentForms.length - 1  "
+                                    class="btn" (click)="RemovePaymentForm()" style="width: 50px; height: 40px;" alt="">
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row p-0">
+                        <div class=" p-0">
+
+                            <button class="btn-ifacilita-blue btn-ifacilita-add button-parcelamento"
+                                (click)="MorePaymentForm()">
+                                <img src="../../../../../../assets/icons/cruz button.png" *ngIf="isBuyer()" style="width: 20px; height: 20px; position: absolute;
+                                    left: 40px;" alt="">
+                                novo parcelamento</button>
+
+
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <button class="btn-ifacilita-blue " style="min-width: 82px; height: 27px;
+                font-size: 10px;" *ngIf="isBuyer() || getProfile() == 3" (click)="salvar()">Salvar</button>
+        </div>
+        <div class="card-footer">
+            <button class="btn-ifacilita-blue float-right" style="min-width: 82px; height: 27px;
+            font-size: 10px;" *ngIf="isSeller()" (click)="verify()">Verificar</button>
+        </div>
+
+    </div>
+</div>

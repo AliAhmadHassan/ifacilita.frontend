@@ -1,0 +1,54 @@
+<div id="collapseEleven" class="collapse show" aria-labelledby="headingEleven" data-parent="#accordionExample">
+    <form class="needs-validation" [formGroup]="form" (ngSubmit)="salvar()">
+        <div class="card-body">
+            <div class="form-row text-left">
+                <div class="col-12 col-lg-4">
+                    <label class="mb-0" for="txtTitleDate" id="lblTitleDate">Data do Titulo&nbsp;</label>
+                    <app-field-help placement="right"
+                        description="Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo.">
+                    </app-field-help><br />
+                    <input type="date" class="form-control" formControlName="titleDateFormControl" name="txtTitleDate"
+                        id="txtTitleDate">
+                </div>
+                <div class="col-12 col-lg-4">
+                    <label class="mb-0" for="txtBook" id="lblBook">Livro&nbsp;</label>
+                    <app-field-help placement="right"
+                        description="Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo.">
+                    </app-field-help><br />
+                    <input type="number" class="form-control" formControlName="bookFormControl" name="txtBook"
+                        id="txtBook">
+                </div>
+                <div class="col-12 col-lg-4">
+                    <label class="mb-0" for="txtSheet" id="lblSheet">Folha&nbsp;</label>
+                    <app-field-help placement="right"
+                        description="Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo.">
+                    </app-field-help><br />
+                    <input type="text" class="form-control" formControlName="sheetFormControl" name="txtSheet"
+                        id="txtSheet">
+                </div>
+                <div class="col-12 col-lg-6">
+                    <label class="mb-0" for="ddlCity" id="lblCity">Cidade&nbsp;</label>
+                    <app-field-help placement="right"
+                        description="Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo.">
+                    </app-field-help><br />
+                    <select id="ddlCity" class="form-control" formControlName="notaryCityFormControl">
+                        <option *ngFor="let city of NotariesCity" value="{{city.id}}">{{city.description}} </option>
+                    </select>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <label class="mb-0" for="ddlNotary" id="lblNotary">Cartório&nbsp;</label>
+                    <app-field-help placement="right"
+                        description="Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo.">
+                    </app-field-help><br />
+                    <select id="ddlNotary" class="form-control" formControlName="notaryNumberFormControl">
+                        <option *ngFor="let num of NotariesNumber" value="{{num.id}}">{{num.description}} </option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-12 text-right">
+                    <a href="javascript:" class="btn-ifacilita-blue" (click)="salvar()">Salvar</a>
+                </div>
+            </div>
+        </div>
+    </form>

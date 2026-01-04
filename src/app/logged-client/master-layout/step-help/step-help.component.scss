@@ -1,0 +1,33 @@
+.row{
+    margin-bottom: 5px;
+    margin-top: 5px;
+}
+.help-panel{
+    vertical-align: top;
+    .icon{
+        min-height: 64px;
+        height: 100%;
+        background: #FFC22D 0% 0% no-repeat padding-box;
+        border-radius: 8px 0px 0px 8px;
+        opacity: 1;
+        display: inline-block;
+        vertical-align: top;
+        text-align: center;
+        padding-top: 16px;
+        img{
+            width: 33px;
+            height: 29px;
+            
+        }    
+    }
+    .text{
+        background: #FFFFFF 0% 0% no-repeat padding-box;
+        box-shadow: 0px 2px 5px #0000001A;
+        border-radius: 0px 8px 8px 0px;
+        display: inline-block;
+        width: calc(100% - 70px);
+        min-height: 64px;
+        vertical-align: top;
+        padding: 8px 16px;
+    }
+}

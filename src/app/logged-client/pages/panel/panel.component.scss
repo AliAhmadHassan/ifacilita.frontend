@@ -1,0 +1,150 @@
+.panel-icon {
+  height: 29px;
+  vertical-align: middle;
+}
+
+.panel-title {
+  padding: 0px 0px 0px 13px;
+  font-size: 22px;
+  font-family: "Inter-ExtraBold";
+  vertical-align: middle;
+  display: inline-block;
+}
+
+.my-account {
+  background: #ffffff 0% 0% no-repeat padding-box;
+  box-shadow: 0px 2px 5px #0000001a;
+  border-radius: 8px;
+  min-height: 80px;
+  margin-top: 26px;
+  padding-bottom: 15px;
+
+  .bem-vindo-icon {
+    height: 30px;
+    margin: 20px 20px 0px 20px;
+    vertical-align: top;
+  }
+
+  .vertical-center {
+    display: flex;
+    align-items: center;
+  }
+
+  .my-account-text {
+    font-size: 16px;
+    display: inline-block;
+    vertical-align: top;
+  }
+
+  .my-account-text p {
+    padding-top: 20px;
+  }
+
+  .btn-my-account {
+    top: 170px;
+    left: 897px;
+    width: 116px;
+    height: 32px;
+    border: 1px solid #03346f;
+    background: #ffffff 0% 0% no-repeat padding-box;
+    border: 1px solid #03346f;
+    border-radius: 25px;
+    opacity: 1;
+    margin: 55px 20px 0px 20px;
+    display: inline-block;
+    text-align: center;
+    font-size: 14px;
+    font-family: "Inter-Bold";
+    vertical-align: middle;
+    line-height: 32px;
+  }
+}
+
+.complete-service {
+  background: #ffffff 0% 0% no-repeat padding-box;
+  box-shadow: 0px 2px 5px #0000001a;
+  border-radius: 8px;
+  margin-top: 26px;
+
+  .complete-service-icon {
+    height: 30px;
+    margin: 20px 20px 0px 20px;
+    vertical-align: top;
+  }
+
+  .complete-service-text {
+    font-size: 16px;
+    display: inline-block;
+    vertical-align: top;
+  }
+
+  .complete-service-text p {
+    padding-top: 20px;
+  }
+
+  .btn-complete-service {
+    top: 170px;
+    left: 897px;
+    width: 157px;
+    height: 37px;
+    border: 1px solid #03346f;
+    background: #ffc22d 0% 0% no-repeat padding-box;
+    border: none;
+    border-radius: 25px;
+    opacity: 1;
+    margin: 20px 20px;
+    display: inline-block;
+    text-align: center;
+    font-size: 14px;
+    font-family: "Inter-Bold";
+    vertical-align: middle;
+    line-height: 37px;
+  }
+}
+
+.step {
+  min-height: 160px;
+  background: #ffffff 0% 0% no-repeat padding-box;
+  box-shadow: 0px 2px 5px #0000001a;
+  border-radius: 8px;
+  margin: 15px 0px;
+  text-align: center;
+  padding: 0px 50px;
+
+  p {
+    max-width: 900px;
+    display: inline-block;
+  }
+  .icon {
+    img {
+      margin-top: 25px;
+      height: 57px;
+    }
+  }
+
+  hr {
+    width: 20px;
+    border: 3px solid #fdce07;
+    margin-top: 8px;
+    margin-bottom: 8px;
+  }
+  .text {
+    font-size: 15px;
+    font-family: "Inter-ExtraBold";
+  }
+
+  .step-number {
+    font-size: 11px;
+    font-family: "Inter";
+  }
+}
+
+.content {
+  padding: 20px;
+}
+
+@media (max-width: 1000px) {
+  p {
+    padding: 20px;
+  }
+}

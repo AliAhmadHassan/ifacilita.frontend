@@ -1,0 +1,224 @@
+table {
+  width: 100%;
+  .header {
+    background-color: #203145;
+    color: white;
+    font-weight: bold;
+    height: 40px;
+    padding-left: 10px;
+  }
+  tr {
+    border-bottom: 1px dashed black;
+  }
+  .data {
+    padding-left: 10px;
+  }
+}
+
+.line-Complementares-desktop[_ngcontent-vda-c144] {
+  background-image: url(/assets/images/line.png);
+  width: calc(96% - 169px);
+  height: 20px;
+  display: inline-block;
+  margin-left: 6px;
+}
+
+.line-comdominio-desktop[_ngcontent-vda-c144] {
+  background-image: url(/assets/images/line.png);
+  width: calc(96% - 159px);
+  height: 20px;
+  display: inline-block;
+  margin-left: 6px;
+}
+
+.line-valores-desktop[_ngcontent-vda-c144] {
+  background-image: url(/assets/images/line.png);
+  width: calc(111% - 169px);
+  height: 20px;
+  display: inline-block;
+  margin-left: 6px;
+}
+
+.font-title {
+  font-size: 16px !important;
+  display: inherit !important;
+}
+
+.font-title-accordion {
+  font-size: 22px !important;
+  color: black !important;
+}
+
+.padding-title-accordion {
+  padding-left: 6px;
+  padding-top: 0px;
+  padding-right: 0px;
+  padding-bottom: 0px;
+}
+
+.margin-table {
+  margin-left: 0px;
+}
+
+.col-md-8 {
+  flex: 0 0 66.666667%;
+  max-width: 64.9%;
+  padding: 0px;
+}
+
+.blue-table {
+  background-color: #03346f;
+  border-top-left-radius: 6px;
+  border-bottom-left-radius: 6px;
+  left: -1px;
+}
+
+.border-tr {
+  border-bottom: 1px solid #a8a8a8;
+}
+
+.border-tr2 {
+  background-color: 1px solid #0056b3;
+}
+
+.table-div {
+  border-radius: 10px;
+  background-color: #f4f4f4;
+  border: 2px solid #a8a8a8;
+}
+
+.table-div2 {
+  border-radius: 10px;
+  //background-color: #0056b3;
+  background-color: #f4f4f4;
+  border: 1px solid #a8a8a8;
+}
+
+.label1 {
+  margin-top: 10px;
+  letter-spacing: 0px;
+  color: black;
+  font-size: 14px;
+  font-weight: bold;
+  font-family: "Inter-Regular";
+}
+
+.label2 {
+  margin-top: 10px;
+  letter-spacing: 0px;
+  color: black;
+  font-size: 14px;
+  font-weight: 400;
+  font-family: "Inter-Regular";
+  margin-left: 30px;
+}
+
+/* 
+.card{
+    margin: 20px;
+
+    .card-header{
+        button{
+            font-size: x-large;
+            color: black;
+            outline: 0px auto -webkit-focus-ring-color;
+            outline: none;
+            box-shadow: none;
+        }
+    }
+
+    .collapse{
+        border-top: 1px solid #DEDEDE;
+    }
+
+    ngx-dropzone{
+        background-color: #03346F0F;
+        border:2px dashed #03346F80;
+    }
+} */
+
+.arrow {
+  width: 14.31px;
+  height: 8.18px;
+}
+
+.remove-color {
+  font-weight: bold;
+  color: red;
+}
+
+/* @media (max-width: 414px) {
+    label {
+        margin-top: 0px;
+        color: #225B68;
+        }
+    
+        .noDecoreted {
+            margin-top: 0px;
+            color: #225B68;
+            text-decoration: none;
+            }
+    }
+
+ */
+.collum-width1 {
+  width: 100%;
+}
+.collum-width {
+  max-width: 64.8%;
+}
+
+@media (max-width: 414px) {
+  .table-div2 {
+    margin-top: 10px;
+    border-radius: 10px;
+    //background-color: #0056b3;
+    background-color: #f4f4f4;
+    border: 1px solid #a8a8a8;
+  }
+
+  .btn-ifacilita-blue {
+    background-color: #03346f;
+    color: white;
+    border-radius: 25px;
+    padding: 5px 20px;
+    margin: 10px 0px;
+    border-color: transparent;
+    font-family: "Inter-Bold";
+    font-size: 12px;
+    min-width: 100px;
+    height: 32px;
+    text-align: center;
+  }
+
+  .collum-width {
+    max-width: 43% !important;
+  }
+  .collum-width1 {
+    width: 52% !important;
+  }
+
+  .line-Complementares-desktop[_ngcontent-vda-c144] {
+    background-image: url(/assets/images/line.png);
+    width: calc(92% - 169px);
+    height: 20px;
+    display: inline-block;
+    margin-left: 6px;
+  }
+
+  .line-comdominio-desktop[_ngcontent-vda-c144] {
+    background-image: url(/assets/images/line.png);
+    width: calc(92% - 159px);
+    height: 20px;
+    display: inline-block;
+    margin-left: 6px;
+  }
+
+  .line-valores-desktop[_ngcontent-vda-c144] {
+    background-image: url(/assets/images/line.png);
+    width: calc(129% - 169px);
+    height: 20px;
+    display: inline-block;
+    margin-left: 6px;
+  }
+}

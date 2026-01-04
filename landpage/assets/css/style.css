@@ -1,0 +1,654 @@
+@font-face {
+    font-family: "inter";
+    src: url("assets/fonts/inter-regular-1.ttf");
+}
+
+body{
+    margin: 0px;
+    padding: 0px;
+    font-family: inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+header{
+    background: url("/assets/image/hero image.png") no-repeat;
+    background-size: 100% 100%;
+    height: 100vh;
+}
+header .brand{
+    position: relative;
+    top: 27px;
+    left: 27px;
+    width: 150px;
+    height: 43px;
+    display: inline-block;
+    background: url("/assets/image/logo.svg") no-repeat;
+    background-size: 100% 100%;
+}
+
+header div.fixed .brand{
+    position: relative;
+    top: 15px;
+    left: 27px;
+    width: 150px;
+    height: 43px;
+    display: inline-block;
+    background: url("/assets/image/Group\ 672.svg") no-repeat;
+    background-size: 100% 100%;
+}
+
+header nav{
+    margin-top: 10px;
+    display: inline-block;
+    width: calc(100% - 160px);
+    text-align: right;
+}
+header div.fixed{
+    background-color: white;
+    height: 90px;
+    position: fixed;
+    width: 100%;
+    z-index: 9999;
+    -webkit-box-shadow: 0px 5px 5px 0px rgba(224,224,224,0.58);
+    -moz-box-shadow: 0px 5px 5px 0px rgba(224,224,224,0.58);
+    box-shadow: 0px 5px 5px 0px rgba(224,224,224,0.58);
+}
+header div.fixed a{
+    color: #092B5A;
+    text-decoration: none;
+}
+
+header div.default  a{
+    color: white;
+
+}
+
+header nav ul li{
+    display: inline-block;
+    list-style: none;
+    margin-right: 30px;
+}
+header nav ul li a{
+    text-decoration: none;
+    font-size: 20px;
+}
+header nav ul .entrar{
+    border-left: 1px solid white;
+    padding-left: 30px;
+}
+header nav ul .entrar img{
+    height: 19px;
+}
+
+header .title{
+    position: relative;
+    top: 229px;
+    left: 126px;
+    width: 421px;
+    height: 98px;
+    color: white;
+    font-size: 44px;
+    font-weight: bold;
+}
+header .title-2{
+    position: relative;
+    top: 270px;
+    left: 126px;
+    width: 401px;
+    height: 81px;
+    font-size: 18px;
+    color: white;
+}
+
+
+.comecar{
+    height: 36px;
+    padding: 0px 20px;
+    display: inline-block;
+    background-color: #FFC200;
+    border-radius: 25px;
+    vertical-align: middle;    
+    line-height: 36px;
+    text-align: center;
+    color: #092B5A !important;
+    font-weight: bold;
+}
+.comecar a{
+    color: #092B5A !important;
+    font-size: 16px;
+}
+
+header .comecar-transferencia{
+    position: relative;
+    top: 300px;
+    left: 126px;
+    width: 325px;
+    height: 46px;
+    background-color: #FFC200;
+    border-radius: 25px;
+    vertical-align: middle;    
+    line-height: 46px;
+    text-align: center;
+    color: #092B5A;
+    font-weight: bold;
+}
+header .comecar-transferencia a{
+    color: #092B5A;
+    font-size: 19px;
+    text-decoration: none;
+}
+
+header .veja-como-funciona{
+    position: relative;
+    top: calc(100vh - 400px);
+    left: 126px;
+    width: 69px;
+    height: 37px;
+    font-size: 14px;
+    color: white;
+    font-weight: initial;
+}
+
+header .smartphone{
+    position: relative;
+    top: calc(100vh - 920px);
+    margin-left: calc(50% - 275px);
+
+}
+
+.como-funciona{
+    height: 1000px;
+}
+
+.como-funciona h1{
+    position: relative;
+    top: 105px;
+    left: 129px;
+    width: 444px;
+    color: #6AB130;
+    font-size: 20px;
+}
+
+.como-funciona h2{
+    color: black;
+    font-size: 43px;
+    position: relative;
+    top: 90px;
+    left: 129px;
+    width: 444px;
+}
+
+.como-funciona .menu{
+    position: relative;
+    top: 100px;
+    left: 129px;
+    width: 50%;
+}
+
+.como-funciona .menu .item{
+    width: 570px;
+    height: 100px;
+    border-radius: 10px;
+}
+
+.como-funciona .menu .item:hover{
+    -webkit-box-shadow: 0px 0px 12px 8px rgba(224,224,224,0.58);
+    -moz-box-shadow: 0px 0px 12px 8px rgba(224,224,224,0.58);
+    box-shadow: 0px 0px 12px 8px rgba(224,224,224,0.58);
+}
+
+.como-funciona .menu .item .ico{
+    display: inline-block;
+    margin: 19px;
+    vertical-align: top;
+    padding-top: 15px;
+    width: 40px;
+    text-align: center;
+}
+.como-funciona .menu .item .text{
+    display: inline-block;
+    width: 400px;
+}
+
+.como-funciona .menu .item .text .titulo{
+    margin-top: 17px;
+    color: #092B5A;
+    font-size: 18px;
+    font-weight: bold;
+}
+.como-funciona .menu .item .text .descricao{
+    margin-left: 20px;
+    visibility: hidden;    
+}
+
+.como-funciona .menu .activated .text .descricao{
+    visibility: visible;    
+}
+
+.como-funciona .menu .item .seta{
+    display: inline-block;
+    text-align: center;
+    width: 75px;
+    vertical-align: top;
+    padding-top: 40px;
+}
+
+.como-funciona .menu .item .seta .image{
+    display: inline-block;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-left: 10px solid #FFC200;
+    border-right: 10px solid transparent;
+    
+}
+
+.como-funciona .menu .activated .seta .image{
+    display: inline-block;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-right: 10px solid #6AB130;
+    border-left: 10px solid transparent;
+}
+
+.como-funciona .como-funciona-image{
+    display: inline-block;
+    vertical-align: top;
+    height: 600px;
+    width: 40%;
+    position: relative;
+    top: -600px;
+    left: 760px;
+}
+.como-funciona .como-funciona-image img{
+    display: none;
+}
+
+.como-funciona .image-1 .image-1, 
+    .como-funciona  .image-2 .image-2,
+    .como-funciona  .image-3 .image-3,
+    .como-funciona  .image-4 .image-4,
+    .como-funciona  .image-5 .image-5,
+    .como-funciona  .image-6 .image-6{
+    display: block;
+}
+
+.center{
+    text-align: center;
+}
+
+.quero-comecar{
+    width: 350px;
+    height: 50px;
+    line-height: 50px;
+}
+.quero-comecar a{
+    font-size: 20px;
+    text-decoration: none;
+}
+
+.beneficios {
+    margin-top: 100px;
+    padding-top: 100px;
+    text-align: center;
+}
+
+.beneficios h1{
+    font-size: 20px;
+    color: #6AB130;
+    text-align: center;
+}
+
+.beneficios h2{
+    font-size: 42px;
+    text-align: center;
+}
+
+.beneficios .itens{
+    max-width: 1128px;
+    display: inline-block;
+    text-align: left;
+    vertical-align: top;
+}
+
+
+
+.beneficios .itens .item{
+    width: 311px;
+    display: inline-block;
+    margin: 00px;
+    padding: 30px;
+    border-radius: 20px;
+    vertical-align: top;
+}
+
+.beneficios .itens .item .icon{
+    width: 51px;
+    height: 60px;    
+}
+
+.beneficios .itens .item .text{
+    font-size: 20px;
+    font-weight: bold;
+    margin: 15px 0px;
+}
+.beneficios .itens .item .descricao{
+    font-size: 18px;
+}
+
+.beneficios .itens .item .descricao span.sinal{
+    color: #092B5A;
+}
+
+.beneficios .itens .item .descricao span.restante{
+    display: none;
+}
+
+.beneficios .itens .item:hover{
+    -webkit-box-shadow: 0px 0px 12px 8px rgba(224,224,224,0.58);
+    -moz-box-shadow: 0px 0px 12px 8px rgba(224,224,224,0.58);
+    box-shadow: 0px 0px 12px 8px rgba(224,224,224,0.58);
+}
+
+.beneficios .itens .item:hover span.restante{
+    display: block;
+}
+
+
+.beneficios .itens .item:hover span.sinal{
+    display: none;
+}
+
+.quanto-custa{
+    margin-top: 100px;
+    padding-top: 100px;
+    text-align: left;
+}
+.quanto-custa h1{
+    text-align: center;
+    color: #6AB130;
+    font-size: 20px;
+
+}
+.quanto-custa h2{
+    text-align: center;
+    font-size: 42px;
+}
+.quanto-custa h3{
+    text-align: center;
+    font-size: 18px;
+    font-weight: normal;
+    line-height: 30px;
+}
+
+.quanto-custa h4{
+    text-align: center;
+    font-size: 14px;
+    font-weight: normal;
+    line-height: 30px;
+}
+
+.quanto-custa table{
+    display: inline-block;
+    width: 790px;
+    text-align: left;
+    border-collapse: collapse;
+}
+.quanto-custa table th{
+    width: 390px;
+    background-color: #092B5A;
+    color: white;
+    font-size: 24px;
+    height: 70px;
+    padding-left: 30px;
+}
+.quanto-custa table td{
+    padding: 10px 0px 0px 30px;
+
+    border: 1px solid #092B5A;
+    height: 72px;   
+}
+.quanto-custa table td .icon{
+    display: inline-block;
+}
+
+.quanto-custa table td .text{
+    display: inline-block;
+    height: 32px;
+    vertical-align: middle;
+    line-height: 00px;
+    color: #092B5A;
+    font-size: 20px;
+    font-weight: 500;
+    padding-left: 10px;
+}
+
+.quanto-custa table td .seta{
+    display: inline-block;
+}
+
+.quanto-custa .seta .image{
+    display: inline-block;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-left: 10px solid #FFC200;
+    border-right: 10px solid transparent;
+    
+}
+
+.quanto-custa .seta .image-verde{
+    display: inline-block;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-right: 10px solid #6AB130;
+    border-left: 10px solid transparent;
+}
+
+.quanto-custa .gratuito{
+    display: inline-block;
+    font-size: 20px;
+    color: #092B5A;
+    padding-left: 10px;
+    font-weight: bold;
+}
+
+.quanto-custa .valor{
+    display: inline-block;
+    font-size: 20px;
+    color: #092B5A;
+    font-weight: bold;
+}
+
+.quanto-custa .restante{
+    font-size: 20px;
+}
+
+.quanto-custa .amarelo-1{
+    position: absolute;
+    top: 3491px;
+    left: 20%;
+}
+
+.quanto-custa .amarelo-2{
+    position: absolute;
+    top: 3591px;
+    left: 25%;
+}
+
+.quanto-custa .amarelo-3{
+    position: absolute;
+    top: 3800px;
+    left: 80%;
+}
+
+.quanto-custa .amarelo-3 .image{
+    display: inline-block;
+    border-top: 22px solid transparent;
+    border-bottom: 22px solid transparent;
+    border-left: 30px solid #FFC200;
+    border-right: 22px solid transparent;
+    
+}
+
+.quanto-custa .amarelo-4{
+    position: absolute;
+    top: 3350px;
+    left: 77%;
+}
+
+.quanto-custa .verde-1{
+    position: absolute;
+    top: 3800px;
+    left: 20%;
+}
+.quanto-custa .verde-1 .image-verde{
+    display: inline-block;
+    border-top: 18px solid transparent;
+    border-bottom: 18px solid transparent;
+    border-right: 18px solid #6AB130;
+    border-left: 18px solid transparent;
+}
+
+.quanto-custa .verde-2{
+    position: absolute;
+    top: 3400px;
+    left: 65%;
+}
+
+.quem-somos{
+    margin-top: 50px;
+    padding-top: 50px;
+    text-align: center;
+}
+
+.quem-somos .image{
+    display: inline-block;
+    vertical-align: top;
+}
+
+.quem-somos .text{
+    display: inline-block;
+    vertical-align: top;
+    padding-top: 70px;
+    padding-left: 50px;
+    text-align: left;
+}
+
+.quem-somos .text h1{
+    color: #6AB130;
+    font-size: 20px;
+    margin: 0px;
+}
+
+.quem-somos .text h2{
+    font-size: 42px;
+    margin: 0px;
+}
+
+.quem-somos .text  p{
+    font-size: 18px;
+    width: 505px;
+    margin-top: 13px;
+}
+
+.quem-somos .text .contato{
+    margin-top: 40px;
+    height: 50px;
+    line-height: 50px;
+}
+.quem-somos .text .contato a{
+    font-size: 20px;
+    text-decoration: none;
+}
+
+.div-contato{
+    margin-top: 120px;
+    padding-top: 120px;
+}
+
+.div-contato h1{
+    color: #6AB130;
+    font-size: 20px;
+    text-align: center;
+}
+.div-contato h2{
+    font-size: 42px;
+    text-align: center;
+}
+.div-contato h3{
+    font-size: 18px;
+    text-align: center;
+    font-weight: normal;
+}
+
+.div-contato .whatsapp{
+    text-align: center;
+}
+
+.div-contato hr{
+    width: 200px;
+}
+
+form{
+    text-align: center;
+}
+
+.div-contato table{
+    display: inline-block;
+    text-align: left;
+}
+.div-contato table td{
+    padding-left: 30px;
+}
+
+.div-contato table label{
+    color: #225B68;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.div-contato table input{
+    width: 350px;
+    height: 18px;
+    background: #092B5A0A 0% 0% no-repeat padding-box;
+    border: 1px solid #092B5A99;
+    border-radius: 8px;
+    opacity: 1;
+    padding: 16px;
+}
+
+.div-contato table textarea{
+    width: 770px;
+    height: 90px;
+    background: #092B5A0A 0% 0% no-repeat padding-box;
+    border: 1px solid #092B5A99;
+    border-radius: 8px;
+    opacity: 1;
+    padding: 16px;
+}
+
+.div-contato table .btnEnviar{
+    border: none;
+    text-decoration: none;
+    width: 350px;
+    height: 50px;
+}
+
+.div-contato table a{
+    font-size: 20px;
+    line-height: 50px;
+}
+
+footer{
+    width: 100%;
+    height: 89px;
+    background-color: #092B5A;
+}
+
+footer .col-3{
+    display: inline-block;
+    width: 33%;
+    padding-top: 27px;
+    color: white;
+}
+
+.right{
+    text-align: right;
+}

@@ -1,0 +1,55 @@
+<div class="row">
+    <div class="col-12">
+        <div class="header">
+            <div class="icon">
+                <img src="assets/icons/promise_icon.svg" />
+            </div>
+            <div class="description">
+                <h6>Etapa 4 / 6</h6>
+                <h3>ITBI</h3>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-12 col-lg-7 col-xl-9">
+        <div class="accordion" id="accordionExample">
+            <app-payment-itbi-voucher></app-payment-itbi-voucher>
+            <div style="text-align: right;">
+                <a class="btn btn-next" [routerLink]="['/logged-itbi', 'step-completed', 'for-itbi']" routerLinkActive="router-link-active">Próximo &nbsp;&nbsp;<img src="assets/icons/Path 419.svg"/></a>
+            </div>
+            <br/>
+        </div>
+    </div>
+    <div class="col-lg-5 col-xl-3 d-none d-lg-block">
+        <div class="list-tasks">
+            <div class="my-tasks card">
+                <h6>Minhas tarefas</h6>
+                <hr>
+                <ul>
+                    <li class="doing">Enviar copia de documentos pessoais e do imóvel</li>
+                    <li>Ler a minuta, aceitando favor assinar (Via DocuSign)</li>
+                </ul>
+            </div>
+            <div class="other-tasks card">
+                <h6>Atividades do comprador</h6>
+                <hr>
+                <ul>
+                    <li class="doing">Upload dos documentos na plataforma</li>
+                    <li>ler a minuta, aceitando favor assinar (Via DocuSign)</li>
+                    <li>Envio do comprovante de pagamento do sinal</li>
+                </ul>
+            </div>
+            <div class="app-tasks card">
+                <h6>Atividades do iFacilita</h6>
+                <hr>
+                <ul>
+                    <li class="did"> Preparamos a minuta e enviamos para seu e-mail, para o vendedor e/ou corretor
+                    </li>
+                    <li>Conforme pré acordado na promessa, etapa de certidões é iniciada(dias)
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

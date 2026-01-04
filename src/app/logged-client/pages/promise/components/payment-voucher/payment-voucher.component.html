@@ -1,0 +1,43 @@
+<div class="card">
+    <div class="card-header" id="headingCPF">
+        <h2 class="mb-0 d-flex justify-content-start">
+            <button class="btn btn-link btn-block text-left collapsed" type="button" data-toggle="collapse"
+                data-target="#collapseCPF" aria-expanded="false" aria-controls="collapseCPF">
+                Comprovante de pagamento do sinal (a ser enviado pelo comprador)&nbsp;&nbsp;
+                <img src="/assets/icons/error_outline-black-18dp.svg" *ngIf="showUploadFile"/>
+                <img src="/assets/icons/Check.svg" *ngIf="!showUploadFile"/>
+            </button>
+            <div>
+                <img class="arrow" [src]="accordion" alt="">
+            </div>
+        </h2>
+    </div>
+    <div id="collapseCPF" class="collapse show" aria-labelledby="headingCPF" data-parent="#accordionExample">
+        <div class="card-body">
+            <ngx-dropzone (change)="onSelect($event)" *ngIf="showUploadFile && isBuyer()">
+                <ngx-dropzone-label>Arraste o comprovante de pagamento do kit de certidões para cá ou clique aqui para procurar o arquivo no seu dispositivo.
+</ngx-dropzone-label>
+                <ngx-dropzone-image-preview ngProjectAs="ngx-dropzone-preview" *ngFor="let f of files" [file]="f">
+                    <ngx-dropzone-label>{{ f.name }} ({{ f.type }})</ngx-dropzone-label>
+                  </ngx-dropzone-image-preview>
+              </ngx-dropzone>
+              <div *ngIf="showUploadFile && !isBuyer()">
+                Aguardando comprador importar comprovante de pagamento do Sinal.
+              </div>
+              <div *ngIf="!showUploadFile">
+                  <table style="width: 100%;">
+                      <tr>
+                          <td>
+                            <a href="{{file}}" target="blank">{{fileName}} <img src="/assets/icons/visualizar_icon.svg" alt=""></a></td>
+                          <!-- <td>{{ formatBytes(f.size) }}</td> -->
+                          <td class="text-right">
+                              <!-- <a href="javascript:" *ngIf="isBuyer()" class="btn btn-danger">Excluir</a> -->
+                              <a href="javascript:" *ngIf="isSeller()" (click)="SellerRecivedSignal()" class="btn btn-success">Confirmo que recebi a quantia</a>
+                        
+                        </td>
+                      </tr>
+                  </table>
+              </div>
+        </div>
+    </div>
+</div>

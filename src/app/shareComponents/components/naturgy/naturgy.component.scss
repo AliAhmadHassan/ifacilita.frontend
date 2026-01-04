@@ -1,0 +1,111 @@
+.arrow {
+    width: 14.31px;
+    height: 8.18px;
+}
+
+.line,
+.line-address,
+.line-inscription {
+    background-image: url('/assets/images/line.png');
+    width: calc(100% - 155px);
+    height: 20px;
+    display: inline-block;
+}
+
+.line-inscription {
+    width: calc(100% - 75px);
+}
+
+.uf {
+    padding-right: 0px;
+    padding-left: 4px;
+}
+
+.p-0 {
+    padding-left: 5px !important;
+}
+
+.form-align {
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+.form-right {
+    padding-right: 15px;
+}
+
+.registration-mobile {
+    display: none
+}
+
+.line-inscription-desktop {
+    background-image: url('/assets/images/line.png');
+    width: calc(100% - 155px);
+    height: 20px;
+    display: inline-block;
+    margin-left: 6px;
+}
+
+.data-nasc {
+    font-size: 12px;
+    padding-bottom: 0px;
+}
+
+.registration-mobile {
+    display: none
+}
+
+.line-endereco-desktop {
+    background-image: url('/assets/images/line.png');
+    width: calc(100% - 97px);
+    height: 20px;
+    display: inline-block;
+    margin-left: 6px;
+}
+
+.line-dados-desktop {
+    background-image: url('/assets/images/line.png');
+    width: calc(100% - 140px);
+    height: 20px;
+    display: inline-block;
+    margin-left: 6px;
+}
+
+@media (max-width: 414px) {
+    .line-dados-desktop {
+        background-image: url('/assets/images/line.png');
+        width: calc(100% - 140px);
+        height: 20px;
+        display: inline-block;
+        margin-left: 6px;
+    }
+    .line-endereco-desktop {
+        background-image: url('/assets/images/line.png');
+        width: calc(100% - 90px);
+        height: 20px;
+        display: inline-block;
+        margin-left: 6px;
+    }
+    .registration-desktop {
+        display: none
+    }
+    .registration-mobile {
+        display: inline
+    }
+    .form-align {
+        padding-left: 0px;
+        padding-right: 0px;
+    }
+    .form-right {
+        padding-right: 0px;
+    }
+    label {
+        margin-top: 0px;
+        color: #225B68;
+    }
+    .noDecoreted {
+        margin-top: 0px;
+        color: #225B68;
+        text-decoration: none;
+    }
+}

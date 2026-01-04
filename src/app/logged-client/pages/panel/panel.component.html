@@ -1,0 +1,445 @@
+<div class="content">
+    <div class="row">
+
+        <div class="col-12">
+            <img class="panel-icon" src="assets/icons/panel.svg">
+            <div class="panel-title">Painel</div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12">
+            <div class="my-account">
+                <div class="row">
+
+                    <div class="col-lg-1 vertical-center">
+                        <img class="bem-vindo-icon" src="assets/icons/bem-vindo.svg" alt="">
+                    </div>
+                    <div class="my-account-text vertical-center col-lg-9">
+                        <p>Olá, <b>{{getName()}}</b>, bem-vindo ao <b>iFacilita.</b><br>
+
+                            Somos a primeira e única plataforma no Brasil que você pode comprar ou vender seu imóvel
+                            sem sair de casa.<br>
+
+
+                            Através de nossa tecnologia, simplificamos todo o processo longo e trabalhoso.<br>
+
+                            Você pode usar o iFacilita para resolver todo o processo burocrático da compra e venda
+                            de um imóvel ou contratar apenas uma etapa isoladamente. Você decide o que vai usar.
+                        </p>
+                    </div>
+                    <div class="col-lg-2 text-right">
+                        <a [routerLink]="['/logged-register', 'my-account']" class="btn-my-account">Minha conta</a>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="row"
+        *ngIf="!showSignalPromise && !showCertification && !showITBI && !showContract && !showRGI && !showIPTU && !showMudTit">
+        <div class="col-12">
+            <div class="complete-service">
+                <div class="row">
+                    <div class="col-lg-1 vertical-center">
+                        <img class="complete-service-icon" src="assets/icons/servico-completo.svg" alt="">
+                    </div>
+                    <div class="complete-service-text vertical-center col-lg-8">
+                        <p>
+                            Pacote completo: Nessa opção, resolvemos tudo para voce. Desde o sinal (1ª etapa)
+                            até a transferência de titularidade.<br>
+                            Tudo fácil, rápido e integrado.
+                        </p>
+
+                    </div>
+                    <div class="col-lg-3 text-right">
+                        <a class="btn-complete-service" href="javascript:" (click)="contractAllStep_click()">Serviço
+                            completo</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row"
+            *ngIf="!showSignalPromise && !showCertification && !showITBI && !showContract && !showRGI && !showIPTU && !showMudTit">
+            <div class="col-12">
+                <br />
+                Ou escolha abaixo o serviço individual que você deseja que o <b>iFacilita</b> resolva para você:
+                <br />
+            </div>
+        </div>
+
+        <div
+            *ngIf="!showSignalPromise && !showCertification && !showITBI && !showContract && !showRGI && !showIPTU && !showMudTit">
+            <div class="row">
+                <div class="col-6 col-lg-4">
+                    <a href="javascript:" (click)="showSignalPromise_click()">
+                        <div class="step">
+                            <div class="icon">
+                                <img src="assets/icons/icon sinal.svg">
+                            </div>
+                            <hr>
+                            <div class="text">
+                                Sinal e Promessa
+                            </div>
+                            <div class="step-number">
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-6 col-lg-4">
+                    <a href="javascript:" (click)="showCertification_click()">
+                        <div class="step">
+                            <div class="icon">
+                                <img src="assets/icons/icon certidoes.svg">
+                            </div>
+                            <hr>
+                            <div class="text">
+                                Certidões
+                            </div>
+                            <div class="step-number">
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-6 col-lg-4">
+                    <a href="javascript:" (click)="showITBI_click()">
+                        <div class="step">
+                            <div class="icon">
+                                <img src="assets/icons/icon itbi.svg">
+                            </div>
+                            <hr>
+                            <div class="text">
+                                ITBI
+                            </div>
+                            <div class="step-number">
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-6 col-lg-4">
+                    <a href="javascript:" (click)="showContract_click()">
+                        <div class="step">
+                            <div class="icon">
+                                <img src="assets/icons/icon escritura.svg">
+                            </div>
+                            <hr>
+                            <div class="text">
+                                Escritura
+                            </div>
+                            <div class="step-number">
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-6 col-lg-4">
+                    <a href="javascript:" (click)="showRGI_click()">
+                        <div class="step">
+                            <div class="icon">
+                                <img src="assets/icons/icon rgi.svg">
+                            </div>
+                            <hr>
+                            <div class="text">
+                                RGI
+                            </div>
+                            <div class="step-number">
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-6 col-lg-4">
+                    <a href="javascript:" (click)="showIPTU_click()">
+                        <div class="step">
+                            <div class="icon">
+                                <img src="assets/icons/icon iptu.svg">
+                            </div>
+                            <hr>
+                            <div class="text">
+                                IPTU
+                            </div>
+                            <div class="step-number">
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-6 col-lg-4">
+                    <a href="javascript:" (click)="showMudTit_click()">
+                        <div class="step">
+                            <div class="icon">
+                                <img src="assets/icons/icon-mud-tit.svg">
+                            </div>
+                            <hr>
+                            <div class="text">
+                                Mudança de Titularidade
+                            </div>
+                            <div class="step-number">
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="row" *ngIf="showSignalPromise">
+        <div class="col-12">
+            <div class="step">
+                <div class="icon">
+                    <img src="assets/icons/icon sinal.svg">
+                </div>
+                <hr>
+                <div class="text">
+                    Sinal e Promessa
+                </div>
+                <br />
+
+                <p>Nessa etapa a iFacilita disponibiliza para o comprador e vendedor um instrumento de sinal padrão
+                    e
+                    conforme a legislação. Um instrumento particular sem custo, extremamente amigável e fácil de
+                    assinar.</p><br />
+
+                <p>Através da plataforma basta inserir os dados das partes, do imóvel e as condições comerciais
+                    firmadas, que a iFacilita prepara a minuta que pode ser assinada digitalmente utilizando a
+                    integração com a maior solução mundial de documentos digitais, a Docusign.</p><br />
+
+                <p>Tudo fácil, amigável e rápido, sem sair de casa!</p>
+
+
+                <br />
+                <div class="row">
+                    <div class="col-6">
+                        <a class="btn btn-next" href="javascript:"
+                            (click)="contractSignalPromiseStep_click()">Iniciar</a>
+                    </div>
+                    <div class="col-6">
+                        <br />
+                        <a href="javascript:" (click)="back()" class="btn btn-link">Voltar</a>
+                    </div>
+                </div>
+                <br />
+            </div>
+
+        </div>
+    </div>
+
+    <div class="row" *ngIf="showCertification">
+        <div class="col-12">
+            <div class="step">
+                <div class="icon">
+                    <img src="assets/icons/icon certidoes.svg">
+                </div>
+                <hr>
+                <div class="text">
+                    Certidões
+                </div>
+                <br />
+                <p>Nessa etapa a iFacilita inova mais uma vez!</p><br />
+                <p>Com o mínimo de informação necessária, nossa tecnologia trabalha por você, tirando TODAS as
+                    certidões
+                    necessárias para a transferência do bem imobiliário.</p><br />
+                <p>Estamos integrados com os cartórios e diversos sites do governo, bastando somente um breve
+                    cadastro
+                    em nossa plataforma com os dados do imóvel e do vendedor.</p><br />
+                <p>Ganhe tempo, tenha segurança que ter as certidões corretas, fique tranquilo que a plataforma
+                    controla
+                    o prazo de validade de todas as certidões!</p>
+
+                <br />
+                <div class="row">
+                    <div class="col-6">
+                        <a class="btn btn-next" href="javascript:"
+                            (click)="contractCertificationStep_click()">Iniciar</a>
+                    </div>
+                    <div class="col-6">
+                        <br />
+                        <a href="javascript:" (click)="back()" class="btn btn-link">Voltar</a>
+                    </div>
+                </div>
+                <br />
+            </div>
+
+        </div>
+    </div>
+
+    <div class="row" *ngIf="showITBI">
+        <div class="col-12">
+            <div class="step">
+                <div class="icon">
+                    <img src="assets/icons/icon itbi.svg">
+                </div>
+                <hr>
+                <div class="text">
+                    ITBI
+                </div>
+                <br />
+                <p>Nessa etapa a iFacilita de forma segura, ágil e traves da integração com os sites das
+                    prefeituras,
+                    calculamos o valor do imposto a ser pago para a transferência do bem imobiliário.</p><br />
+                <p>Através da nossa interface amigável, o comprador do imóvel preenche os dados mínimos necessários
+                    do
+                    bem e do próprio e nossa plataforma resolve tudo.</p><br />
+                <p>Primeiro disponibilizamos o valor calculado pela prefeitura para a conferencia, após isso o
+                    comprador
+                    a qualquer momento pede a guia de pagamento.</p><br />
+                <p>iFacilita pega o boleto direto da prefeitura e disponibiliza em um prazo de ate 48hrs!</p>
+
+                <br />
+                <div class="row">
+                    <div class="col-6">
+                        <a class="btn btn-next" href="javascript:" (click)="contractITBIStep_click()">Iniciar</a>
+                    </div>
+                    <div class="col-6">
+                        <br />
+                        <a href="javascript:" (click)="back()" class="btn btn-link">Voltar</a>
+                    </div>
+                </div>
+                <br />
+            </div>
+
+        </div>
+    </div>
+
+    <div class="row" *ngIf="showContract">
+        <div class="col-12">
+            <div class="step">
+                <div class="icon">
+                    <img src="assets/icons/icon escritura.svg">
+                </div>
+                <hr>
+                <div class="text">
+                    Escritura
+                </div>
+                <br />
+                <p>Ganhe tempo e tenha segurança que o imóvel será registrado em seu nome!</p><br />
+                <p>Através da iFacilita o comprador escolhe o cartório parceiro nosso, carrega em nossa plataforma
+                    os
+                    documentos necessários para a lavratura.</p><br />
+                <p>O escrivão entra em contato com o as partes para agendar a escritura. Após isso digitalmente a
+                    iFacilita recebe do cartório tudo necessário para encaminharmos para registro.</p><br />
+                <p>Facil e seguro como deve ser!</p>
+
+                <br />
+                <div class="row">
+                    <div class="col-6">
+                        <a class="btn btn-next" href="javascript:" (click)="contractContractStep_click()">Iniciar</a>
+                    </div>
+                    <div class="col-6">
+                        <br />
+                        <a href="javascript:" (click)="back()" class="btn btn-link">Voltar</a>
+                    </div>
+                </div>
+                <br />
+            </div>
+
+        </div>
+    </div>
+
+    <div class="row" *ngIf="showRGI">
+        <div class="col-12">
+            <div class="step">
+                <div class="icon">
+                    <img src="assets/icons/icon rgi.svg">
+                </div>
+                <hr>
+                <div class="text">
+                    RGI
+                </div>
+                <br />
+                <p>Nessa etapa a iFacilita registra o imóvel para você!</p><br />
+                <p>Carregue a escritura e cadastre algumas informações que nós vamos fazer tudo por você.</p><br />
+                <p>Parabéns! O imóvel estará muito em breve no seu nome! </p><br />
+                <p>iFacilita, sem sair de casa e sem burocracia!</p>
+
+                <br />
+                <div class="row">
+                    <div class="col-6">
+                        <a class="btn btn-next" href="javascript:" (click)="contractRGIStep_click()">Iniciar</a>
+                    </div>
+                    <div class="col-6">
+                        <br />
+                        <a href="javascript:" (click)="back()" class="btn btn-link">Voltar</a>
+                    </div>
+                </div>
+                <br />
+            </div>
+
+        </div>
+    </div>
+
+    <div class="row" *ngIf="showIPTU">
+        <div class="col-12">
+            <div class="step">
+                <div class="icon">
+                    <img src="assets/icons/icon iptu.svg">
+                </div>
+                <hr>
+                <div class="text">
+                    IPTU
+                </div>
+                <br />
+                <p>Segurança e transferência!</p><br />
+                <p>Nessa etapa, após o imóvel estar registrado em seu nome, a iFacilita muda a titularidade do IPTU
+                    para
+                    você.</p><br />
+                <p>Basta você carregar na plataforma o RGI(registro geral do imóvel) e algumas poucas informações,
+                    que
+                    nossa plataforma integrada com o site da prefeitura do município do seu imóvel, providencia a
+                    mudança de titularidade.</p><br />
+                <p>Garantia de que todo o processo de compra e venda seja finalizado da forma correta.</p>
+
+                <br />
+                <div class="row">
+                    <div class="col-6">
+                        <a class="btn btn-next" href="javascript:" (click)="contractIPTUStep_click()">Iniciar</a>
+                    </div>
+                    <div class="col-6">
+                        <br />
+                        <a href="javascript:" (click)="back()" class="btn btn-link">Voltar</a>
+                    </div>
+                </div>
+                <br />
+            </div>
+
+        </div>
+    </div>
+
+    <div class="row" *ngIf="showMudTit">
+        <div class="col-12">
+            <div class="step">
+                <div class="icon">
+                    <img src="assets/icons/icon-mud-tit.svg">
+                </div>
+                <hr>
+                <div class="text">
+                    Mudança de titularidade
+                </div>
+                <br />
+                <p>Ganhe tempo e organize já sua vida!</p><br />
+                <p>Nessa etapa a iFacilita integrada com as principais concessionarias (Luz, gas e telefone),
+                    provicencia a troca de titularidade das contas para o nome do novo proprietário.</p><br />
+                <p>Tudo isso sem ter que ficar horas em filas ou ao telefone.</p><br />
+                <p>iFacilita, facilitando sempre sua vida!</p>
+
+
+                <br />
+                <div class="row">
+                    <div class="col-6">
+                        <a class="btn btn-next" href="javascript:" (click)="contractMudTitStep_click()">Iniciar</a>
+                    </div>
+                    <div class="col-6">
+                        <br />
+                        <a href="javascript:" (click)="back()" class="btn btn-link">Voltar</a>
+                    </div>
+                </div>
+                <br />
+            </div>
+
+        </div>
+    </div>
+</div>

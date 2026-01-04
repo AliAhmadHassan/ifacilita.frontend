@@ -1,0 +1,20 @@
+<div class="modo">
+    <div class="d-flex justify-content-between">
+      <div class="ml-3">
+        <label class="modal-title">{{title}}</label>
+      </div>
+  
+        <button type="button" class="close pull-right mr-3" aria-label="Close" (click)="onClose()">
+          <span aria-hidden="true">&times;</span>
+        </button>
+     
+    </div>
+   
+    <div class="mt-1" style="text-align: center; margin: 20px;">
+      <img *ngIf="billetURL && billetURL.substring(this.billetURL.length-3) != 'pdf'" src="{{billetURL}}" width="100%" height="375">
+      <div *ngIf="billetURL && billetURL.substring(this.billetURL.length-3) == 'pdf'" [innerHTML] = "html"></div>
+    </div>
+    <div class="d-flex justify-content-around">
+      <a href="javascript:" class="btn-ifacilita-white" (click)="download()">Baixar {{billetURL.substring(this.billetURL.length-3)}} <img class="icon-download" src="../../../assets/icons/download.png" style="width: 23px; height: 23px;" alt=""></a>
+    </div>
+  </div>

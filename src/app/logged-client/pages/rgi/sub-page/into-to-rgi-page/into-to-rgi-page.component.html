@@ -1,0 +1,43 @@
+<div class="row">
+    <div class="col-12">
+        <div class="header">
+            <div class="icon">
+                <img src="assets/icons/icon rgi.svg" />
+            </div>
+            <div class="description">
+                <h3>RGI</h3>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row" *ngIf="origin == 'for-rgi'">
+    <div class="col-12 col-lg-12 col-xl-12">
+        <div class="accordion" id="accordionExample">
+            <app-rgi-import-contract></app-rgi-import-contract>
+            <app-rgi-register></app-rgi-register>
+
+            <div style="text-align: right;">
+<!--                 <button class="btn-next" (click)="btnNext_click()">Próximo &nbsp;&nbsp;<img
+                        src="assets/icons/Path 419.svg" /> </button> -->
+                <!-- <img src="./assets/icons/arrow-right-black.svg"> -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card" *ngIf="origin != 'for-rgi'">
+
+    <div id="collapseRGI" class="collapse show">
+        <div class="card-header" id="headingCPF">
+            <h2 class="mb-0 d-flex justify-content-start">
+                <button class="btn btn-link btn-block text-left collapsed" type="button" data-toggle="collapse"
+                    data-target="#collapseCPF" aria-expanded="false" aria-controls="collapseCPF">
+                    Favor confirmar os dados para realizarmos o Registro no E-Protocolo
+                </button>
+            </h2>
+        </div>
+        <app-rgi-register origin="for-rgi"></app-rgi-register>
+
+
+    </div>
+</div>

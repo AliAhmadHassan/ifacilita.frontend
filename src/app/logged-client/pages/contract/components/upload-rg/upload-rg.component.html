@@ -1,0 +1,38 @@
+<div class="card">
+    <div class="card-header" id="headingRG">
+        <h2 class="mb-0 d-flex justify-content-start">
+            <button class="btn btn-link btn-block text-left collapsed" type="button" data-toggle="collapse"
+                data-target="#collapseRG" aria-expanded="false" aria-controls="collapseRG"
+                 (click)="clickAcordion()">
+                Registro Geral&nbsp;&nbsp;
+                <img src="/assets/icons/error_outline-black-18dp.svg" *ngIf="showUploadFile"/>
+                <img src="/assets/icons/Check.svg" *ngIf="!showUploadFile"/>
+            </button>
+            <div>
+                <img class="arrow" [src]="accordion" alt="">
+            </div>
+        </h2>
+    </div>
+    <div id="collapseRG" class="collapse show" aria-labelledby="headingRG" data-parent="#accordionExample">
+        <div class="card-body" *ngIf="!isReator">
+            <a href="{{file}}" *ngIf="!showUploadFile && file != undefined" target="blank">{{fileName}} <img src="/assets/icons/visualizar_icon.svg" alt=""></a>
+            <ngx-dropzone (change)="onSelect($event)" *ngIf="showUploadFile">
+                <ngx-dropzone-label>Arraste o comprovante de pagamento do kit de certidões para cá ou clique aqui para procurar o arquivo no seu dispositivo.
+</ngx-dropzone-label>
+                <ngx-dropzone-image-preview ngProjectAs="ngx-dropzone-preview" *ngFor="let f of files" [file]="f">
+                    <ngx-dropzone-label>{{ f.name }} ({{ f.type }})</ngx-dropzone-label>
+                  </ngx-dropzone-image-preview>
+              </ngx-dropzone>
+              <div *ngIf="!showUploadFile">
+                  <table style="width: 100%;">
+                      <tr *ngFor="let f of files" >
+                          <td>{{ f.name }}</td>
+                          <td class="text-right"><a href="javascript:" class="remove-color">Excluir</a></td>
+                         <!--  <td>{{ formatBytes(f.size) }}</td> -->
+                          <!-- <td class="text-right"><a href="javascript:" class="btn btn-outline-danger">Excluir</a></td> -->
+                      </tr>
+                  </table>
+              </div>
+        </div>
+    </div>
+</div>

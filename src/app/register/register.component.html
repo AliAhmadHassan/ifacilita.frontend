@@ -1,0 +1,384 @@
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-lg-1 col-xl-2 d-none d-lg-block">&nbsp;</div>
+        <div class="col-12 col-md-12 col-xl-8">
+            <div class="row no-gutters">
+                <div class="col-12 col-lg-5">
+                    <div class="bg-image">
+                        <div class="row">
+                            <div class="col-12"></div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12 col-lg-12">
+                                <div class="band"><a [routerLink]="['/']"><img src="assets/images/logo.svg" /></a></div>
+                                <div class="title">É seguro, rápido e fácil, para você ter mais tempo</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-7 bg-white">
+                    <div class="row">
+                        <div class="col-lg-3 d-none d-lg-inline-block">
+                            <div class="band"><a [routerLink]="['/']"><img src="assets/images/band.png" /></a></div>
+                        </div>
+                        <div class="col-12 col-lg-9">
+                            <div class="register-login" *ngIf="!isLogin && thereIsIdUserNew == null">Já tem uma conta?
+                                <button class="btn btn-link" (click)="onRegistroEntrar_click()">Entrar</button></div>
+                            <div class="register-login" *ngIf="isLogin">Ainda não tem conta? <button
+                                    class="btn btn-link" (click)="onRegistroCadastrar_click()">Cadastrar</button></div>
+                        </div>
+                    </div>
+                    <div *ngIf="!isLogin && !ischangePassword">
+                        <div class="row register">
+                            <div class="col-12">
+                                <div class="enterSocialNetwork">
+                                    <div class="title">Cadastrar usando uma rede social</div>
+                                    <hr class="line line-register">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row no-gutters social-login">
+                            <div class="col-6">
+                                <button class="btn" (click)="signInWithGoogle()">
+                                    <div class="social-google d-flex justify-content-center"><img
+                                            src="assets/icons/google-icon.svg" /><span>Google</span></div>
+                                </button>
+                            </div>
+                            <div class="col-6">
+                                <button class="btn" (click)="signInWithFB()">
+                                    <div class="social-facebook d-flex justify-content-center"><img
+                                            src="assets/icons/facebook-icon.svg" /><span>Facebook</span>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="row register">
+                            <div class="col-12">
+                                <div class="enterSocialNetwork">
+                                    <div class="title">Ou usando seu E-mail</div>
+                                    <hr class="line line-email">
+                                </div>
+                            </div>
+                        </div>
+                        <form class="needs-validation" [formGroup]="form" (ngSubmit)="onSubmit()">
+                            <div *ngIf="profile == 'Proprietário'">
+                                <div class="form-row">
+                                    <div class="col-md-6 col-lg-6 aligh-form-left">
+                                        <label for="txtName" id="lblName">Nome</label><br />
+                                        <input class="form-control" type="text" id="txtName" name="txtName"
+                                            formControlName="name" [class.is-invalid]="name.dirty &&
+                                        name.invalid" appForbiddenName="bob" (input)="nameCheck($event)"
+                                            [ngClass]="{'is-valid': isNameValid}" />
+                                        <div class="invalid-feedback">
+                                            Campo Obrigatório
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 col-lg-6 aligh-form-right">
+                                        <label for="txtLastName" id="lblLastName">Sobrenome</label><br />
+                                        <input class="form-control" [ngClass]="{'is-valid': isLastnameValid}"
+                                            type="text" id="txtLastName" formControlName="lastName" [class.is-invalid]="lastName.dirty &&
+                                        lastName.invalid" (input)="lastNameCheck($event)" />
+                                        <div class="invalid-feedback">
+                                            Campo Obrigatório
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 col-lg-6 aligh-form-left">
+                                        <label for="txtEmail" id="lblEmail">E-mail</label><br />
+                                        <input class="form-control" [ngClass]="{'is-valid': isEmailValid}"
+                                            (blur)="emailIsValid()" type="email" id="txtEmail" [attr.disabled]="thereIsIdUserNew != null ?
+                                        '' : null" formControlName="email" [class.is-invalid]="email.dirty &&
+                                        email.invalid" />
+                                        <div class="invalid-feedback ">
+                                            <span *ngIf="!isEmailValid && valueEmail !=
+                                            ''">Email invalido</span>
+                                            <span *ngIf="valueEmail == ''">Campo
+                                                Obrigatório</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 col-lg-6 aligh-form-right">
+                                        <label for="txtPassword" id="lblPassword">Senha</label><br />
+                                        <input class="form-control" type="password" id="txtPassword"
+                                            formControlName="password" [class.is-invalid]="password.dirty &&
+                                        password.invalid" (input)="passwordCheck($event)"
+                                            [ngClass]="{'is-valid': isPasswordValid}" />
+                                        <div class="invalid-feedback">
+                                            Campo Obrigatório
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="col-12">
+                                        <label class="what-profile" id="profile">Qual o seu perfil?</label>
+                                        <div class="multi-box">
+                                            <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                                                <label class="btn btn-secondary radiobold"
+                                                    [ngClass]="{'active': idUserProfile == 3}">
+                                                    <input type="radio" name="options" id="option1"
+                                                        [checked]="idUserProfile == 3" (click)="idUserProfile= 3">
+                                                    Corretor
+                                                </label>
+                                                <label class="btn btn-secondary radiobold"
+                                                    [ngClass]="{'active': idUserProfile == 2}">
+                                                    <input type="radio" name="options" id="option2"
+                                                        [checked]="idUserProfile == 2" (click)="idUserProfile= 2">
+                                                    Vendedor
+                                                </label>
+                                                <label class="btn btn-secondary radiobold"
+                                                    [ngClass]="{'active': idUserProfile == 1}">
+                                                    <input type="radio" name="options" id="option3"
+                                                        [checked]="idUserProfile == 1" (click)="idUserProfile= 1">
+                                                    Comprador
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="col-12 text-center">
+                                        <button type="button" class="btn-next" (click)="onSubmit();"
+                                            [disabled]="!form.valid">
+                                            <span class="txtSingIn">Cadastrar</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="pnl-login" *ngIf="isLogin && !ischangePassword">
+                        <div *ngIf="!isrecover">
+                            <div class="row register">
+                                <div class="col-12">
+                                    <div class="enterSocialNetwork">
+                                        <div class="title">Entrar usando uma rede social</div>
+                                        <hr class="line line-login">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row no-gutters social-login">
+                                <div class="col-6">
+                                    <button class="btn" (click)="signInWithGoogle()">
+                                        <div class="social-google d-flex justify-content-center"><img
+                                                src="assets/icons/google-icon.svg" /><span>Google</span></div>
+                                    </button>
+                                </div>
+                                <div class="col-6">
+                                    <button class="btn" (click)="signInWithFB()">
+                                        <div class="social-facebook d-flex justify-content-center"><img
+                                                src="assets/icons/facebook-icon.svg" /><span>Facebook</span>
+                                        </div>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="row register">
+                                <div class="col-12">
+                                    <div class="enterSocialNetwork">
+                                        <div class="title">Ou usando seu E-mail</div>
+                                        <hr class="line line-email">
+                                    </div>
+                                </div>
+                            </div>
+                            <form class="needs-validation" [formGroup]="formLogin" (ngSubmit)="onSubmit()">
+                                <div *ngIf="profile == 'Proprietário'">
+                                    <div class="form-row">
+                                        <div class="col-md-12 mb-12">
+
+                                            <label for="txtEmail" id="lblEmail">E-mail</label><br />
+                                            <input class="form-control" [ngClass]="{'is-valid': isEmailValidLogin}"
+                                                (blur)="emailIsValidLogin()" type="email" id="txtEmail"
+                                                formControlName="emailLogin" [class.is-invalid]="emailLogin.dirty &&
+                                            emailLogin.invalid" />
+                                            <div class="invalid-feedback">
+                                                <span *ngIf="!isEmailValidLogin && valueEmailLogin !=
+                                                ''">Email invalido</span>
+                                                <span *ngIf="valueEmailLogin == ''">Campo
+                                                    Obrigatório</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12 mb-12">
+                                            <label for="txtPassword" id="lblPassword">Senha</label><br />
+                                            <input class="form-control" type="password" id="txtPassword"
+                                                formControlName="passwordLogin" [class.is-invalid]="passwordLogin.dirty &&
+                                            passwordLogin.invalid" [ngClass]="{'is-valid': isPasswordValidLogin}"
+                                                (input)="passwordCheckLogin($event)" />
+                                            <div class="invalid-feedback">
+                                                Campo Obrigatório
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                            <div class="submit">
+                                <button type="button" class="btn-next" (click)="onSubmitLogin();"
+                                    [disabled]="!formLogin.valid">
+                                    <span class="txtSingIn">Entrar</span>
+                                </button>
+                            </div>
+
+                            <div class="forget">
+                                Esqueceu seus dados de acesso?<button class="btn btn-link button-recover"
+                                    (click)="recoverPassword_click()">
+                                    <a>Recuperar</a>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div *ngIf="isrecover && !ischangePassword">
+                        <div class="feed-email-container mt-5">
+                            <div class="title">Preencha e receba os dados de acesso no e-mail cadastrado</div>
+                            <hr class="line-acess">
+                        </div>
+                        <form class="needs-validation" [formGroup]="formMissPassword"
+                            (ngSubmit)="onSubmitMissPassword()">
+                            <div *ngIf="profile == 'Proprietário'">
+                                <div class="form-row">
+                                    <div class="col-md-11 mb-11">
+                                        <label for="txtEmail" id="lblEmail">Telefone</label><br />
+                                        <input class="form-control padding-tel" (input)="emailIsValid($event)"
+                                            type="tel" id="phone" formControlName="emailMissPassword"
+                                            [class.is-invalid]="emailMissPassword.dirty &&
+                                        emailMissPassword.invalid" placeholder="DDD+Número" />
+                                        <div class="invalid-feedback">
+                                            <span *ngIf="!emailMissPassword && valueEmail != ''">Email invalido</span>
+                                            <span *ngIf="valueEmail == ''">Campo Obrigatório</span>
+                                        </div>
+                                    </div>
+                                    <div class="feed-email-container mt-4 pr-3">
+                                        <div class="or-title ">Ou</div>
+                                        <hr class="line-or">
+                                    </div>
+                                    <div class="col-md-12 mb-12">
+                                        <label for="txtSocialSecurityNumber"
+                                            id="lblSocialSecurityNumber">CPF</label><br />
+                                        <input class="form-control" type="number" id="txtSocialSecurityNumber"
+                                            formControlName="socialSecurityNumberMissPassword" [class.is-invalid]="socialSecurityNumberMissPassword.dirty &&
+                                        socialSecurityNumberMissPassword.invalid" placeholder="000.000.000-00" />
+                                        <div class="invalid-feedback">
+                                            Campo Obrigatório
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="submit">
+                                <button type="button" class="btn-next" (click)="onSubmitMissPassword();"
+                                    [disabled]="!formMissPassword.valid">
+                                    <span class="txtSingIn">Enviar</span>
+                                </button>
+                            </div>
+                            <div class="forget">
+
+                            </div>
+                        </form>
+                    </div>
+                    <div *ngIf="ischangePassword">
+                        <div class="feed-new-password-container mt-5">
+                            <div class="title">Favor informar uma nova senha</div>
+                            <hr class="line-acess">
+                        </div>
+                        <form class="needs-validation" [formGroup]="formRecovery" (ngSubmit)="onSubmitRecovery()">
+                            <div *ngIf="profile == 'Proprietário'">
+                                <div class="form-row">
+                                    <div class="col-md-12 mb-12">
+                                        <label for="txtPassword" id="lblPassword">Senha</label><br />
+                                        <input class="form-control" type="password" id="txtPassword"
+                                            formControlName="passwordRecovery" />
+                                    </div>
+                                    <div class="col-md-12 mb-12">
+                                        <label for="txtConfirmPassword" id="lblConfirmPassword">Confirmar
+                                            Senha</label><br />
+                                        <input class="form-control" type="password" id="txtConfirmPassword"
+                                            formControlName="confirmPasswordRecovery" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="submit">
+                                <button type="button" class="btn-next" (click)="onSubmitRecovery();"
+                                    [disabled]="!formRecovery.valid">
+                                    <span class="txtSingIn">Confirmar</span>
+                                </button>
+                            </div>
+                            <div class="forget">
+
+                            </div>
+                        </form>
+
+
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-1 col-xl-2 d-none d-lg-block">&nbsp;</div>
+    </div>
+</div>
+
+<!-- Modal -->
+<ng-template #modal let-c="close" let-d="dismiss">
+    <div class="modal-header2" style="padding-left: 31px; padding-right: 31px;">
+        <h4 class="modal-title title-modal2">Login com {{userSocialLogin.provider}}</h4>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body" style="padding-left: 31px; padding-right: 31px;">
+        <div class="d-flex justify-content-start align-self-center"
+            style="background-color: #F0F0F0; padding: 15px; border: 2px;  border-radius: 10px;">
+            <div style="height: 57px; width: 57px; margin-right: 20px; ">
+                <img [src]="userSocialLogin.photoUrl"
+                    style="width: 100%; height: 100%;  border: 2px;  border-radius: 30px;" alt="">
+            </div>
+
+            <div>Nome: {{userSocialLogin.name}}<br /> E-Mail: {{userSocialLogin.email}}
+                <br />
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- <div class="modal-footer" *ngIf="idtransaction == undefined" >
+        <button type="button" class="btn btn-success" (click)="saveSocialAccount(1)"><p class="mb-0 ml-2"> Vendedor</p></button>
+        <button type="button" class="btn btn-primary" (click)="saveSocialAccount(2)"><p class="mb-0 ml-2"> Vendor</p></button>
+        <button type="button" class="btn btn-info"    (click)="saveSocialAccount(3)"><p class="mb-0 ml-2"> Corretor</p></button>
+    </div> -->
+    <div style="padding-left: 31px; padding-right: 31px;">
+        <label class="what-profile m-0" id="profile">Qual o seu perfil?</label>
+    </div>
+
+
+
+    <div class="col-12">
+        <div class="col-12">
+            <div class="multi-box">
+
+                <div class="btn-group btn-group-toggle" data-toggle="buttons">
+
+                    <label class="btn btn-secondary radiobold border-tougle m-0" [ngClass]="{'active': typeUser == 3}"
+                        style="border-style: groove">
+                        <input type="radio" name="options" id="option1" [checked]="idUserProfile == 3"
+                            (click)="idUserProfile= 3"> Corretor
+                    </label>
+                    <label class="btn btn-secondary radiobold border-tougle m-0" [ngClass]="{'active': typeUser == 2}"
+                        style="border-style: groove">
+                        <input type="radio" name="options" id="option2" [checked]="idUserProfile == 2"
+                            (click)="idUserProfile= 2">
+                        Vendedor
+                    </label>
+                    <label class="btn btn-secondary radiobold border-tougle m-0" [ngClass]="{'active': typeUser == 1}">
+                        <input type="radio" name="options" id="option3" [checked]="idUserProfile == 1"
+                            (click)="idUserProfile= 1"> Comprador
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12">
+        <div class="col-12">
+            <div class=" justify-content-center pt-4 pb-4">
+                <button type="button" class="btn-social-register" (click)="saveSocialAccount(typeUser)">
+                    <p class="mb-0 ml-2" style="font-weight: 623px !important; color: #2D353F;">Cadastrar</p>
+                </button>
+            </div>
+        </div>
+    </div>
+</ng-template>

@@ -1,0 +1,54 @@
+.chat {
+  display: inline-block;
+  position: fixed;
+  bottom: 60px;
+  right: 50px;
+  text-align: center;
+}
+
+.btn-chat-ifacilita div {
+  background-color: white;
+  border-radius: 50px;
+  height: 45px;
+  width: 45px;
+  display: inline-block;
+}
+
+.btn-chat-ifacilita img {
+  height: 45px;
+  width: 20px;
+}
+
+.chat img,
+.btn-chat-ifacilita div {
+  margin-bottom: 5px;
+}
+
+.btn-chat-close {
+  width: 45px;
+  height: 45px;
+  background-color: #03346f;
+  color: white;
+  border-radius: 25px;
+  font-size: x-large;
+  padding-top: 5px;
+  margin-bottom: 12px;
+  margin-right: 7px;
+  -webkit-box-shadow: 0px 0px 5px 0px rgba(0, 0, 0, 0.75);
+  -moz-box-shadow: 0px 0px 5px 0px rgba(0, 0, 0, 0.75);
+  box-shadow: 0px 0px 5px 0px rgba(0, 0, 0, 0.75);
+}
+.userOn {
+  background-color: red;
+  border-radius: 100%;
+  width: 50px;
+  height: 50px;
+  background: #03346f;
+}
+.userOn p {
+  color: #ffffff;
+  font-size: 150%;
+  font-weight: bolder;
+  text-align: center;
+  line-height: 50px;
+}

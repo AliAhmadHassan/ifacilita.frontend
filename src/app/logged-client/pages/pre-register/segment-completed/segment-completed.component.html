@@ -1,0 +1,37 @@
+<div class="row">
+    <div class="col-12">
+        <div class="header">
+            <div class="icon">
+                <img [src]="imageTitle" />
+            </div>
+            <div class="description">
+                <h3 style="padding-top: 10px;">{{stepText}}</h3>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-12 col-lg-7 col-xl-9">
+        <div class="card text-center" id="accordionExample">
+            <img class="img-completed" [src]="image" alt="">
+
+            <div class="parabens">
+                Parabéns!
+            </div>
+
+            <div class="step-completed">
+                Você concluiu todos os processos <br />da etapa de <b>{{stepText}}</b>.
+            </div>
+
+            <div class="alert">
+                Caso precise alterar alguma informação de {{stepText}}, <br />acesse o menu à esquerda.
+            </div>
+        </div>
+        <div style="text-align: right;">
+            <button class="btn-next" (click)="btnNext_click()"
+                routerLinkActive="router-link-active">Próximo&nbsp;&nbsp;<img src="assets/icons/Path 419.svg" />
+            </button>
+            <!-- <img src="./assets/icons/arrow-right-black.svg"> -->
+        </div>
+    </div>
+</div>

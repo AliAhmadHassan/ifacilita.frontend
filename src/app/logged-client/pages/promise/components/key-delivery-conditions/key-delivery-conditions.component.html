@@ -1,0 +1,42 @@
+<div class="card">
+    <div class="card-header" id="headingEleven">
+        <h2 class="mb-0 d-flex justify-content-start">
+            <button class="btn btn-link btn-block text-left" type="button" data-toggle="collapse"
+                data-target="#collapseEleven" aria-expanded="true" aria-controls="collapseEleven"
+                (click)="clickAcordion()">
+                Condições para entrega da chave e posse do imóvel
+                <span *ngIf="isBuyer()">(Estas informações serão preenchidas pelo vendedor)</span>
+                <span *ngIf="isSeller()">(Estas informações deverão ser preenchidas por você)</span>
+            </button>
+            <div>
+                <img class="arrow" [src]="accordion" alt="">
+            </div>
+        </h2>
+    </div>
+
+    <div id="collapseEleven" class="collapse " [ngClass]="{'show': (isSeller() || isBroker())}" aria-labelledby="headingEleven" data-parent="#accordionExample">
+        <div class="card-body">
+            <div class="form-row">
+                <div class="col-md-12">
+                    <select class="form-control" [(ngModel)]="conditionSelected" [attr.disabled]="isSeller() ? null : (getProfile() == 3 ? null : '' ) ">
+                        <option value="{{condition}}" *ngFor="let condition of conditions">{{condition}}</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row"  *ngIf="conditionSelected == 'Não encontrei minha opção'">
+                <div class="col-md-12">
+                    <label class="mb-0" for="txtInscricaoMunicipal" id="lblInscricaoMunicipal">Favor informar a condição para entrega da posse e chave do imóvel</label><br/>
+                    <input type="text" class="form-control" 
+                        [(ngModel)]="condition" 
+                        name="txtCondition" 
+                        id="txtCondition"
+                        >
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12">
+                    <button class="btn-ifacilita-blue" *ngIf="isSeller() || getProfile() == 3" (click)="salvar()">Salvar</button>
+                </div>
+            </div>
+        </div>
+    </div>

@@ -1,0 +1,25 @@
+.bg-transparent {
+    background-color: transparent;
+  }
+  
+ 
+  .photo {
+    object-fit: contain;
+  }
+  
+  .card {
+    width: 20rem;
+    margin: 0 auto;
+  }
+
+  .loading{
+    position: absolute;
+    left: calc(50% - 200px);
+    top: calc(50% - 100px);
+  }
+
+  @media (min-width: 414px) {
+    .bg-transparent {
+      background-color: black;
+    }
+  }

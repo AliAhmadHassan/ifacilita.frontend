@@ -1,0 +1,31 @@
+<div class="row">
+    <div class="col-12">
+        <div class="header">
+            <div class="icon">
+                <img src="assets/icons/icon cadastr.svg" />
+            </div>
+            <div class="description">
+                <h3>Cadastro</h3>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-12 col-lg-12 col-xl-12">
+        <div class="accordion" id="accordionExample">
+            <app-patrimony [origin]="origin"></app-patrimony>
+            <app-seller [fullForms]="getProfile() == 2 || isBroker()"  [origin]="origin"  *ngIf="transactionRegistred()"></app-seller>
+            <app-buyer [fullForms]="getProfile() == 1 || isBroker()"  [origin]="origin" *ngIf="transactionRegistred()"></app-buyer>
+            <app-payment-form *ngIf="origin == 'for-itbi' && (isBuyer() || isBroker())"></app-payment-form>
+            <app-rgi-import-contract *ngIf="origin == 'for-rgi'"></app-rgi-import-contract>
+            <app-rgi-register  *ngIf="origin == 'for-rgi'"></app-rgi-register>
+            <app-acquisition-title *ngIf="origin == 'for-iptu'"> </app-acquisition-title>
+            <app-ownership-change-basic-information *ngIf="origin == 'for-mud-tit'"></app-ownership-change-basic-information>
+
+            <div style="text-align: right;">
+                <button class="btn-next" (click)="btnNext_click()">Próximo &nbsp;&nbsp;<img src="assets/icons/Path 419.svg"/> </button>
+                <!-- <img src="./assets/icons/arrow-right-black.svg"> -->
+            </div>
+        </div>
+    </div>
+</div>

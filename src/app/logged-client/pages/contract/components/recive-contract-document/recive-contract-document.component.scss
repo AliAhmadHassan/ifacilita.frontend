@@ -1,0 +1,119 @@
+header {
+    background-color: #ffffff;
+    width: 100%;
+    height: 85px;
+    
+    -webkit-box-shadow: 0px 2px 5px 0px #0000001A;
+    -moz-box-shadow: 0px 2px 5px 0px #0000001A;
+    box-shadow: 0px 2px 5px 0px #0000001A;
+
+}
+
+.brand {
+    float: left;
+    img {
+        margin-left: 30px;
+        margin-top: 15px;
+        width: 150px;
+    }
+}
+
+.header{
+    margin: 20px;
+    
+    .icon{
+        display: inline-block;
+        vertical-align: top;
+        img{
+            margin: 5px 10px 0px 0px;
+            height: 40px;
+        }
+    }
+    .description{
+        vertical-align: bottom;
+        display: inline-block;
+        h6{
+            color: #333333BF;
+            line-height: 0.9;
+        }
+        h3{
+            font-weight: 900; 
+            line-height: 0.9;
+        }
+    }
+}
+
+.card{
+    margin: 20px;
+    text-align: center;
+    font-size: 16px;
+
+    .card-header{
+        button{
+            font-size: x-large;
+            color: black;
+            outline: 0px auto -webkit-focus-ring-color;
+            outline: none;
+            box-shadow: none;
+        }
+    }
+
+    .collapse{
+        border-top: 1px solid #DEDEDE;
+    }
+
+    .btnAgree{
+        background-color: #03346F;
+        border: none;
+        border-radius: 25px;
+        width: 110px;
+        height: 32px;
+        color: white;
+    }
+
+    .other-registries{
+        border-top: 1px solid silver;
+        padding:10px 5px 5px 5px;
+    }
+
+    .action{
+        padding: 15px 0px 0px 0px;
+        text-align: right;
+    }
+
+    .card-body{
+        text-align: left;
+        max-height: calc(100vh - 300px);
+        overflow-y: scroll;
+    }
+
+    .field-name{
+        font-weight: bold;
+        
+    }
+
+    .icon-download img{
+        height: 40px;
+        margin-right: 20px;
+    }
+
+    .line-dados-desktop {
+        background-image: url('/assets/images/line.png');
+        height: 20px;
+        display: inline-block;
+        margin-left: 6px;
+    }
+
+    .certification-line{
+        width: calc(100% - 140px);
+    }
+
+    .upload-line{
+        width: calc(100% - 200px);
+    }
+
+    ngx-dropzone{
+        background-color: #03346F0F;
+        border:2px dashed #03346F80;
+    }
+}

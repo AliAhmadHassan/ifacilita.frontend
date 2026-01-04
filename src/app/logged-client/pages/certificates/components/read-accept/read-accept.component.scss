@@ -1,0 +1,354 @@
+.btnDisagreeModal {
+    background-color: white;
+    border-radius: 25px;
+    width: 190px;
+    height: 32px;
+    color: #03346F;
+    border-color: #03346F;
+    margin: 0px;
+    font-size: 13px;
+}
+
+.card {
+    text-align: center;
+    .card-header {
+        button {
+            font-size: x-large;
+            color: black;
+            outline: 0px auto -webkit-focus-ring-color;
+            outline: none;
+            box-shadow: none;
+        }
+    }
+    .collapse {
+        border-top: 1px solid #DEDEDE;
+    }
+    .list {
+        margin: 20px 10px 50px 10px;
+        .item {
+            margin: 10px;
+            padding: 20px 20px 5px 10px;
+            border-radius: 10px;
+            border: 2px dashed black;
+            text-align: left;
+            .description {
+                font-size: x-large;
+            }
+            .size {
+                padding-top: 10px;
+                font-size: large;
+            }
+            .accept {
+                text-align: right;
+            }
+        }
+        .item:hover {
+            border: 2px dashed #03346F80;
+        }
+    }
+    .accept-yes {
+        background-color: lightgreen;
+        border: 1px dashed black;
+    }
+    .refuse-yes {
+        background-color: lightpink;
+        border: 1px dashed black;
+    }
+    .we-solve-yes {
+        background-color: yellow;
+        border: 1px dashed black;
+    }
+    .legend {
+        text-align: left;
+        font-size: small;
+        .accept-yes,
+        .refuse-yes,
+        .we-solve-yes {
+            border: 1px dashed black;
+        }
+    }
+}
+
+.div-modal {
+    .background {
+        background-color: rgba($color: #000000, $alpha: 0.6);
+        position: fixed;
+        top: 0px;
+        bottom: 0px;
+        left: 0px;
+        right: 0px;
+        z-index: 999;
+    }
+    .card {
+        z-index: 1000;
+        position: fixed;
+        left: calc(50% - 250px);
+        right: calc(50% - 250px);
+        top: calc(50vh - 120px);
+        bottom: calc(50vh - 120px);
+        text-align: center;
+        background-color: white;
+        height: 213px;
+        img {
+            width: 64px;
+        }
+        /*#D1C900*/
+        p {
+            color: #03346F;
+            font-size: x-large;
+            text-align: center;
+        }
+        div {
+            text-align: center;
+        }
+        .btnAgree {
+            background-color: #03346F;
+            border: none;
+            border-radius: 25px;
+            width: 190px;
+            height: 32px;
+            color: white;
+            margin: 0px;
+            font-size: medium;
+        }
+        .btnDisagree {
+            background-color: white;
+            border-radius: 25px;
+            width: 190px;
+            height: 32px;
+            color: #03346F;
+            border-color: #03346F;
+            margin: 0px;
+            font-size: medium;
+        }
+    }
+    .filter-yellow {
+        filter: invert(100%) sepia(93%) saturate(1350%) hue-rotate(0deg) brightness(71%) contrast(119%)
+    }
+}
+
+.btnAlter {
+    background-color: white;
+    border-radius: 25px;
+    width: 130px;
+    height: 32px;
+    color: #03346F;
+    border-color: #03346F;
+    margin-top: 60%;
+    font-size: medium;
+}
+
+table {
+    width: 100%;
+    font-size: small;
+    td,
+    th {
+        text-align: start;
+    }
+    th {
+        color: #333333;
+        font-size: 14px;
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+    td {
+        text-align: left;
+    }
+    img {
+        height: 15px;
+    }
+    .icon-download img {
+        height: 40px;
+    }
+}
+
+.tr-container {
+    border-bottom: #DEDEDE 2px solid !important;
+    border-top: #DEDEDE 2px solid !important;
+}
+
+.document-line-container {
+    margin-top: 7% !important;
+    margin-bottom: 7% !important;
+    display: flex;
+    flex-direction: line;
+    justify-content: start;
+}
+
+.td-text-container {
+    width: 45%;
+    margin-right: 5px;
+}
+
+.td-ver-container {
+    width: 5%;
+    margin-right: 5px;
+    padding-left: 2%;
+}
+
+.td-Validade-container {
+    width: 15%;
+    text-align: center;
+    align-self: center;
+    padding-left: 4%;
+}
+
+.img-line-table {
+    vertical-align: middle;
+    align-self: center;
+    padding-left: 3%;
+}
+
+.td-buttons-table {
+    display: flex;
+    flex-direction: column;
+    width: 30%;
+    padding-left: 20% !important;
+}
+
+.img-line-table>img {
+    border-style: none;
+    width: 25px;
+    height: 25px !important;
+    margin-right: 10px;
+}
+
+.text-line-table {
+    align-self: center;
+    width: 85%;
+}
+
+.buttons-container {
+    margin-top: 60% !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+}
+
+.td-status-containher {
+    padding-left: 15px;
+}
+
+.btnAgree {
+    background-color: #03346F;
+    border: none;
+    border-radius: 25px;
+    width: 130px;
+    height: 30px;
+    color: white;
+    margin-top: 4px;
+    margin-bottom: 4px;
+}
+
+.btnDisagree {
+    background-color: white;
+    border-radius: 25px;
+    width: 130px;
+    height: 30px;
+    color: #03346F;
+    border-color: #03346F;
+    margin-top: 4px;
+    margin-bottom: 4px;
+}
+
+.tr-title {
+    margin-bottom: 1120px !important;
+}
+
+.aligh-text {
+    text-align: center !important;
+    font-size: 18px !important;
+}
+
+.font-size {
+    font-size: 10px;
+}
+
+.card-body2 {
+    display: none;
+}
+
+.font-size {
+    font-size: 14px;
+}
+
+.acordion-on-off {
+    display: none;
+}
+
+.pointer-button {
+    cursor: pointer;
+}
+
+@media (max-width: 414px) {
+    .acordion-on-off {
+        display: inline;
+    }
+    .card-body {
+        display: none;
+    }
+    .card-body2 {
+        display: inline;
+    }
+    .card {
+        margin: 20px;
+        text-align: center;
+        .card-header {
+            button {
+                font-size: x-large;
+                color: black;
+                outline: 0px auto -webkit-focus-ring-color;
+                outline: none;
+                box-shadow: none;
+            }
+        }
+        .collapse {
+            border-top: 1px solid #dedede;
+        }
+        .noDecoreted {
+            margin-top: 0px;
+            color: #225b68;
+            text-decoration: none;
+        }
+        .btnAgree {
+            background-color: #03346f;
+            border: none;
+            border-radius: 25px;
+            width: 197px;
+            height: 32px;
+            color: white;
+        }
+        .btnDisagree {
+            margin-top: 10px;
+            background-color: white;
+            border-radius: 25px;
+            width: 197px;
+            height: 32px;
+            color: #03346f;
+            border-color: #03346f;
+            margin-left: 0px;
+        }
+        .list {
+            margin: 20px 10px 50px 10px;
+            .item {
+                display: inline-block;
+                margin: 10px;
+                padding: 20px 20px 5px 20px;
+                border-radius: 10px;
+                border: 2px dashed black;
+                cursor: pointer;
+                .description {
+                    padding: 10px;
+                }
+                .size {
+                    text-align: right;
+                    font-size: x-small;
+                }
+            }
+            .item:hover {
+                background-color: #03346f0f;
+                border: 2px dashed #03346f80;
+            }
+        }
+    }
+}

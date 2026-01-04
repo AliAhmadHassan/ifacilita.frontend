@@ -1,0 +1,237 @@
+<app-step-help description="Para gerar a guia de pagamento do ITBI, o comprador deve confirmar os dados listados abaixo."> </app-step-help>
+<div class="card">
+    <div class="card-header" id="headingConfirmItbi " class="padding-title-accordion"> 
+        <h2 class="mb-0 justify-content-start">
+            <button class="btn btn-link btn-block text-left collapsed font-title-accordion" type="button" data-toggle="collapse" data-target="#collapseConfirmItbi" aria-expanded="false" aria-controls="collapseConfirmItbi">
+                Pré validação do ITBI&nbsp;&nbsp;
+            </button>
+        </h2>
+    </div>
+    <div id="collapseConfirmItbi" *ngIf="itbi" class="collapse show" aria-labelledby="headingConfirmItbi" data-parent="#accordionExample">
+        <div class="card-body">
+            <div class="margin-table table-div">
+
+                <div class="row pl-3 ">
+                    <div class="col-md-4 border-tr collum-width1">
+                        <label class="label1" for="">Inscrição Imobiliária</label>
+                    </div>
+                    <div class="col-md-8 border-tr collum-width" style="background-color: #FFFF;">
+                        <label class="label2" for="" *ngIf="itbi.preProtocol">{{itbi.preProtocol.iptu}}</label>
+                    </div>
+                </div>
+                <div class="row pl-3">
+                    <div class="col-md-4 border-tr collum-width1">
+                        <label class="label1" for="">Doc. Adquirente</label>
+                    </div>
+                    <div class="col-md-8 border-tr collum-width" style="background-color: #FFFF;">
+                        <label class="label2" for="" *ngIf="itbi.preProtocol">{{itbi.preProtocol.purchaserDocument}}</label>
+                    </div>
+                </div>
+
+                <div class="row pl-3">
+                    <div class="col-md-4 border-tr collum-width1">
+                        <label class="label1" for="">Adquirente Digitado</label>
+                    </div>
+                    <div class="col-md-8 border-tr collum-width" style="background-color: #FFFF;">
+                        <label class="label2" for="" *ngIf="itbi.preProtocol">{{itbi.preProtocol.purchaserInformed}}</label>
+                    </div>
+                </div>
+
+                <div class="row pl-3">
+                    <div class="col-md-4 border-tr collum-width1">
+                        <label class="label1" for="">Adquirente Verificado (RFB)</label>
+                    </div>
+                    <div class="col-md-8 border-tr collum-width" style="background-color: #FFFF;">
+                        <label class="label2" for="" *ngIf="itbi.preProtocol">{{itbi.preProtocol.purchaserVerified}}</label>
+                    </div>
+                </div>
+
+                <div class="row pl-3">
+                    <div class="col-md-4 border-tr collum-width1">
+                        <label class="label1" for="">% Transferido</label>
+                    </div>
+                    <div class="col-md-8 border-tr collum-width" style="background-color: #FFFF;">
+                        <label class="label2" for="" *ngIf="itbi.preProtocol">{{itbi.preProtocol.percentageTransferred}}</label>
+                    </div>
+                </div>
+
+                <div class="row pl-3">
+                    <div class="col-md-4 border-tr collum-width1">
+                        <label class="label1" for="">Endereço do Imóvel</label>
+                    </div>
+                    <div class="col-md-8 border-tr collum-width" style="background-color: #FFFF;">
+                        <label class="label2" for="" *ngIf="itbi.preProtocol">{{itbi.preProtocol.address}}</label>
+                    </div>
+                </div>
+
+                <div class="row pl-3">
+                    <div class="col-md-4 collum-width1">
+                        <label class="label1" for="">Natureza</label>
+                    </div>
+                    <div class="col-md-8 collum-width" style="background-color: #FFFF;">
+                        <label class="label2" for="" *ngIf="itbi.preProtocol">{{itbi.preProtocol.declaredValue | currency}}</label>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="ml-1">
+                <label class="label1 font-title" for="">Dados Complementares
+                    <div _ngcontent-vda-c144="" class="line-Complementares-desktop"></div>
+                </label>
+            </div>
+
+
+            <div class="margin-table table-div">
+
+                <div class="row pl-3">
+                    <div class="col-md-4 border-tr collum-width1">
+                        <label class="label1" for="">Nº de Quartos</label>
+                    </div>
+                    <div class="col-md-8 border-tr collum-width" style="background-color: #FFFF;">
+                        <label class="label2" for="">{{getPatrimonyData().bedrooms}}</label>
+                    </div>
+                </div>
+                <div class="row pl-3">
+                    <div class="col-md-4 border-tr collum-width1">
+                        <label class="label1" for="">dependência</label>
+                    </div>
+                    <div class="col-md-8 border-tr collum-width" style="background-color: #FFFF;">
+                        <label class="label2" for=""></label>
+                    </div>
+                </div>
+
+                <div class="row pl-3">
+                    <div class="col-md-4 border-tr collum-width1">
+                        <label class="label1" for="">Nº de vagas na Escritura</label>
+                    </div>
+                    <div class="col-md-8 border-tr collum-width" style="background-color: #FFFF;">
+                        <label class="label2" for="">{{getPatrimonyData().numberOfCarSpaces}}</label>
+                    </div>
+                </div>
+
+                <div class="row pl-3">
+                    <div class="col-md-4 border-tr collum-width1">
+                        <label class="label1" for="">Imóvel Foreiro</label>
+                    </div>
+                    <div class="col-md-8 border-tr collum-width" style="background-color: #FFFF;">
+                        <label class="label2" for="">{{getPatrimonyData().foreiroProperty?"Sim":"Não"}}</label>
+                    </div>
+                </div>
+
+                <div class="row pl-3">
+                    <div class="col-md-4 border-tr collum-width1">
+                        <label class="label1" for="">Posição do Pavimento</label>
+                    </div>
+                    <div class="col-md-8 border-tr collum-width" style="background-color: #FFFF;">
+                        <label class="label2" for="">{{getPatrimonyData().floorPosition}}</label>
+                    </div>
+                </div>
+
+                <div class="row pl-3">
+                    <div class="col-md-4 border-tr collum-width1">
+                        <label class="label1" for="">Varanda</label>
+                    </div>
+                    <div class="col-md-8 border-tr collum-width" style="background-color: #FFFF;">
+                        <label class="label2" for="">{{getPatrimonyData().balcony?"Sim":"Não"}}</label>
+                    </div>
+                </div>
+
+                <div class="row pl-3">
+                    <div class="col-md-4 border-tr collum-width1">
+                        <label class="label1" for="">Comprador</label>
+                    </div>
+                    <div class="col-md-8 border-tr collum-width" style="background-color: #FFFF;">
+
+                    </div>
+                </div>
+
+
+                <div class="row pl-3">
+                    <div class="col-md-4 collum-width1">
+                        <label class="label1" for="">Proprietário</label>
+                    </div>
+                    <div class="col-md-8 collum-width" style="background-color: #FFFF;">
+                        <label class="label2" for=""></label>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="ml-1">
+                <label class="label1 font-title" for="">Dados do Condomínio
+                    <div _ngcontent-vda-c144="" class="line-comdominio-desktop"></div>
+                </label>
+            </div>
+
+            <div class="margin-table table-div">
+
+                <div class="row pl-3 ">
+                    <div class="col-md-4 border-tr collum-width1">
+                        <label class="label1" for="">Áreas de Lazer</label>
+                    </div>
+                    <div class="col-md-8 border-tr collum-width" style="background-color: #FFFF;">
+                        <label class="label2" for="">{{getPatrimonyData().recreationArea?"Sim":"Não"}}</label>
+                    </div>
+                </div>
+                <div class="row pl-3">
+                    <div class="col-md-4 collum-width1">
+                        <label class="label1 " for="">Elevador</label>
+                    </div>
+                    <div class="col-md-8 collum-width" style="background-color: #FFFF;">
+                        <label class="label2" for="">{{getPatrimonyData().elevator?"Sim":"Não"}}</label>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="ml-1 justify-content-center">
+                <label class="label1 font-title" for="">Valores
+                    <div _ngcontent-vda-c144="" class="line-valores-desktop"></div>
+                </label>
+                <div>
+                    <label class="mt-0" style="color: #555555;" for=""> O <label class="label1" style="color: #555555;" for="">valor do ITBI</label> é o imposto calculado pela prefeitura que varia de acordo com cada cidade.</label>
+                </div>
+
+            </div>
+
+            <div class="margin-table table-div2">
+
+                <div class="row pl-3">
+                    <div class="col-md-4 border-tr blue-table collum-width1">
+                        <label class="label1" for="" style="color: #fff;">Valor declarado</label>
+                    </div>
+                    <div class="col-md-8 border-tr collum-width">
+                        <label class="label2" for="" *ngIf="itbi.preProtocol">{{itbi.preProtocol.declaredValue | currency}}</label>
+                    </div>
+                </div>
+                <div class="row pl-3">
+                    <div class="col-md-4 border-tr blue-table collum-width1">
+                        <label class="label1" for="" style="color: #fff;">Valor do ITBI</label>
+                    </div>
+                    <div class="col-md-8 border-tr collum-width">
+                        <label class="label2" for="" *ngIf="itbi.preProtocol">{{itbi.preProtocol.valueItbi | currency}}</label>
+                    </div>
+                </div>
+
+                <div class="row pl-3">
+                    <div class="col-md-4 blue-table collum-width1">
+                        <label class="label1" for="" style="color: #fff;">Prazo do pagamento</label>
+                    </div>
+                    <div class="col-md-8 collum-width">
+                        <label class="label2 " for=" " *ngIf="itbi.preProtocol">{{itbi.preProtocol.due | date:"dd/MM/yyyy"}}</label>
+                    </div>
+                </div>
+
+            </div>
+
+             <br>
+             <br>
+            <div style="margin-left: 1px;"> 
+                <a href="javascript:" (click)="ApproveITBI()" class="btn-ifacilita-blue  mr-3">Confirmar geração do ITBI</a>
+                <a  class="btn-ifacilita-blue " style="background-color: #fff;color: #0056b3 ;  border: 1px solid #0056b3;">Editar</a>
+            </div>
+           
+        </div>
+    </div>
+</div>

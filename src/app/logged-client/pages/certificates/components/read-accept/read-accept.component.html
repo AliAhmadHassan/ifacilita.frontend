@@ -1,0 +1,249 @@
+<app-step-help description="Comprador e vendedor devem revisar as certidões e concordar ou não com cada uma delas. No caso de não concordância, o iFacilita oferece serviço jurídico para resolução da pendência.
+"> </app-step-help>
+
+<div class="card">
+    <div class="card-header acordion-on-off" id="headingReadAccept">
+        <h2 class="mb-0">
+            <button class="btn btn-link btn-block text-left collapsed" type="button" data-toggle="collapse"
+                data-target="#collapseReadAccept" aria-expanded="false" aria-controls="collapseReadAccept">
+                Documentos
+            </button>
+        </h2>
+    </div>
+    <div id="collapseReadAccept" class="collapse show" aria-labelledby="headingReadAccept"
+        data-parent="#accordionExample">
+
+        <div class="card-body" *ngIf="transactionCertifications && transactionCertifications.length > 0">
+            <h4 *ngIf="transactionCertifications[0].receiptForecast">Previsão de retorno das certidões:
+                Até {{transactionCertifications[0].receiptForecast | date: 'dd/MM/yyyy'}}</h4>
+            <table style="margin-bottom: 20px;">
+                <tr>
+                    <th style="font-size: 17px; width: 46%;">Documento</th>
+                    <!-- <th>Prev. Receb.</th> -->
+                    <th class="" style="width: 8%; margin-left: 25px;">Ver</th>
+                    <!-- <th>Recebido</th> -->
+                    <th class="" style="width: 20%;">Validade</th>
+                    <th class="" style="width: 18%;">Ação</th>
+                    <th class="">Status</th>
+                </tr>
+            </table>
+            <table>
+                <tr class="tr-container" *ngFor="let transactionCertification of transactionCertifications ">
+                    <td class="td-text-container">
+                        <div class="document-line-container">
+                            <div class="img-line-table">
+                                <img src="./../../../../../../assets/icons/metro-file-pdf.png" alt="" />
+                            </div>
+                            <div class="text-line-table">
+                                {{transactionCertification.certificateName}}<br />
+                                {{transactionCertification.notary}}
+                            </div>
+                        </div>
+
+                    </td>
+                    <td class="td-ver-container" *ngIf="!transactionCertification.errors">
+                        <img *ngIf="transactionCertification.certificatePath"
+                            src="./../../../../../assets/icons/removeredeye_outline.svg" class="pointer-button"
+                            (click)="viewPdf(transactionCertification)" />
+                    </td>
+                    <td class="td-Validade-container" *ngIf="!transactionCertification.errors">
+                        <div class="line-text" *ngIf="transactionCertification.expirationDate">Expira em
+                            {{transactionCertification.expirationDate | date: 'dd/MM/yyyy'}}</div>
+                        <div class="line-text"
+                            *ngIf="!transactionCertification.expirationDate && !transactionCertification.errors">Em
+                            processamento...</div>
+
+                    </td>
+                    <td class="td-buttons-table" *ngIf="!transactionCertification.errors">
+
+                        <div class="buttons-container" *ngIf="transactionCertification.certificatePath">
+                            <button class="btnAgree"
+                                (click)="btnAgree_click(transactionCertification) ">Concordo</button>
+                            <button class="btnDisagree" (click)="btnDisagree_click(transactionCertification) ">Não
+                                Concordo</button>
+                        </div>
+                        <!-- 
+                        <div class="buttons-container">
+                            <button class="btnAlter">Alterar</button>
+                        </div> -->
+                    </td>
+
+                    <td *ngIf="isBuyer() && !transactionCertification.errors" class="td-status-containher">
+                        <!-- Comprador não concorda e ele mesmo vai cuidar do documentação -->
+                        <img *ngIf="transactionCertification.buyerRefuse && !transactionCertification.buyerWeSolve && !transactionCertification.buyerAccept"
+                            src="./../../../../../assets/icons/Group 15951.svg" style="width: 18px; height: 18px;" />
+                        <!-- Comprador não concorda e o ifacilita vai cuidar da documentação -->
+                        <img *ngIf="transactionCertification.buyerRefuse && transactionCertification.buyerWeSolve && !transactionCertification.buyerAccept"
+                            src="./../../../../../assets/icons/blue-button.png" style="width: 18px; height: 18px;" />
+                        <!-- Comprador Aceitou -->
+                        <img *ngIf="transactionCertification.buyerAccept"
+                            src="./../../../../../assets/icons/green-button.png" style="width: 18px; height: 18px; " />
+                    </td>
+
+                    <td *ngIf="isSeller() && !transactionCertification.errors" class="td-status-containher">
+                        <!-- Vendedor não concorda e ele mesmo vai cuidar do documentação -->
+                        <img *ngIf="transactionCertification.sellerRefuse && !transactionCertification.sellerWeSolve && !transactionCertification.sellerAccept"
+                            src="./../../../../../assets/icons/Group 15951.svg" style="width: 18px; height: 18px;" />
+                        <!-- Vendedor não concorda e o ifacilita vai cuidar da documentação -->
+                        <img *ngIf="transactionCertification.sellerRefuse && transactionCertification.sellerWeSolve && !transactionCertification.sellerAccept"
+                            src="./../../../../../assets/icons/blue-button.png" style="width: 18px; height: 18px;" />
+                        <!-- Vendedor Aceitou -->
+                        <img *ngIf="transactionCertification.sellerAccept"
+                            src=" ./../../../../../assets/icons/green-button.png "
+                            style="width: 18px; height: 18px; " />
+
+                    </td>
+
+                    <td colspan="5" *ngIf="transactionCertification.errors">
+                        <div *ngFor="let error of transactionCertification.errors">
+                            <img src="assets/icons/Knob-Attention-icon.png"> {{error}}
+                        </div>
+                    </td>
+                </tr>
+            </table>
+            <div class="d-flex justify-content-between p-2 mt-3 align-items-center ">
+
+                <div class="mr-3 p-0 "> Legenda</div>
+
+
+                <div class="d-flex justify-content-between mr-3 align-items-center ">
+                    <img src="./../../../../../assets/icons/Group 15951.svg " class="p-0 mr-2 "
+                        style="width: 18px; height: 18px; " />
+                    <div>
+                        <div class="font-size " style="width: 100px; ">Não concordo com a certidão</div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between p-2 mr-3 align-items-center ">
+                    <img src="./../../../../../assets/icons/blue-button.png " style="width: 22px; height: 22px; "
+                        class="p-0 mr-2 " />
+                    <div>
+                        <div class="font-size " style="width: 172px; text-align: justify; ">Jurídico iFacilita resolverá
+                            o problema </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between p-2 mr-3 align-items-center ">
+                    <img src="./../../../../../assets/icons/yellow-button.png " style="width: 22px; height: 22px; "
+                        class="p-0 mr-2 " />
+                    <div class="m-0 ">
+                        <div class="font-size " style="width: 130px; "> Aguardando ação Da outra parte</div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center ">
+
+                    <div class="d-flex justify-content-between align-items-center " style="width: 70%; ">
+                        <img src="./../../../../../assets/icons/green-button.png " style="width: 22px; height: 22px; "
+                            class="p-0 mr-2 " />
+                        <div class="font-size " style="width: 100%; text-align: justify; ">Concordo com a certidão</div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+
+        <div class="card-body2 ">
+            <div>
+                <div class="document-line-container ">
+                    <div class="img-line-table ">
+                        <img src="./../../../../../../assets/icons/metro-file-pdf.png " alt=" " />
+                    </div>
+                    <div class="text-line-table font-size ">
+                        Certidões Negativas expedidas pelo 1º, 2º, 3º e 4º Ofício de Distribuição
+                    </div>
+                </div>
+                <div class="document-line-container ">
+                    <div class="img-line-table ">
+                        <div class="line-text mr-2 font-size font-weight-bold ">validade</div>
+                    </div>
+                    <div class="img-line-table ">
+                        <div class="line-text font-size ">15 Dez. 2020 (5 dias)</div>
+
+                    </div>
+                </div>
+                <div class="document-line-container ">
+                    <div class="img-line-table ">
+                        <div class="line-text mr-2 font-size font-weight-bold ">Ação</div>
+                    </div>
+                    <div class="img-line-table ">
+                        <button class="btnAgree mr-2 " style="width: 130px; font-size: 14px; ">Concordo</button>
+                        <button class="btnDisagree " style="width: 130px; font-size: 14px; ">Não Concordo</button>
+
+                    </div>
+                </div>
+                <div class="document-line-container ">
+                    <div class="img-line-table ">
+                        <div class="line-text mr-2 font-size font-weight-bold ">Status</div>
+                    </div>
+                    <div class="img-line-table font-size ">
+                        <img src="./../../../../../assets/icons/Group 15951.svg " /> Não concordo com a certidão
+                    </div>
+                </div>
+                <div class="document-line-container ">
+                    <div class="img-line-table ">
+                        <img src="./../../../../../../assets/icons/metro-file-pdf.png " alt=" " />
+                    </div>
+                    <div class="text-line-table font-size ">
+                        Certidões Negativas expedidas pelo 1º, 2º, 3º e 4º Ofício de Distribuição
+                    </div>
+                </div>
+                <div class="document-line-container ">
+                    <div class="img-line-table ">
+                        <div class="line-text mr-2 font-size font-weight-bold ">validade</div>
+                    </div>
+                    <div class="img-line-table ">
+                        <div class="line-text font-size ">15 Dez. 2020 (5 dias)</div>
+
+                    </div>
+                </div>
+                <div class="document-line-container ">
+                    <div class="img-line-table ">
+                        <div class="line-text mr-2 font-size font-weight-bold ">Ação</div>
+                    </div>
+                    <div class="img-line-table ">
+                        <button class="btnAgree mr-2 " *ngIf="isSeller() || isBuyer()" style="width: 130px; font-size: 14px; ">Concordo</button>
+                        <button class="btnDisagree " *ngIf="isSeller() || isBuyer()" style="width: 130px; font-size: 14px; ">Não Concordo</button>
+
+                    </div>
+                </div>
+                <div class="document-line-container ">
+                    <div class="img-line-table ">
+                        <div class="line-text mr-2 font-size font-weight-bold ">Status</div>
+                    </div>
+                    <div class="img-line-table font-size ">
+                        <img src="./../../../../../assets/icons/Group 15951.svg " /> Não concordo com a certidão
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="div-modal ">
+    <div class="background " *ngIf="showModal " (click)="background_click() "></div>
+    <div class="card " *ngIf="showModal ">
+        <div>
+            <img class="filter-yellow " src="./assets/icons/error_outline-black-18dp.svg " />
+        </div>
+        <p>Você deseja contar com nosso serviço<br /> Jurídico para resolver seu problema?
+        </p>
+        <div>
+            <button class="btnAgree " (click)="weSolve() ">Sim</button>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <button class="btnDisagreeModal " (click)="iSolve() ">Não, eu mesmo
+                resolvo</button>
+            
+        </div>
+
+    </div>
+</div>
+
+<div *ngIf="showButtonNext()" style="text-align: right; ">
+    <a class="btn btn-next " href="javascript:" (click)="btnNext_click()">Próximo &nbsp;&nbsp;<img
+            src="assets/icons/Path 419.svg " /></a>
+</div>

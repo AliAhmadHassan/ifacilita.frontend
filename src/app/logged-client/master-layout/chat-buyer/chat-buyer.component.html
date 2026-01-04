@@ -1,0 +1,27 @@
+<div class="chat-panel">
+    <div class="header">
+
+        <div class="icon"><img src="assets/images/Group 783.png" alt=""></div>
+        <div class="name">Gisele Pereira</div>
+        <div class="btn-close" (click)="closeClicked()">X</div>
+        <div class="btn-close" (click)="closeClicked()">_</div>
+    </div>
+    <div class="content">
+        <div class="messages">
+            <div class="message {{SendedOrRecived(message)}}" *ngFor="let message of messages">
+                <div class="name">{{getName(message)}}</div>
+                <div class="date">{{message.messageDate | date: 'HH:mm'}}</div>
+                <div class="text">{{message.messageText}}</div>
+            </div>
+        </div>
+    </div>
+    <div class="footer">
+        <div class="input-group mb-3">
+            <input type="text" class="form-control" placeholder="Escreva aqui sua mensagem" ([ngModel])="message"
+                aria-label="Escreva aqui sua mensagem" aria-describedby="basic-addon1">
+            <span class="input-group-text" id="basic-addon1">
+                <a href="javascript:" (click)="send()"><img src="assets/icons/enviar.svg"></a>
+            </span>
+        </div>
+    </div>
+</div>

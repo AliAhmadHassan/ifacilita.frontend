@@ -1,0 +1,54 @@
+<div class="background" *ngIf="showTutorial">
+    <div class="row">
+        <div class="col-0 col-md-1 col-lg-2 col-xl-3"></div>
+        <div class="col-12 col-md-10 col-lg-8 col-xl-6">
+            <div class="modal-tour" *ngIf="showTutorial">
+                <div class="row">
+                    <div class="col-11">
+                        <div class="row">
+                            <div class="col-12 tip">
+                                Dica {{i + 1}} / {{count}}
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12 title">
+                                {{tutorialItem.title}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-1 text-right close" (click)="onCloseModal_click()">
+                        <a href="javascript:" (click)="onCloseModal_click()">
+                            <div _ngcontent-ahr-c119="" class="bar1 rigth"></div>
+                            <div _ngcontent-ahr-c119="" class="bar2 left"></div>
+                        </a>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12 image"><img src="{{tutorialItem.image}}" alt=""></div>
+                </div>
+                <div class="row">
+                    <div class="col-12 text">
+                        {{tutorialItem.text}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-4 text-left">
+                        <a href="javascript:" class="btn btn-previous" *ngIf="i >= 1" (click)="showItem_click(-1)"><img
+                                src="assets/icons/Path 419.svg" /> &nbsp;&nbsp;&nbsp;Dica anterior</a>
+                    </div>
+                    <div class="col-4 text-center">
+                        <div class="circle" [ngClass]="{'circle-active': index == i}"
+                            *ngFor="let item of tutorialItens; let index=index">
+                        </div>
+                    </div>
+                    <div class="col-4 text-right">
+                        <a href="javascript:" class="btn btn-next" *ngIf="i < count - 1" (click)="showItem_click(99)">Próxima dica
+                            &nbsp;&nbsp;&nbsp;<img src="assets/icons/Path 419.svg" /></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-0 col-md-1 col-lg-2 col-xl-3"></div>
+    </div>
+
+</div>

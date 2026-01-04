@@ -1,0 +1,568 @@
+<header class="container-fluid">
+    <div id="divMenu" class="menu default">
+        <div class="row justify-content-between">
+            <div class="">
+                <div class="brand"></div>
+            </div>
+
+            <nav>
+                <ul class="menu-position-default">
+                    <li>
+                        <a href="#comoFunciona">Como funciona</a>
+                    </li>
+                    <li>
+                        <a href="#beneficios">Benefícios</a>
+                    </li>
+                    <li>
+                        <a href="#quantoCusta">Quanto Custa?</a>
+                    </li>
+                    <li>
+                        <a href="#quemSomos">Quem somos?</a>
+                    </li>
+                    <li>
+                        <a href="#contato">Contato</a>
+                    </li>
+                    <li class="{{classEntrar}}">
+                        <a [routerLink]="['/register']">Entrar &nbsp;<img src="{{imgLogout}}"></a>
+                    </li>
+                    <li>
+                        <div class="comecar"><a [routerLink]="['/panel','for-all-services']">Começar</a></div>
+                    </li>
+                </ul>
+            </nav>
+            <div class="text-right menu-icon">
+                <img class="default" src="assets/icons/menu.svg"
+                    onclick="document.querySelector('.navbar-mobile.invisibility').className = 'navbar-mobile'">
+                <img class="fixed menu-icone" src="assets/icons/menu-azul.svg"
+                    onclick="document.querySelector('.navbar-mobile.invisibility').className = 'navbar-mobile'">
+            </div>
+
+        </div>
+
+    </div>
+
+    <div>
+        <div class="title">Mudança de imóvel
+            sem sair de casa
+        </div>
+        <div class="title-2">iFacilita resolve toda e qualquer etapa envolvida na compra ou venda de um imóvel. De modo
+            seguro, rápido e fácil.</div>
+        <div class="comecar-transferencia"><a [routerLink]="['/panel','for-all-services']">Começar a usar agora</a></div>
+        <div class="comecar-transferencia-mobile"><a [routerLink]="['/panel','for-all-services']">Começar a usar agora</a></div>
+    </div>
+
+    <div class="veja-como-funciona"><a href="#comoFunciona">Veja como funciona</a><br />
+        <img class="arrowDown" src="/assets/images/Icon feather-arrow-down.svg">
+    </div>
+    <div class="smartphone"><img src="assets/images/smartphone.png"></div>
+</header>
+
+<section (scroll)="scroolFunction($event)">
+    <div id="comoFunciona" class="como-funciona">
+        <div class="content">
+            <h1 class="como-funciona-title">O QUE VOCÊ PRECISA?</h1>
+            <h2 class="como-funciona-title" style="color: #092B5A;">Escolha 1 dos serviços ou todos os abaixo</h2>
+
+            <div class="menu">
+
+                <div class="item" (mouseover)="comoFunciona_over(this, 1);" (mouseout)="comoFunciona_out(this, 1);">
+                    <a href="javascript:" [routerLink]="['/panel', 'for-signal-promise']">
+                        <div (mouseover)="cadastroMouseOver()" (mouseout)="cadastroMouseOut()">
+                            <div class="ico"><img src="assets/images/Group 668.svg"></div>
+                            <div class="text">
+                                <div class="titulo">1. Sinal e promessa</div>
+                                <div class="descricao">Disponibilizamos instrumento de sinal para digitalmente as partes
+                                    assinarem.</div>
+                            </div>
+                            <div class="seta">
+                                <div [ngClass]=" cadastro ? 'seta-amarela' : 'seta-verde'"></div>
+                            </div>
+                            <div class="descricao-mobile">Disponibilizamos instrumento de sinal para digitalmente as
+                                partes assinarem.</div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="item" (mouseover)="comoFunciona_over(this, 2);" (mouseout)="comoFunciona_out(this, 2);">
+                    <a href="javascript:" [routerLink]="['/panel', 'for-certification']">
+                        <div (mouseover)="documentosMouseOver()" (mouseout)="documentosMouseOut()">
+                            <div class="ico"><img src="assets/images/Group 669.svg"></div>
+                            <div class="text">
+                                <div class="titulo">2. Certidões</div>
+                                <div class="descricao">Disponibilizamos todas as certidões necessárias para a
+                                    transferência
+                                    segura do imóvel.
+                                </div>
+                            </div>
+                            <div class="seta">
+                                <div [ngClass]=" documentos ? 'seta-amarela' : 'seta-verde'"></div>
+                            </div>
+                            <div class="descricao-mobile">Disponibilizamos todas as certidões necessárias para a
+                                transferência segura do imóvel.
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="item" (mouseover)="comoFunciona_over(this, 3);" (mouseout)="comoFunciona_out(this, 3);">
+                    <a href="javascript:" [routerLink]="['/panel', 'for-itbi']">
+                        <div (mouseover)="certidoesMouseOver()" (mouseout)="certidoesMouseOut()">
+                            <div class="ico"><img src="assets/images/Group 542.svg"></div>
+                            <div class="text">
+                                <div class="titulo">3. Imposto</div>
+                                <div class="descricao">Calculamos o valor do imposto de transmissão e geramos a guia da
+                                    prefeitura para o pagamento.</div>
+                            </div>
+                            <div class="seta">
+                                <div [ngClass]=" certidoes ? 'seta-amarela' : 'seta-verde'"></div>
+                            </div>
+                            <div class="descricao-mobile">Calculamos o valor do imposto de transmissão e geramos a guia
+                                da
+                                prefeitura para o pagamento.</div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="item" (mouseover)="comoFunciona_over(this, 4);" (mouseout)="comoFunciona_out(this, 4);">
+                    <a href="javascript:" [routerLink]="['/panel', 'for-contract']">
+                        <div (mouseover)="impostosMouseOver()" (mouseout)="impostosMouseOut()">
+                            <div class="ico"><img src="assets/images/Group 670.svg"></div>
+                            <div class="text">
+                                <div class="titulo">4. Escritura</div>
+                                <div class="descricao">Enviamos para os cartórios parceiros todos os documentos e dados
+                                    necessários para a lavratura do imóvel.</div>
+                            </div>
+                            <div class="seta">
+                                <div [ngClass]=" impostos ? 'seta-amarela' : 'seta-verde'"></div>
+                            </div>
+                            <div class="descricao-mobile">Enviamos para os cartórios parceiros todos os documentos e
+                                dados
+                                necessários para a lavratura do imóvel.</div>
+                        </div>
+                    </a>
+                </div>
+                <div class="item" (mouseover)="comoFunciona_over(this, 5);" (mouseout)="comoFunciona_out(this, 5);">
+                    <a href="javascript:" [routerLink]="['/panel', 'for-rgi']">
+                        <div (mouseover)="escrituraMouseOver()" (mouseout)="escrituraMouseOut()">
+                            <div class="ico"><img src="assets/images/Outline.svg"></div>
+                            <div class="text">
+                                <div class="titulo">5. Registro</div>
+                                <div class="descricao">Registramos o imóvel em seu nome após a escritura de forma rápida
+                                    e
+                                    segura.</div>
+                            </div>
+                            <div class="seta">
+                                <div [ngClass]=" escritura ? 'seta-amarela' : 'seta-verde'"></div>
+                            </div>
+                            <div class="descricao-mobile">Registramos o imóvel em seu nome após a escritura de forma
+                                rápida
+                                e segura.</div>
+                        </div>
+                    </a>
+                </div>
+                <div class="item" (mouseover)="comoFunciona_over(this, 6);" (mouseout)="comoFunciona_out(this, 6);">
+                    <a href="javascript:" [routerLink]="['/panel', 'for-iptu']">
+                        <div (mouseover)="registroMouseOver()" (mouseout)="registroMouseOut()">
+                            <div class="ico"><img src="assets/images/Group 539.svg"></div>
+                            <div class="text">
+                                <div class="titulo">6. IPTU</div>
+                                <div class="descricao">Estamos integrados com as prefeituras e mudamos o titular do
+                                    carnê do
+                                    IPTU. Segurança para quem vende, praticidade para quem compra.
+                                </div>
+                            </div>
+                            <div class="seta">
+                                <div [ngClass]=" registro ? 'seta-amarela' : 'seta-verde'"></div>
+                            </div>
+                            <div class="descricao-mobile">Estamos integrados com as prefeitura e mudamos o titular do
+                                carne
+                                do IPTU. Segurança para quem vende, praticidade para quem compra.
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="item" (mouseover)="comoFunciona_over(this, 7);" (mouseout)="comoFunciona_out(this, 7);">
+                    <a href="javascript:" [routerLink]="['/panel', 'for-mud-tit']">
+                        <div (mouseover)="mudTitMouseOver()" (mouseout)="mudTitMouseOut()">
+                            <div class="ico"><img src="assets/images/Group 539.svg"></div>
+                            <div class="text">
+                                <div class="titulo">7. Mudança de Titularidade</div>
+                                <div class="descricao">Altere a titularidade de contas de luz, gás e telefone para o
+                                    nome de um novo proprietário do imóvel.
+                                </div>
+                            </div>
+                            <div class="seta">
+                                <div [ngClass]=" mudTitulo ? 'seta-amarela' : 'seta-verde'"></div>
+                            </div>
+                            <div class="descricao-mobile">Altere a titularidade de contas de luz, gás e telefone para o
+                                nome
+                                de um novo proprietário do imóvel.
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="como-funciona-image image-1 d-none d-lg-block">
+                <img class="image-1" src="assets/images/Group 858.png" />
+                <img class="image-2" src="assets/images/Image 41.png" />
+                <img class="image-3" src="assets/images/Image 39.png" />
+                <img class="image-4" src="assets/images/Image 37.png" />
+                <img class="image-5" src="assets/images/Image 38.png" />
+                <img class="image-6" src="assets/images/Image 36.png" />
+                <img class="image-7" src="assets/images/Image 36.png" />
+            </div>
+        </div>
+    </div>
+    <div class="center" style="margin-top: 100px;">
+        <div class="comecar quero-comecar"><a [routerLink]="['/panel','for-all-services']">Quero começar</a></div>
+    </div>
+
+    <div id="beneficios" class="beneficios  ">
+        <h1>
+            BENEFÍCIOS
+        </h1>
+        <h2>
+            O que vem com o iFacilita?
+        </h2>
+
+        <div class="beneficios-itens ">
+            <div class="itens itens-width">
+
+                <div class="item" appHighlightOnHover>
+                    <div class="icon"><img src="assets/images/Group 703.svg"></div>
+                    <div class="text">Segurança</div>
+                    <div class="descricao">Todo o processo no iFacilita acontece através de servidores seguros e
+                        criptografados. Além disso, caso o seu serviço necessite, o iFacilita é
+                        <span class="sinal">[+]</span>
+                        <span class="restante">integrado ao DocuSign, maior empresa do mundo para assinatura eletrônica,
+                            com mais de 200 milhões de usuários.</span>
+                    </div>
+                </div>
+                <div class="item" appHighlightOnHover>
+                    <div class="icon"><img src="assets/images/Path 434.JPG"></div>
+                    <div class="text">Rapidez e conveniência</div>
+                    <div class="descricao">O iFacilita não dorme e não entra em fila. Assim que seu pedido entra em
+                        nosso sistema, já estamos trabalhando para resolvê-lo. Temos <span class="sinal">[+]</span>
+                        <span class="restante">integrações tecnológicas com todas as partes envolvidas na burocracia de
+                            compra e venda de imóveis. E tudo num lugar só!</span>
+                    </div>
+                </div>
+                <div class="item" appHighlightOnHover>
+                    <div class="icon"><img src="assets/images/Group 482.svg"></div>
+                    <div class="text">Transparência</div>
+                    <div class="descricao">Você acompanha todo o andamento do processo, tendo visibilidade integral
+                        sobre o que já foi feito, o que está em andamento e os próximos passos. <span
+                            class="sinal">[+]</span>
+                        <span class="restante">Sem intermediários ou informações desencontradas. O status está sempre
+                            atualizado em sua tela.</span>
+                    </div>
+                </div>
+                <div class="item" appHighlightOnHover>
+                    <div class="icon"><img src="assets/images/Path 447.JPG"></div>
+                    <div class="text">Pague o justo</div>
+                    <div class="descricao">No iFacilita não é tudo ou nada: você paga proporcionalmente ao serviço que
+                        precisa. E sem pegadinhas, pois no sistema você é informado dos <span class="sinal">[+]</span>
+                        <span class="restante">custos que terá, com o detalhamento de cada documento ou etapa exigida na
+                            transferência de um imóvel.</span>
+                    </div>
+                </div>
+                <div class="item" appHighlightOnHover>
+                    <div class="icon"><img src="assets/images/Path 479.JPG"></div>
+                    <div class="text">Sem complicação</div>
+                    <div class="descricao">Nós simplificamos a sua visualização da burocracia. Você não precisa ser um
+                        especialista para saber exatamente tudo que será preciso: o iFacilita <span
+                            class="sinal">[+]</span>
+                        <span class="restante">descomplica a dinâmica e a apresenta para você como deveria ser:
+                            simples.</span>
+                    </div>
+                </div>
+                <div class="item" appHighlightOnHover>
+                    <div class="icon"><img src="assets/images/Group 598.svg"></div>
+                    <div class="text">Comodidade</div>
+                    <div class="descricao">O mundo é muito melhor sem deslocamentos desnecessários. Gaste seu tempo com
+                        o que preferir e deixe o iFacilita resolver tudo. esse, <span class="sinal">[+]</span>
+                        <span class="restante">sim, é o novo normal.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <br />
+    <div class="center" style="margin-top: 50px;">
+        <div class="comecar quero-comecar"><a [routerLink]="['/panel','for-all-services']">Quero começar</a></div>
+    </div>
+    <div id="quantoCusta" class="quanto-custa">
+        <!--         <div class="seta amarelo-1">
+            <div class="image"></div>
+        </div>
+        <div class="seta amarelo-2">
+            <div class="image"></div>
+        </div>
+        <div class="seta amarelo-3">
+            <div class="image"></div>
+        </div>
+        <div class="seta amarelo-4">
+            <div class="image"></div>
+        </div>
+        <div class="seta verde-1">
+            <div class="image-verde"></div>
+        </div>
+        <div class="seta verde-2">
+            <div class="image-verde"></div>
+        </div> -->
+
+        <h1 class="quanto-custa-hi">QUANTO CUSTA?</h1>
+        <h2 class="quanto-custa-hi">Confira a tabela abaixo</h2>
+        <h3 class="quanto-custa-hi">No iFacilita é simples: você paga pelo que usar <br />(e muitos itens ficam por
+            nossa conta).</h3>
+
+        <div class=" center ">
+            <table border="0 ">
+                <thead>
+                    <tr>
+                        <th style="border-radius: 20px 0px 0px 0px; ">Serviço</th>
+                        <th style="border-radius: 00px 20px 0px 0px; ">Valor</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="icon "><img src="assets/images/Path 492.JPG "></div>
+                            <div class="text ">Promessa de compra e venda</div>
+                        </td>
+                        <td>
+                            <div class="seta ">
+
+                                <img class="image2" src="/assets/icons/seta-amarela.png ">
+
+                                <div class="image-desktop">
+                                    <div class="image "></div>
+                                </div>
+
+                            </div>
+                            <div class="gratuito "> Gratuito</div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <div class="icon "><img src="assets/images/Group 838.svg "></div>
+                            <div class="text ">Certidões</div>
+                        </td>
+                        <td>
+                            <div class="seta ">
+
+                                <img class="image2" src="/assets/icons/seta-amarela.png ">
+
+                                <div class="image-desktop">
+                                    <div class="image "></div>
+                                </div>
+                            </div>
+                            <div class="gratuito "> Gratuito</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="icon "><img src="assets/images/Group 836.svg "></div>
+                            <div class="text ">ITBI</div>
+                        </td>
+                        <td>
+                            <div class="seta ">
+
+                                <img class="image2" src="/assets/icons/seta-amarela.png ">
+
+                                <div class="image-desktop">
+                                    <div class="image "></div>
+                                </div>
+                            </div>
+                            <div class="gratuito "> Gratuito</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="icon "><img src="assets/images/Group 837.svg "></div>
+                            <div class="text ">Escritura</div>
+                        </td>
+                        <td>
+                            <div class="seta ">
+
+                                <img class="image2" src="/assets/icons/seta-amarela.png ">
+
+                                <div class="image-desktop">
+                                    <div class="image "></div>
+                                </div>
+                            </div>
+                            <div class="gratuito "> Gratuito</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="icon "><img src="assets/images/Outline.svg "></div>
+                            <div class="text ">RGI</div>
+                        </td>
+                        <td>
+                            <div class="seta ">
+
+                                <img class="image2" src="/assets/icons/seta-amarela.png ">
+
+                                <div class="image-desktop">
+                                    <div class="image "></div>
+                                </div>
+                            </div>
+                            <div class="gratuito "> Gratuito*</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="text-center ">
+                <h4>* O RGI é emitido sem qualquer custo quando o cliente faz o processo completo pelo iFacilita</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="center " style="margin-top: 50px; ">
+        <div class="comecar quero-comecar "><a [routerLink]="[ '/panel'] ">Usar o iFacilita agora</a></div>
+    </div>
+    <div id="quemSomos" class="quem-somos ">
+
+        <div class="text-mobile ">
+            <h1>QUEM SOMOS</h1>
+            <h2>Nós somos<br />iguais a você</h2>
+        </div>
+
+        <div class="image  quanto-custa-hi ">
+            <img src="assets/images/quemSomos.JPG ">
+        </div>
+        <div class="text ">
+            <h1>QUEM SOMOS</h1>
+            <h2>Nós somos iguais a você</h2>
+            <p>Somos brasileiros cansados de filas, de gastar sola de sapato e de perder tempo.</p>
+            <p>Achamos uma forma saudável de lidar com a burocracia e queremos compartilhar ela com você.</p>
+            <p>O <span class="azul ">iFacilita</span> nasceu pra <span class="azul ">resolver suas tarefas
+                    burocráticas.</span> Para você gastar seu tempo com o que faz diferença para você.</p>
+            <p>Porque você merece e porque chegamos para mudar isso.</p>
+            <div>
+                <div class="comecar contato "><a href="#contato ">Entrar em Contato</a></div>
+            </div>
+            <!--             <div>
+                <div class="seta-1 ">
+                    <div class="seta-amarela "></div>
+                </div>
+                <div class="seta-2 ">
+                    <div class="seta-amarela "></div>
+                </div>
+                <div class="seta-3 ">
+                    <div class="seta-verde2 "></div>
+                </div>
+                <div class="seta-4 ">
+                    <div class="seta-verde2 "></div>
+                </div>
+                <div class="seta-5 ">
+                    <div class="seta-amarela "></div>
+                </div>
+            </div> -->
+        </div>
+
+    </div>
+
+    <div id="contato" class="div-contato ">
+        <h1 class="quanto-custa-hi ">CONTATO</h1>
+        <h2 class="quanto-custa-hi ">Como podemos te ajudar?</h2>
+        <h3 class="quanto-custa-hi ">Estamos aqui para te ajudar. Entre em contato conosco
+            <!-- via WhatsApp abaixo, --><br /> pelo formulário abaixo ou pelo chat no canto direito da página.
+        </h3>
+        <br />
+        <!-- <div class="whatsapp "><img src="assets/images/Whatsapp.JPG " alt=" "></div> -->
+        <br />
+        <hr>
+        <form class="quanto-custa-hi ">
+            <div class="table ">
+                <div class="form-row ">
+                    <div class="col-12 col-md-6 ">
+                        <div class="col-12 ">
+                            <label for="txtNome ">Nome</label>
+                        </div>
+                        <div class="col-12 ">
+                            <input type="text " id="txtNome" name="txtNome" [(ngModel)]="contactName"
+                                placeholder="José Carlos ">
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 ">
+                        <div class="col-12 ">
+                            <label for="txtEMail ">E-mail</label>
+                        </div>
+                        <div class="col-12 ">
+                            <input type="email " id="txtEMail" name="txtEMail" [(ngModel)]="contactEmail"
+                                placeholder="mail@mail.com ">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row ">
+                    <div class="col-12 ">
+                        <div class="col-12 ">
+                            <label for="txtMensagem ">Mensagem</label>
+                        </div>
+                        <div class="col-12 ">
+                            <textarea name="txtMensagem " id="txtMensagem" name="txtMensagem"
+                                [(ngModel)]="contactMessage" cols="30 " rows="10 "></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row ">
+                    <div class="col-12 text-center ">
+                        <a class="comecar btnEnviar " href="javascript:" (click)="sendMessage()">Enviar</a>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <div class="brand box-margin "><img src="assets/images/Group 833.svg " alt=" "></div>
+    <div class="center ">
+        <a href=" "><img src="assets/images/Path 37.svg " alt=" "></a>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <a href=" "><img src="assets/images/Path 35.svg " alt=" "></a>
+    </div>
+    <div class="right ">© 2020 iFacilita<br /> Todos os direitos reservados</div>
+</footer>
+
+<div class="navbar-mobile invisibility ">
+    <div class="icon-close "><img src="assets/icons/close.svg "
+            onclick="document.querySelector( '.navbar-mobile').className +=' invisibility' "></div>
+    <div class="mobile-action ">
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <div class="comecar "><a [routerLink]="[ '/panel'] ">Começar</a></div>
+        &nbsp;&nbsp;&nbsp;&nbsp;
+        <a [routerLink]="[ '/register'] ">Entrar &nbsp;<img src="assets/images/logout-1.svg "></a>
+    </div>
+    <hr>
+    <div class="nav ">
+        <nav>
+            <ul>
+                <li>
+                    <a href="#comoFunciona "
+                        onclick="document.querySelector( '.navbar-mobile').className +=' invisibility' ">Como
+                        funciona</a>
+                </li>
+                <li>
+                    <a href="#beneficios "
+                        onclick="document.querySelector( '.navbar-mobile').className +=' invisibility' ">Benefícios</a>
+                </li>
+                <li>
+                    <a href="#quantoCusta "
+                        onclick="document.querySelector( '.navbar-mobile').className +=' invisibility' ">Quanto
+                        Custa?</a>
+                </li>
+                <li>
+                    <a href="#quemSomos "
+                        onclick="document.querySelector( '.navbar-mobile').className +=' invisibility' ">Quem somos?</a>
+                </li>
+                <li>
+                    <a href="#contato "
+                        onclick="document.querySelector( '.navbar-mobile').className +=' invisibility' ">Contato</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</div>

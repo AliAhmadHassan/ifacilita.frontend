@@ -1,0 +1,218 @@
+<app-step-help
+    description="Preencha abaixo os dados do imóvel objeto da transação e, em seguida, os respectivos dados do comprador e do vendedor.">
+</app-step-help>
+<div class="card">
+    <div class="card-header" id="headingOne">
+        <h2 class="mb-0 d-flex justify-content-start">
+            <button class="btn btn-link btn-block text-left " type="button" data-toggle="collapse"
+                data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne" (click)="clickAcordion()">
+                Imóvel
+                <img *ngIf="validationAccordion" src="/assets/icons/Check.svg" />
+            </button>
+            <div>
+                <img class="arrow" [src]="accordion" alt="">
+            </div>
+        </h2>
+
+
+    </div>
+    <div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#accordionExample">
+        <div class="card-body">
+            <form class="needs-validation" [formGroup]="form" (ngSubmit)="onSubmit()">
+
+                <div class="form-row" *ngIf="zipcode.enabled">
+                    <div class="col-12">
+                        <div class="pb-2 pt-2">
+                            <h6 class="address-header font-weight-bold">Endereço do Imóvel
+                                <div class="line-address"></div>
+                            </h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row" *ngIf="zipcode.enabled">
+                    <div class="col-6 col-md-3" *ngIf="zipcode.enabled">
+                        <label for="txtCep" id="lblCep">CEP</label>
+                        <input type="text" id="txtCEP" [class]="inputValidation" (blur)="onBtnZipcode_click()"
+                            formControlName="zipcode" [class.is-invalid]="zipcode.dirty && zipcode.invalid"
+                            appForbiddenName="bob" [ngClass]="{'is-valid': isCepValid}" (input)="cepCheck($event)"
+                            mask="00000-000" />
+
+                        <div class="invalid-feedback">
+                            <small *ngIf="zipcode.errors?.required" class="text-danger">Campo Obrigatório</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-8">
+                        <a class="btn btn-link btn-buscar-cep" (click)="onBtnZipcode_click()">Buscar CEP</a>
+                    </div>
+                </div>
+                <div class="form-row" *ngIf="street.enabled">
+                    <div class=" col-md-3 md-3" *ngIf="street.enabled">
+
+
+                        <label for="txtEndereco" id="lblEndereco">Tipo de logradouro</label><br />
+                        <select class="form-control" formControlName="streetType"
+                            [class.is-invalid]="streetType.dirty && streetType.invalid" appForbiddenName="bob"
+                            [ngClass]="{'is-valid': isStreetTypeValid}" (change)='onChangeStreetType($event)'
+                            (blur)='onChangeStreetTypeValidDanger($event)'>
+                            <option value="{{logradouroObject.id}}">{{logradouroObject.tipo}}</option>
+                            <option *ngFor='let item of listTipoLogradouro' class="form-control" value="{{item.id}}">
+                                {{item.tipo}}
+                            </option>
+                        </select>
+                        <div *ngIf="!onChangeStreetTypeValid()">
+                            <small class="text-danger">Campo Obrigatório</small>
+                        </div>
+                    </div>
+                    <div class="col-md-9 md-9" *ngIf="street.enabled">
+                        <label for="txtEndereco" id="lblEndereco">Endereço</label><br />
+                        <input type="text" id="txtEndereco" [class]="inputValidation" formControlName="street"
+                            [class.is-invalid]="street.dirty && street.invalid" appForbiddenName="bob"
+                            [ngClass]="{'is-valid': isEnderecoValid}" (input)="enderecoCheck($event)" />
+                        <div class="invalid-feedback">
+                            <small *ngIf="street.errors?.required" class="text-danger">Campo Obrigatório</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row" *ngIf="number.enabled || complement.enabled">
+                    <div class="col-md-2" *ngIf="number.enabled">
+                        <div class=" form-right">
+                            <label for="txtNumero" id="txtNumero">Número</label><br />
+                            <input type="number" id="txtNumero" [class]="inputValidation" formControlName="number"
+                                [class.is-invalid]="number.dirty && number.invalid" appForbiddenName="bob"
+                                [ngClass]="{'is-valid': isNumeroValid}" (input)="numeroCheck($event)" />
+                            <div class="invalid-feedback">
+                                <small *ngIf="number.errors?.required" class="text-danger">Campo Obrigatório</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-10" *ngIf="complement.enabled">
+                        <label for="txtComplemento" id="lblComplemento">Complemento</label><br />
+                        <input type="text" id="txtComplemento" [class]="inputValidation" formControlName="complement"
+                            [class.is-invalid]="complement.dirty && complement.invalid" appForbiddenName="bob"
+                            [ngClass]="{'is-valid': isComplementoValid}" (input)="complementoCheck($event)" />
+                        <div class="invalid-feedback">
+                            <small *ngIf="complement.errors?.required" class="text-danger">Campo Obrigatório</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row"
+                    *ngIf="district.enabled || city.enabled || citySig.enabled || sqlIPTU.enabled || notaryNumber.enabled">
+                    <div class="col-md-6 col-lg-12 col-xl-6" *ngIf="district.enabled">
+                        <label for="txtBairro" id="lblBairro">Bairro</label><br />
+                        <input type="text" id="txtBairro" [class]="inputValidation" formControlName="district"
+                            [class.is-invalid]="district.dirty && district.invalid" appForbiddenName="bob"
+                            [ngClass]="{'is-valid': isBairroValid}" (input)="bairroCheck($event)" />
+                        <div class="invalid-feedback">
+                            <small *ngIf="district.errors?.required" class="text-danger">Campo Obrigatório</small>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-lg-9 col-xl-4" *ngIf="city.enabled">
+                        <div class="form-align">
+                            <label for="txtCidade" id="lblCidade">Cidade</label><br />
+                            <input type="text" id="txtCidade" [class]="inputValidation" formControlName="city"
+                                [class.is-invalid]="city.dirty && city.invalid" appForbiddenName="bob"
+                                [ngClass]="{'is-valid': isCidadeValid}" (input)="cidadeCheck($event)" />
+                            <div class="invalid-feedback">
+                                <small *ngIf="city.errors?.required" class="text-danger">Campo Obrigatório</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2 uf col-lg-3 col-xl-2" *ngIf="citySig.enabled">
+                        <label for="txtUF" id="lblUF">UF</label><br />
+                        <input type="text" id="txtUF" [class]="inputValidation" formControlName="citySig"
+                            [class.is-invalid]="citySig.dirty && citySig.invalid" appForbiddenName="bob"
+                            [ngClass]="{'is-valid': isUfValid}" (input)="ufCheck($event)" />
+                        <div class="invalid-feedback">
+                            <small *ngIf="citySig.errors?.required" class="text-danger">Campo Obrigatório</small>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12 mt-2">
+                        <!-- <div>
+                        <button class="btn-ifacilita-blue" (click)="postRequisitionIbiDebit()">Salvar SQL</button>
+                    </div> -->
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-12">
+                        <div class="pb-2 pt-2">
+                            <div class="registration-desktop">
+                                <h6 class="textaligh font-weight-bold ">Inscrição do Imóvel
+                                    <div class="line-inscription-desktop"></div>
+                                </h6>
+                            </div>
+                            <div class="registration-mobile">
+                                <h6 class="textaligh font-weight-bold ">Inscrição
+                                    <div class="line-inscription"></div>
+                                </h6>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-6 col-lg-12 col-xl-6 " *ngIf="municipalRegistration.enabled">
+                        <label for="txtInscricaoMunicipal" id="lblInscricaoMunicipal">Inscrição
+                            Municipal &nbsp;</label>
+                        <app-field-help placement="right"
+                            description="Esse número se encontra no carne do seu IPTU no alto a direita.">
+                        </app-field-help><br />
+                        <input type="text" id="txtInscricaoMunicipal" [class]="inputValidation"
+                            formControlName="municipalRegistration"
+                            [class.is-invalid]="municipalRegistration.dirty && municipalRegistration.invalid"
+                            appForbiddenName="bob" [ngClass]="{'is-valid': isMunicipalValid}"
+                            (input)="municipalCheck($event)" />
+                        <div class="invalid-feedback">
+                            <small *ngIf="municipalRegistration.errors?.required" class="text-danger">Campo
+                                Obrigatório</small>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-12 col-xl-6" *ngIf="registration.enabled">
+                        <label for="txtMatricula" id="lblMatricula">Matrícula &nbsp;</label>
+                        <app-field-help placement="right"
+                            description="A matricula está no seu RGI (registro geral do seu imóvel)."></app-field-help>
+                        <input type="text" id="txtMatricula" [class]="inputValidation" formControlName="registration"
+                            [class.is-invalid]="registration.dirty && registration.invalid" appForbiddenName="bob"
+                            [ngClass]="{'is-valid': isMatriculaValid}" (input)="matriculaCheck($event)" />
+                        <div class="invalid-feedback">
+                            <small *ngIf="registration.errors?.required" class="text-danger">Campo Obrigatório</small>
+                        </div>
+                    </div>
+                    <div class="col-md-4" *ngIf="sqlIPTU.enabled">
+                        <label for="txtUF" id="lblUF">IPTU-Nº do contribuinte &nbsp;</label>
+                        <app-field-help placement="right"
+                            description="Esse número se encontra no carne do seu IPTU no alto a direita.">
+                        </app-field-help><br />
+                        <input type="text" id="txtNumero" mask="000.000.0000-0" formControlName="sqlIPTU"
+                            [class]="inputValidation" [ngClass]="{'is-valid': isSqlValid}"
+                            (input)="requisitionIbiDebitCaption($event)" />
+                    </div>
+                    <div class="col-md-4">
+                        <label for="txtUF" id="lblUF">Cartório &nbsp;</label>
+                        <app-field-help placement="right"
+                            description="O cartório registrado seu imóvel, consta também no RGI"></app-field-help><br />
+
+                        <select class="form-control" formControlName="notaryNumber">
+
+                            <!-- <option *ngFor='let item of listRegistry' class="form-control" value="{{item.id}}">
+                                {{item.name}}
+                            </option> -->
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row pt-2" *ngIf="!isRealtor">
+                    <div class="col-md-12 font-weight-bold">
+                        <input type="checkbox" id="chbAdicionarCorretor" [value]="withRealtor"
+                            (click)="onCbxWithRealtorClick()"> Adicionar Corretor
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="col-md-12">
+                        <button class="btn-ifacilita-blue">Salvar</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

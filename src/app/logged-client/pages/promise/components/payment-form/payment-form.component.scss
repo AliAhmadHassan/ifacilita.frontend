@@ -1,0 +1,126 @@
+.top-buton-parcelado {
+    margin-top: 8px;
+    background-color: transparent;
+}
+
+.top-buton-avista {
+    margin-top: 8px;
+}
+
+.x-de {
+    font-size: x-large;
+    text-align: center;
+}
+
+.btn-ifacilita-blue {
+    padding: 5px 20px;
+    height: 40px;
+}
+
+.arrow {
+    width: 14.31px;
+    height: 8.18px;
+}
+
+.line-inscription-desktop {
+    background-image: url("/assets/images/line.png");
+    width: calc(100% - 373px);
+    height: 20px;
+    display: inline-block;
+    margin-left: 6px;
+    background-position-y: -4px;
+}
+
+.line-inscription-desktop2 {
+    background-image: url("/assets/images/line.png");
+    width: calc(100% - 113px);
+    height: 20px;
+    display: inline-block;
+    margin-left: 6px;
+    background-position-y: -4px;
+}
+
+.line-inscription-desktop3 {
+    background-image: url("/assets/images/line.png");
+    width: calc(100% - 87px);
+    height: 20px;
+    display: inline-block;
+    margin-left: 6px;
+    background-position-y: -4px;
+}
+
+.line-inscription-desktop4 {
+    background-image: url("/assets/images/line.png");
+    width: calc(100% - 330px);
+    height: 20px;
+    display: inline-block;
+    margin-left: 6px;
+    background-position-y: -4px;
+}
+
+.money-input {
+    background-color: #003570;
+    border: 1px solid#003570;
+    border-radius: 8px;
+    opacity: 1;
+    height: 40px;
+    line-height: 40px;
+    color: white;
+    font-size: 19px;
+}
+
+.money-input2 {
+    background-color: #969696;
+    border-radius: 8px;
+    opacity: 1;
+    height: 40px;
+    line-height: 40px;
+    color: white;
+    font-size: 19px;
+}
+
+.input-disabled {
+    pointer-events: none;
+}
+
+.label1 {
+    margin-top: 10px;
+    color: #225B68;
+    font-size: 16px;
+}
+
+.btn-ifacilita-add {
+    background-color: transparent !important;
+    color: #586574;
+    border-color: #586574;
+    font-size: 13px !important;
+}
+
+.parcelado {
+    background-color: transparent;
+    padding: 2px;
+    border-radius: 10px;
+}
+
+.button-parcelamento {
+    height: 29.67px;
+    width: 186px;
+}
+
+.width-parcelado {
+    width: 180px !important;
+    border-radius: 0px 10px 10px 0px;
+}
+
+.vezes-mobile {
+    display: none;
+}
+
+.width-vezes {
+    width: 65px;
+}
+
+.sinal {
+    width: 180px;
+    border-radius: 0px 10px 10px 0px;
+}

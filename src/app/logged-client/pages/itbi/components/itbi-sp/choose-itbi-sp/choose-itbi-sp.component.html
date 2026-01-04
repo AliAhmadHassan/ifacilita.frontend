@@ -1,0 +1,221 @@
+<div class="card">
+    <div class="card-header" id="headingOne">
+        <h2 class="mb-0">
+            <button class="btn btn-link btn-block text-left" type="button" data-toggle="collapse"
+                data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                Imóvel
+            </button>
+        </h2>
+    </div>
+    <div class="card-body">
+
+        <div class="form-row justify-content-xl-start">
+            <h6 class="textaligh font-weight-bold ">Dados complementares</h6>
+            <div class="line-inscription-desktop"></div>
+        </div>
+
+        <div class="form-row">
+            <div class="col-12 col-sm-6">
+                <div class="form-row">
+                    <label class="mb-0" for="txtInscricaoMunicipal" id="lblInscricaoMunicipal"> Natureza da
+                        Operação</label>
+                    <select id="ddlNatureza" class="form-control w-100">
+                        <option value="1" selected> 1. Compra e venda</option>
+                        <!-- value="2"> 2. Cessão de direitos relativos a compromisso de compra e venda</!->
+                        <option value="3"> 3. Adjudicação (vinculada a processo de execução ou cobrança de dívida)
+                        </option>
+                        <option value="4"> 4. Arrematação (em leilão ou hasta pública)</option>
+                        <option value="5"> 5. Adjudicação compulsória</option>
+                        <option value="8"> 8. Cessão de direitos hereditários (ou sucessórios)</option>
+                        <option value="12"> 12. Dação em pagamento por escritura pública</option>
+                        <option value="15"> 15. Permuta por escritura pública</option>
+                        <option value="17"> 17. Resolução da alienação fiduciária por inadimplemento</option>
+                        <option value="20"> 20. Realização ou integralização de capital </option>
+                        <option value="26"> 26. Cessão de direitos sobre o imóvel com alienação fiduciária</option>
+                        <option value="27"> 27. Excesso de quinhão ou quota-parte na divisão amigável ou judicial
+                        </option>-->
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-row">
+
+            <div class="col-12 col-sm-6">
+
+                <label class="mb-0" for="txtFinancingType" id="lblFinancingType">
+                    Tipo
+                    Financiamento</label>
+                <select id="cboFinancingType" id="slctFinancingType" class="form-control w-100"
+                    [(ngModel)]="patrimony.financingType" (change)="financingTypeClick($event.target.value)">
+                    <option [value]=0>Imóvel sem Financiamento</option>
+                    <option [value]=1>Sistema Financeiro de Habitação</option>
+                    <option [value]=2>Minha Casa Minha Vida</option>
+                    <option [value]=99>SFI, Carteira Hipotecária, Consórcio, etc</option>
+                </select>
+
+            </div>
+
+            <ng-container class="col-12 col-sm-4" *ngIf="financingType === 1 || financingType === 2">
+                <div class="col-12 col-sm-6">
+                    <div class="col-md-12">
+                        <label class="mb-0" for="txtvalueFinancing" id="lblvalueFinancing">
+                            Valor Financiado (R$)
+                        </label>
+                        <input type="number" class="form-control" [(ngModel)]="patrimony.valueFinancing" />
+                    </div>
+                </div>
+            </ng-container>
+        </div>
+        <div class="row">
+
+            <div class="col-12 col-sm-6">
+
+                <div class="col-md-12 p-0">
+                    <label for="txttotalityTransfer" id="lbltotalityTransfer">
+                        Transmissão total do imóvel?
+                    </label>
+                </div>
+
+                <div class="radio-padding" style="display: flex;flex-wrap: wrap; ">
+                    <div class="mr-3 ">
+                        <input type="radio" [checked]=true [value]=true (ngModelChange)="totalTransferClick($event)"
+                            [(ngModel)]="patrimony.totalityTransfer" id="rdbtotalityTransfer_true"
+                            name="rdbtotalityTransfer">
+                        <label class="pl-1" for="male">Sim</label>
+                    </div>
+                    <div class="ml-3">
+                        <input type="radio" [(ngModel)]="patrimony.totalityTransfer"
+                            (ngModelChange)="totalTransferClick($event)" id="rdbtotalityTransfer_false"
+                            name="rdbtotalityTransfer" [value]=false>
+                        <label class="pl-1" for="male">Não</label>
+                    </div>
+                </div>
+            </div>
+
+            <ng-container class="col-12 col-sm-4" *ngIf="!totalTransfer">
+                <div class="col-12 col-sm-6">
+                    <div class="col-md-12">
+                        <label class="mb-0" for="txtproportionTransfer" id="lblproportionTransfer">
+                            Proporção %
+                        </label>
+                        <input type="number" class="form-control" [(ngModel)]="patrimony.proportionTransfer" />
+                    </div>
+                </div>
+
+            </ng-container>
+
+        </div>
+
+        <div class="form-row">
+            <div class="col-12 col-sm-12">
+                <div class="form-row">
+                    <div class="col-md-12">
+                        <label for="txtpublicScripture" id="lblpublicScripture">
+                            Tipo de Instrumento
+                        </label>
+                    </div>
+
+                    <div class="radio-padding" style="display: flex;flex-wrap: wrap">
+                        <div class="mr-3">
+                            <input type="radio" id="rdbPublicScripture_true" name="rdbPublicScripture"
+                                [(ngModel)]="patrimony.publicScripture" [value]=false
+                                (ngModelChange)="publicScriptureClick($event)">
+                            <label class="pl-1" for="male">
+                                Instrumento particular (ou contrato) junto ao banco ou instituição financeira
+                            </label>
+                        </div>
+                        <div class="ml-3">
+                            <input type="radio" [(ngModel)]="patrimony.publicScripture" id="rdbPublicScripture_false"
+                                [value]=true (ngModelChange)="publicScriptureClick($event)" name="rdbPublicScripture">
+                            <label class="pl-1" for="male">
+                                Escritura pública de compra e venda
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-row">
+
+            <div class="col-12 col-sm-6 col6padding">
+                <div class="form-row">
+                    <label class="mb-0" for="txtdateEventScripture" id="lbldateEventScripture">
+                        Data do Documento
+                    </label>
+                    <input type="date" class="form-control" [ngModel]="patrimony.dateEventScripture | date:'yyyy-MM-dd'"
+                        (ngModelChange)="patrimony.dateEventScripture = $event" />
+                </div>
+            </div>
+
+        </div>
+
+        <ng-container *ngIf="publicScripture" id="container-publisScripture">
+            <div class="form-row">
+
+                <div class="col-12 col-sm-4">
+                    <div class="form-row">
+                        <label class="mb-0" for="txtscriptureNotesOffice" id="lblscriptureNotesOffice">
+                            Cartório de Notas
+                        </label>
+                        <input type="text" class="form-control" [(ngModel)]="patrimony.scriptureNotesOffice" />
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-4">
+                    <div class="form-row">
+                        <label class="mb-0" for="txtscriptureUf" id="lblscriptureUf">
+                            UF
+                        </label>
+                        <select id="TxtUfCartorioNotas" class="form-control w-100"
+                            (change)="scriptureUfClick($event.target.value)">
+                            <option value="AC">AC</option>
+                            <option value="AL">AL</option>
+                            <option value="AM">AM</option>
+                            <option value="AP">AP</option>
+                            <option value="BA">BA</option>
+                            <option value="CE">CE</option>
+                            <option value="DF">DF</option>
+                            <option value="ES">ES</option>
+                            <option value="GO">GO</option>
+                            <option value="MA">MA</option>
+                            <option value="MG">MG</option>
+                            <option value="MS">MS</option>
+                            <option value="MT">MT</option>
+                            <option value="PA">PA</option>
+                            <option value="PB">PB</option>
+                            <option value="PE">PE</option>
+                            <option value="PI">PI</option>
+                            <option value="PR">PR</option>
+                            <option value="RJ">RJ</option>
+                            <option value="RN">RN</option>
+                            <option value="RO">RO</option>
+                            <option value="RR">RR</option>
+                            <option value="RS">RS</option>
+                            <option value="SC">SC</option>
+                            <option value="SE">SE</option>
+                            <option value="SP" selected>SP</option>
+                            <option value="TO">TO</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-4">
+                    <div class="form-row">
+                        <label class="mb-0" for="txtscriptureCity" id="lblscriptureCity">
+                            Município
+                        </label>
+                        <input type="text" class="form-control" [(ngModel)]="patrimony.scriptureCity" />
+                    </div>
+                </div>
+
+            </div>
+        </ng-container>
+
+        <div class="col-md-12 mt-4">
+            <a href="javascript:" (click)="save()" class="btn btn-ifacilita-blue">Salvar</a>
+        </div>
+    </div>
+
+</div>

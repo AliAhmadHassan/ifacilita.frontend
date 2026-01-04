@@ -1,0 +1,20 @@
+<div class="chat">
+    <!--Carregar as partes envolvidas-->
+    <a *ngIf="isCharVisible" (click)="showChatBroker()" id="btnUser" data-userid="{{userSelected}}"
+        class="btn-chat btn-chat-broker" href="javascript:">
+        <!--<div class="userOn">
+            <p>{{userSelectedName}}</p>
+        </div>-->
+        <img src="assets/icons/person-icon.png" alt="">
+        <input type="hidden" id="hddUserSelected" value="{{userSelected}}" />
+    </a>
+    <br>
+
+    <a class="btn-chat-menu" (click)="btnChatClick()" href="javascript:">
+        <img *ngIf="!isCharVisible" src="assets/images/Group 15896.svg" alt="">
+        <div *ngIf="isCharVisible" class="btn-chat-close">X</div>
+
+    </a>
+</div>
+<app-ichat-message *ngIf="isChatPanelVisible" userTo="{{ messageTo }}" (onCloseClick)="chatCloseClick()">
+</app-ichat-message>

@@ -1,0 +1,58 @@
+<div id="collapseRGI" class="collapse show" *ngIf="result == undefined || (result != undefined && result.status == 1)">
+    <div class="card-header" id="headingCPF">
+        <h2 class="mb-0 d-flex justify-content-start">
+            <button class="btn btn-link btn-block text-left collapsed" type="button" data-toggle="collapse"
+                data-target="#collapseCPF" aria-expanded="false" aria-controls="collapseCPF">
+                Favor aguarde enquanto realizarmos o Registro no E-Protocolo
+            </button>
+        </h2>
+    </div>
+</div>
+
+<div id="collapseRGI" class="collapse show" *ngIf="result != undefined && result.status == 2">
+    <div class="card-header" id="headingCPF">
+        <h2 class="mb-0 d-flex justify-content-start">
+            <button class="btn btn-link btn-block text-left collapsed" type="button" data-toggle="collapse"
+                data-target="#collapseCPF" aria-expanded="false" aria-controls="collapseCPF">
+                Segue protocolo do registro.
+            </button>
+        </h2>
+
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-6 col-md-4 col-lg-3 col-xl-2">Protocolo:</div>
+            <div class="col-6 col-md-4 col-lg-3 col-xl-2 text-right">{{result.eProtocolo.protocol}}</div>
+        </div>
+        <div class="row">
+            <div class="col-6 col-md-4 col-lg-3 col-xl-2">Taxas de registro:</div>
+            <div class="col-6 col-md-4 col-lg-3 col-xl-2 text-right">{{result.eProtocolo.registryFees | currency}}</div>
+        </div>
+        <div class="row">
+            <div class="col-6 col-md-4 col-lg-3 col-xl-2">Valor do serviço:</div>
+            <div class="col-6 col-md-4 col-lg-3 col-xl-2 text-right">{{result.eProtocolo.serviceValues | currency}}</div>
+        </div>
+        <div class="row">
+            <div class="col-6 col-md-4 col-lg-3 col-xl-2">Valor total:</div>
+            <div class="col-6 col-md-4 col-lg-3 col-xl-2 text-right">{{result.eProtocolo.totalValues | currency}}</div>
+        </div>
+    </div>
+</div>
+
+<div id="collapseRGI" class="collapse show" *ngIf="result != undefined && result.status == 3">
+    <div class="card-header" id="headingCPF">
+        <h2 class="mb-0 d-flex justify-content-start">
+            <button class="btn btn-link btn-block text-left collapsed" type="button" data-toggle="collapse"
+                data-target="#collapseCPF" aria-expanded="false" aria-controls="collapseCPF">
+                Erro ao registrar no E-Protocolo.
+            </button>
+        </h2>
+
+    </div>
+    <div class="card-body">
+        <div class="row" *ngFor="let error of result.errors">
+            <div class="col-12"><a href="javascript:" (click)="solveError(error)"><img src="assets/icons/Path 419.svg" alt=""> {{error.message}}</a></div>
+        </div>
+    </div>
+</div>
+

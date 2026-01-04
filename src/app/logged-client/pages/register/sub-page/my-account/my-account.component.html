@@ -1,0 +1,19 @@
+<header>
+    <div class="icon">
+        <img class="filter-green" src="assets/icons/minha conta.svg" />
+    </div>
+    <div class="description">
+        <h6>
+            <span *ngIf="userProfile == 2">Proprietário</span>
+            <span *ngIf="userProfile == 1">Comprador</span>
+            <span *ngIf="userProfile == 3">Corretor</span>
+        </h6>
+        <h3>Minha Conta</h3>
+    </div>
+</header>
+<div class="accordion" id="accordionExample">
+    <app-step-help description="Aqui você tem todos seus dados e do imóvel que questão. Você pode alterar as informaçoes até ir para a etapa de sinal."></app-step-help>
+    <app-realtor *ngIf="userProfile == 3" [fullForms]="true"></app-realtor>
+    <app-seller *ngIf="userProfile == 2" [fullForms]="true"></app-seller>
+    <app-buyer *ngIf="userProfile == 1" [fullForms]="true"></app-buyer>
+</div>

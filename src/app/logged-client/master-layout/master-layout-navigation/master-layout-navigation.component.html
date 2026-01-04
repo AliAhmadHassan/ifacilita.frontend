@@ -1,0 +1,345 @@
+<nav class="navWeb" [ngClass]="{'menu-mobile-visible': showNavBar}">
+    <ul>
+        <li style="height: 54px;">
+            <table>
+                <tr>
+                    <td><img style="height: 20px; vertical-align: middle;" src="assets/icons/panel-w.svg" /></td>
+                    <td>
+                        <a [routerLink]="['/panel']">
+                            <div class="title-list">Painel</div>
+                        </a>
+                    </td>
+                </tr>
+            </table>
+        </li>
+    </ul>
+
+    <div class="general-progress" *ngIf="showNavBar">
+        <div class="logo-content">
+            <div class="container-menu" (click)="onNavigationShow()">
+                <div class="bar1 rigth"></div>
+                <div class="bar2 left"></div>
+            </div>
+
+            <img class="imgNavBarMobile" src="assets/images/Group 747.svg" />
+        </div>
+    </div>
+    <div class="general-progress"
+        *ngIf="showSignalPromise || showCertification || showITBI || showContract || showRGI || showIPTU || showMudTit">
+        <div> <img src="assets/icons/progress{{getGeneralPercentual()}}.png" />
+            <div class="finished">Concluído</div>
+        </div>
+        <div class="perc-general" *ngIf="getGeneralPercentual() != 100">{{getGeneralPercentual()}}%</div>
+    </div>
+
+    <div class="process"
+        *ngIf="showSignalPromise || showCertification || showITBI || showContract || showRGI || showIPTU || showMudTit">
+        Processos</div>
+    <div class="navigation-menu">
+        <ul class="ulNav">
+            <li
+                *ngIf="showSignalPromise || showCertification || showITBI || showContract || showRGI || showIPTU || showMudTit">
+                <table class="TableNav">
+                    <tr>
+                        <td style="width: 30px;"><img src="assets/icons/progress{{getPercentual(1)}}.png" /></td>
+                        <td class="textEtapa">
+                            <a (click)="btnRegisterClick()" href="javascript:">
+                                <div class="step"
+                                    *ngIf="showSignalPromise && showCertification && showITBI && showContract && showRGI && showIPTU">
+                                    Etapa 1</div>
+                                <div class="title-list">Cadastro</div>
+                                <div class="perc-general-children"></div>
+                            </a>
+                        </td>
+                        <td>
+                            <div class="btnCollapse">
+                                <button class="btn" type="button" data-toggle="collapse" data-target="#collapseNavOne"
+                                    (click)="clickAcordionCadastro()">
+                                    <div class="arow-box"><img class="arrow" [src]="accordionCadastro" alt=""> </div>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </li>
+            <ul id="collapseNavOne" class="collapse" data-parent="#accordionExample">
+                <table class="tableCollapse">
+                    <tr>
+                        <td class="tdCollapse"><img class="imgNavAcordion" src="assets/icons/Check@2x.png" /></td>
+                        <td>
+                            <div class=textAcordNav>1. Imóvel</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><img class="imgNavAcordion" src="assets/icons/Check@2x.png" /></td>
+                        <td>
+                            <div class=textAcordNav>2. Corretor</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><img class="imgNavAcordion" src="assets/icons/Check@2x.png" /></td>
+                        <td>
+                            <div class=textAcordNav>3. Vendedor</div>
+                        </td>
+                    </tr>
+                </table>
+            </ul>
+            <li *ngIf="showSignalPromise">
+                <table class="TableNav">
+                    <tr>
+                        <td style="width: 25px;"><img src="assets/icons/progress{{getPercentual(2)}}.png" /></td>
+                        <td>
+                            <a [routerLink]="['/logged-promise', 'more-information']">
+                                <div class="step"
+                                    *ngIf="showSignalPromise && showCertification && showITBI && showContract && showRGI && showIPTU">
+                                    Etapa 2</div>
+                                <div class="title-list">Sinal e Promessa</div>
+                            </a>
+                        </td>
+                        <td>
+                            <div class="btnCollapse">
+                                <button class="btn" type="button" data-toggle="collapse"
+                                    data-target="#collapseNavOneEtapa2" (click)="clickAcordionSinais()">
+                                    <div class="arow-box"><img class="arrow" [src]="accordionSinais" alt=""> </div>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </li>
+            <ul *ngIf="showSignalPromise" id="collapseNavOneEtapa2" class="collapse" data-parent="#accordionExample">
+                <table class="tableCollapse">
+                    <tr>
+                        <td class="tdCollapse"><img class="imgNavAcordion" src="assets/icons/Check@2x.png" /></td>
+                        <td>
+                            <div class=textAcordNav>1. Registro Geral</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><img class="imgNavAcordion" src="assets/icons/Check@2x.png" /></td>
+                        <td>
+                            <div class=textAcordNav>2. Cpf</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><img class="imgNavAcordion" src="assets/icons/Check@2x.png" /></td>
+                        <td>
+                            <div class=textAcordNav>3. Forma de Pagamento</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><img class="imgNavAcordion" src="assets/icons/Check@2x.png" /></td>
+                        <td>
+                            <div class=textAcordNav>4. Condições para entrega da chave e posse do Imóvel</div>
+                        </td>
+                    </tr>
+                </table>
+            </ul>
+            <li *ngIf="showCertification">
+                <table>
+                    <tr>
+                        <td><img src="assets/icons/progress{{getPercentual(3)}}.png" /></td>
+                        <td>
+                            <a [routerLink]="['/logged-certificates', 'list-certificates', '0']">
+                                <div class="step"
+                                    *ngIf="showSignalPromise && showCertification && showITBI && showContract && showRGI && showIPTU">
+                                    Etapa 3</div>
+                                <div class="title-list">Certidões</div>
+                            </a>
+                        </td>
+                    </tr>
+                </table>
+            </li>
+            <li *ngIf="showITBI && navigateTocity">
+                <table>
+                    <tr>
+                        <td><img src="assets/icons/progress{{getPercentual(4)}}.png" /></td>
+                        <td>
+                            <a [routerLink]="['/logged-itbi', 'itbi-registry']"
+                                *ngIf="navigateTocity && navigateTocity == 'Rio de Janeiro'">
+                                <div class="step"
+                                    *ngIf="showSignalPromise && showCertification && showITBI && showContract && showRGI && showIPTU">
+                                    Etapa 4</div>
+                                <div class="title-list">ITBI</div>
+                            </a>
+                            <a [routerLink]="['/logged-itbi', 'itbi-registry-sp']"
+                                *ngIf="navigateTocity && navigateTocity == 'São Paulo'">
+                                <div class="step"
+                                    *ngIf="showSignalPromise && showCertification && showITBI && showContract && showRGI && showIPTU">
+                                    Etapa 4</div>
+                                <div class="title-list">ITBI</div>
+                            </a>
+                        </td>
+                    </tr>
+                </table>
+            </li>
+            <li *ngIf="showContract">
+                <table>
+                    <tr>
+                        <td><img src="assets/icons/progress{{getPercentual(5)}}.png" /></td>
+                        <td>
+                            <a href="javascript:" (click)="btnContract_click()">
+                                <div class="step"
+                                    *ngIf="showSignalPromise && showCertification && showITBI && showContract && showRGI && showIPTU">
+                                    Etapa 5</div>
+                                <div class="title-list">Escritura</div>
+                            </a>
+                        </td>
+                    </tr>
+                </table>
+            </li>
+            <li *ngIf="showRGI">
+                <table>
+                    <tr>
+                        <td><img src="assets/icons/progress{{getPercentual(6)}}.png" /></td>
+                        <td>
+                            <a [routerLink]="['/logged-rgi', 'info-rgi']">
+                                <div class="step"
+                                    *ngIf="showSignalPromise && showCertification && showITBI && showContract && showRGI && showIPTU">
+                                    Etapa 6</div>
+                                <div class="title-list">RGI</div>
+                            </a>
+                        </td>
+                    </tr>
+                </table>
+            </li>
+            <li *ngIf="showIPTU">
+                <table>
+                    <tr>
+                        <td><img src="assets/icons/progress{{getPercentual(7)}}.png" /></td>
+                        <td>
+                            <a [routerLink]="['/logged-iptu']">
+                                <div class="step"
+                                    *ngIf="showSignalPromise && showCertification && showITBI && showContract && showRGI && showIPTU">
+                                    Etapa 7</div>
+                                <div class="title-list">IPTU</div>
+                            </a>
+                        </td>
+                    </tr>
+                </table>
+            </li>
+            <li *ngIf="showMudTit">
+                <table>
+                    <tr>
+                        <td><img src="assets/icons/progress{{getPercentual(8)}}.png" /></td>
+                        <td>
+                            <a [routerLink]="['/logged-iptu']">
+                                <div class="step"
+                                    *ngIf="showSignalPromise && showCertification && showITBI && showContract && showRGI && showIPTU">
+                                    Etapa 7</div>
+                                <div class="title-list">Mudança de Titularidade</div>
+                            </a>
+                        </td>
+                    </tr>
+                </table>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Nav bar only to devices mobile -->
+
+<!-- <nav class="navMobile" *ngIf="showNavBar">
+    <div class="general-progress">
+        <div class="logo-content">
+            <div class="container-menu" (click)="onNavigationShow()">
+                <div class="bar1 rigth"></div>
+                <div class="bar2 left"></div>
+            </div>
+
+            <img class="imgNavBarMobile" src="assets/images/Group 747.svg" />
+        </div>
+        <div class="general-progress">
+            <div><img src="assets/icons/progress{{getGeneralPercentual()}}.png" /> Concluído</div>
+            <div class="perc-general" *ngIf="getGeneralPercentual() != 100">{{getGeneralPercentual()}}%</div>
+        </div>
+    </div>
+    <ul>
+        <li class="first">Processos</li>
+        <li>
+            <table>
+                <tr>
+                    <td><img src="assets/icons/progress{{getPercentual(1)}}.png" /></td>
+                    <td>
+                        <a [routerLink]="['/logged-register', 'other-members']">
+                            <div class="step">Etapa 1</div>
+                            <div class="li-title">Cadastro</div>
+                        </a>
+                    </td>
+                </tr>
+            </table>
+        </li>
+        <li>
+            <table>
+                <tr>
+                    <td><img src="assets/icons/progress{{getPercentual(2)}}.png" /></td>
+                    <td>
+                        <a [routerLink]="['/logged-promise', 'upload-documents']">
+                            <div class="step">Etapa 2</div>
+                            <div class="li-title">Sinal e Promessa</div>
+                        </a>
+                    </td>
+                </tr>
+            </table>
+        </li>
+        <li>
+            <table>
+                <tr>
+                    <td><img src="assets/icons/progress{{getPercentual(3)}}.png" /></td>
+                    <td>
+                        <a [routerLink]="['/logged-certificates', 'read-accept-certificates']">
+                            <div class="step">Etapa 3</div>
+                            <div class="li-title">Certidões</div>
+                        </a>
+                    </td>
+                </tr>
+            </table>
+        </li>
+        <li>
+            <table>
+                <tr>
+                    <td><img src="assets/icons/progress{{getPercentual(4)}}.png" /></td>
+                    <td>
+                        <a [routerLink]="['/logged-itbi', 'itbi-registry']">
+                            <div class="step">Etapa 4</div>
+                            <div class="li-title">ITBI</div>
+                        </a>
+                    </td>
+                </tr>
+            </table>
+        </li>
+        <li>
+            <table>
+                <tr>
+                    <td><img src="assets/icons/progress{{getPercentual(5)}}.png" /></td>
+                    <td>
+                        <div class="step">Etapa 5</div>
+                        <div class="li-title">Escritura</div>
+                    </td>
+                </tr>
+            </table>
+        </li>
+        <li>
+            <table>
+                <tr>
+                    <td><img src="assets/icons/progress{{getPercentual(6)}}.png" /></td>
+                    <td>
+                        <div class="step">Etapa 6</div>
+                        <div class="li-title">RGI</div>
+                    </td>
+                </tr>
+            </table>
+        </li>
+        <li>
+            <table>
+                <tr>
+                    <td><img src="assets/icons/progress{{getPercentual(6)}}.png" /></td>
+                    <td>
+                        <div class="step">Etapa 7</div>
+                        <div class="li-title">IPTU</div>
+                    </td>
+                </tr>
+            </table>
+        </li>
+    </ul>
+</nav> -->

@@ -1,0 +1,65 @@
+<div class="row">
+    <div class="col-12">
+        <div class="header">
+            <div class="icon">
+                <img src="assets/icons/icon cadastr.svg" />
+            </div>
+            <div class="description">
+                <h6>Etapa 1 / 6</h6>
+                <h3>Cadastro</h3>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-12 col-lg-7 col-xl-9">
+        <div class="card text-center" id="accordionExample">
+            <img class="img-completed" src="assets/images/Group 16064.svg" alt="">
+
+            <div class="parabens">
+                Parabéns!
+            </div>
+
+            <div class="step-completed">
+                Você concluiu todas os processos <br/>da etapa de <b>Cadastro</b>.
+            </div>
+            
+            <div class="alert">
+                Caso precise alterar alguma informação de cadastro, <br/>acesse o menu à esquerda.
+            </div>
+        </div>
+        <div style="text-align: right;">
+            <button class="btn-next" [routerLink]="['/logged-promise', 'upload-documents']" routerLinkActive="router-link-active">Próxima etapa&nbsp;&nbsp;<img src="assets/icons/Path 419.svg"/> </button>
+            <!-- <img src="./assets/icons/arrow-right-black.svg"> -->
+        </div>
+    </div>
+    <div class="col-lg-5 col-xl-3 d-none d-lg-block">
+        <div class="list-tasks">
+            <div class="my-tasks card">
+                <h6 *ngIf="isBuyer()">Atividades do vendedor</h6>
+                <h6 *ngIf="isSeller()">Minhas tarefas</h6>
+                <hr>
+                <ul>
+                    <li class="{{getTask(1)}}">Completar dados cadastrais</li>
+                </ul>
+            </div>
+            <div class="other-tasks card">
+                <h6 *ngIf="isSeller()">Atividades do comprador</h6>
+                <h6 *ngIf="isBuyer()">Minhas tarefas</h6>
+                <hr>
+                <ul>
+                    <li class="{{getTask(3)}}">Completar dados cadastrais</li>
+                </ul>
+            </div>
+            <div class="app-tasks card">
+                <h6>Atividades do iFacilita</h6>
+                <hr>
+                <ul>
+                    <li class="{{getTask(5)}}">Imóvel cadastrado na plataforma</li>
+                    <li class="{{getTask(6)}}">Pré cadastro do vendedor(es) do imóvel</li>
+                    <li class="{{getTask(7)}}">Pré cadastro do comprador(es) na plataforma</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

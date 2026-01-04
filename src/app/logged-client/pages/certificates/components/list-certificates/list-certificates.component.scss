@@ -1,0 +1,128 @@
+.btn-withe {
+    background-color: white;
+    color: gray;
+    border-radius: 25px;
+    padding: 7px 20px;
+    margin: 10px 0px;
+    border-color: transparent;
+    font-weight: bold;
+    min-width: 150px;
+    height: 40px;
+    text-align: center;
+    border: 1px solid gray!important;
+}
+
+.card {
+    
+    .card-body {
+        flex: 1 1 auto;
+        min-height: 0px;
+        padding: 1.25rem;
+        margin-top: -25px;
+    }
+    .card-header {
+        button {
+            color: black;
+            outline: 0px auto -webkit-focus-ring-color;
+            outline: none;
+            box-shadow: none;
+        }
+    }
+    .collapse {
+        //  border-top: 1px solid #DEDEDE;
+    }
+    ngx-dropzone {
+        background-color: #03346F0F;
+        border: 2px dashed #03346F80;
+    }
+    table {
+        background-color: #FAFAFA;
+        .line-certificates {
+            border-bottom: #DEDEDE 2px solid !important;
+            border-top: #DEDEDE 2px solid !important;
+            margin-bottom: 10px;
+            height: 50px;
+        }
+        tr {
+            .icon {
+                padding-left: 2%;
+                margin-right: 2%;
+                img {
+                    width: 20px;
+                }
+            }
+            .text {
+                padding-left: 4%;
+                padding-right: 4%;
+                margin-right: 10px;
+                width: 88%;
+            }
+            .value-table {
+                width: 75px;
+            }
+        }
+    }
+    .vlr-total-value {
+        margin-top: 20px;
+        margin-bottom: 20px;
+    }
+    hr {
+        border: #DEDEDE 1px solid;
+        width: 98%;
+        margin-left: 0px;
+    }
+}
+
+@media (max-width: 414px) {
+
+    .btn-ifacilita-blue{
+        background-color: #03346F;
+        color: gray;
+        border-radius: 25px;
+        padding: 7px 20px;
+        margin: 10px 0px;
+        border-color: transparent;
+        font-weight: bold;
+        min-width: 220px !important;
+        font-size: 12px;
+        height: 40px;
+        text-align: center;
+        border: 1px solid gray!important;
+    }
+
+    .btn-withe {
+        background-color: white;
+        color: gray;
+        border-radius: 25px;
+        padding: 7px 20px;
+        margin: 10px 0px;
+        border-color: transparent;
+        font-weight: bold;
+        min-width: 220px !important;
+        font-size: 12px;
+        height: 40px;
+        text-align: center;
+        border: 1px solid gray!important;
+    }
+
+    .text,
+    .value-table {
+        font-size: 12px;
+    }
+    .text {
+        width: 73% !important;
+    }
+    .vlr-total-value>div>h4 {
+        font-weight: 600;
+        font-size: 16px !important;
+    }
+    .description {
+        width: 65%;
+    }
+    .final-value {
+        width: 35%;
+    }
+    .card-body {
+        left: -8px;
+    }
+}

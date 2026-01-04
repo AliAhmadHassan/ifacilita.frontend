@@ -1,0 +1,209 @@
+.title-modal2{
+    color: #03346F;
+    margin-top: 23px;
+    font-family: "Inter-ExtraBold";
+    font-size: 20px;
+    display: inline-block;
+}
+
+.close{
+    margin-top: 28px;
+}
+
+.bg-image {
+    background: url("/assets/images/Mask Group 4.png");
+    background-size: 100% 100%;
+    padding: 27px 30px;
+    height: 600px;
+    .title {
+        font-family: "Inter-ExtraBold";
+        font-size: 28px;
+        color: white;
+        letter-spacing: 0px;
+    }
+}
+
+.btn-social-register{
+    height: 40px;
+    background: #FFC200 0% 0% no-repeat padding-box;
+    border-radius: 25px;
+    width: 100%;
+    border: none;
+}
+
+.line {
+    border-top: 2px solid #0000001A;
+    opacity: 1;
+    margin-top: 12px;
+    margin-left: 5px;
+    flex: 1;
+}
+
+.bg-white {
+    background-color: white;
+    padding: 25px 42px 0px 25px;
+    .register-login {
+        text-align: right;
+        font-family: "Inter-Medium";
+        font-size: 14px;
+        padding-top: 20px;
+        button {
+            color: #092B5A;
+            font-family: "Inter-Bold";
+        }
+    }
+    .social-login {
+        margin: 0px 20px 0px 20px;
+        .btn {
+            width: 100%;
+            padding: 0px;
+            .social-google,
+            .social-facebook {
+                color: white;
+                font-weight: bold;
+                display: inline-block;
+                border-radius: 30px;
+                padding: 5px;
+                width: 100%;
+                height: 40px;
+                text-align: center;
+                font-size: 16px;
+                line-height: 30px;
+                letter-spacing: 0px;
+                margin: 0px 0px 30px 0px;
+                font-family: "Inter-Bold";
+            }
+            .btn-social {
+                color: white;
+            }
+            .social-google {
+                background-color: #de4731;
+                padding-left: 0px !important;
+            }
+            .social-google img {
+                margin-top: 8px;
+                height: 15px;
+            }
+            .social-facebook {
+                background-color: #2c4374;
+                margin-left: 10px;
+            }
+            .social-facebook img {
+                margin-right: 15px;
+                margin-top: 8px;
+                height: 15px;
+            }
+        }
+    }
+    .register {
+        margin: 0px 10px 0px 20px;
+        .enterSocialNetwork {
+            display: flex;
+            flex-flow: row;
+            .title {
+                display: inline-block;
+                font-family: "Inter-Regular";
+                font-size: 14px;
+            }
+            .line-register {
+                width: calc(100% - 231px);
+            }
+        }
+        .line-email {
+            width: calc(100% - 231px);
+        }
+    }
+    form {
+        margin: 0px 20px 0px 30px;
+
+    }
+    .submit,
+    .forget,
+    .button-recover {
+        text-align: center;
+        font-family: "Inter-Medium";
+        font-size: 14px;
+    }
+    .button-recover {
+        padding-left: 5px;
+        padding-bottom: 7px;
+    }
+    .btn-next {
+        width: 240px;
+        height: 40px;
+    }
+    .pnl-login {
+        .register {
+            margin: 30px 10px 0px 20px;
+        }
+    }
+}
+
+.btn-group,
+.multi-box {
+    width: 100%;
+    margin-top: 0px;
+    padding-top: 0px;
+    .btn-secondary {
+        background-color: white;
+        color: black;
+        height: 40px;
+        background-color: #f5f7f9;
+        font-family: "Inter-Regular";
+        font-size: 14px;
+        font-weight: initial;
+        margin-top: 0px;
+    }
+    .active {
+        background-color: #092b5a;
+        color: white;
+    }
+}
+
+@media (max-width: 991px) {
+    .container-fluid {
+        position: absolute;
+        top: 15px;
+        .bg-image {
+            background-image: url("/assets/images/Group 15881.png");
+            background-size: cover;
+            border-radius: 0px;
+            height: 410px;
+            .title {
+                font-size: 16px;
+                width: 135px !important;
+                margin-top: 20px;
+            }
+            .band {
+                img {
+                    width: 100px;
+                }
+            }
+        }
+        .bg-white {
+            padding: 0px;
+        }
+    }
+}
+
+@media (max-width: 767px) {
+    .container-fluid {
+        .bg-image {
+            height: 190px;
+            background-size: 100% 100%;
+        }
+    }
+}
+
+@media (min-width: 992px) {
+    .container-fluid {
+        position: absolute;
+        top: calc(50% - 300px);
+        .bg-image {
+            border-radius: 0px;
+            .band {
+                display: none;
+            }
+        }
+    }
+}

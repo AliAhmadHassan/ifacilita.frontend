@@ -1,0 +1,34 @@
+.name,
+.topic {
+    font-size: 14px;
+    font-weight: bold;
+    padding-left: 7px;
+}
+
+.description {
+    font-size: 14px;
+    padding-left: 20px;
+    color: gray;
+}
+
+.arrow {
+    width: 14.31px;
+    height: 8.18px;
+}
+
+.remove-color {
+    font-weight: bold;
+    color: red;
+}
+
+@media (max-width: 414px) {
+    label {
+        margin-top: 0px;
+        color: #225B68;
+    }
+    .noDecoreted {
+        margin-top: 0px;
+        color: #225B68;
+        text-decoration: none;
+    }
+}

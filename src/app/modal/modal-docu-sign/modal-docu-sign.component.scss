@@ -1,0 +1,55 @@
+.btn-ifacilita-white {
+    background-color: white;
+    color: #03346F;
+    border-color: #03346F;
+    border-radius: 25px;
+    padding: 7px 20px;
+    margin: 10px 0px;
+    font-weight: bold;
+    min-width: 150px;
+    height: 40px;
+    text-align: center;
+}
+
+.btn-ifacilita-blue {
+    background-color: #03346F;
+    color: white;
+    border-radius: 25px;
+    padding: 7px 20px;
+    margin: 10px 0px;
+    border-color: transparent;
+    font-weight: bold;
+    min-width: 150px;
+    height: 40px;
+    text-align: center;
+}
+
+img {
+    width: 52px;
+    height: 52px;
+}
+
+.div-text {
+    margin-left: 90px;
+    margin-right: 90px;
+}
+
+.modal-title {
+    text-indent: 1em;
+    color: #03346F;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+@media (max-width: 414px) {
+    .modal-title {
+        text-align: center;
+        font-size: 20px;
+        width: 300px;
+        margin: 0;
+    }
+    .div-text {
+        margin-left: 50px;
+        margin-right: 50px;
+    }
+}
