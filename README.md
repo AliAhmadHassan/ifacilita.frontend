@@ -10,14 +10,14 @@ Angular frontend for iFacilita, the platform that automates real estate buy/sell
 - Progressive Web App support for an installable, offline-ready experience.
 
 ## Architecture
-- Angular 10 application with SCSS styling and a modular structure.
+- Angular application with SCSS styling and a modular structure.
 - Feature folders for landing, registration, and logged-in flows.
 - Shared components and services for reuse and consistency.
 - Models and services for typed data access and API integration.
 - Central routing module for navigation and guardable flows.
 
 ## Technologies and stack
-- Angular 10 + TypeScript 3.9.
+- Angular + TypeScript.
 - Angular Service Worker (PWA) with `ngsw-config.json`.
 - Firebase (messaging) via `@angular/fire`.
 - SignalR client for real-time communication.
